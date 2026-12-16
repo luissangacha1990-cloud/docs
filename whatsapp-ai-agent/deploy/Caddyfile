@@ -1,0 +1,9 @@
+{$API_DOMAIN} {
+	encode gzip
+	reverse_proxy api:3001
+}
+
+{$APP_DOMAIN} {
+	encode gzip
+	reverse_proxy web:3000
+}

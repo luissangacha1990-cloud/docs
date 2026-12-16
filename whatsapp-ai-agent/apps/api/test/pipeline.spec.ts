@@ -80,6 +80,9 @@ describe('Flujo WhatsApp → IA → WhatsApp (integración)', () => {
 
   it('cliente que desea comprar: no se crea el pedido sin confirmación real; sí con ella', async () => {
     const brief = { recipient_name: 'Rosa', occasion: 'cumpleaños', genre: 'balada', story: 'Mi mamá cumple 60 años y ama bailar.' };
+    await h.prisma.automation.create({
+      data: { tenantId: A.tenant.id, name: 'Verificar pago', trigger: 'order.created', maxRunsPerContact: 5, actions: [{ type: 'create_task', title: 'Verificar pago del pedido' }] },
+    });
     // Turno 1: el modelo intenta crear el pedido inventando la confirmación.
     h.llm.steps.push(
       () => ({ content: [toolUse('create_song_order', { sku: 'SONG-a', brief, customer_confirmation_quote: 'sí, confirmo' })] }),
@@ -109,6 +112,8 @@ describe('Flujo WhatsApp → IA → WhatsApp (integración)', () => {
     expect(order).toMatchObject({ tenantId: A.tenant.id, status: 'PENDING_PAYMENT', amountCents: 2500 });
     expect(order.brief).toMatchObject({ recipient_name: 'Rosa' });
     expect(await h.prisma.auditLog.count({ where: { action: 'tool.create_song_order' } })).toBe(1);
+    // La automatización order.created se disparó una sola vez (solo con el pedido real).
+    expect(await h.prisma.task.count({ where: { tenantId: A.tenant.id, title: 'Verificar pago del pedido' } })).toBe(1);
     expect(h.wa.sent.at(-1)?.body).toBe(`¡Listo! Tu pedido es ${order.code}.`);
   });
 

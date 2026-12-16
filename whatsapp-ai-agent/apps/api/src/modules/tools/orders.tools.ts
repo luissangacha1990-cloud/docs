@@ -20,7 +20,9 @@ function orderCode(): string {
   return randomBytes(4).toString('hex').toUpperCase().slice(0, 6);
 }
 
-export function orderTools(prisma: PrismaService): ToolDefinition[] {
+export type OrderCreatedHook = (ctx: { tenantId: string; contactId: string; conversationId: string }, orderCode: string) => Promise<unknown>;
+
+export function orderTools(prisma: PrismaService, onOrderCreated?: OrderCreatedHook): ToolDefinition[] {
   return [
     defineTool({
       name: 'create_song_order',
@@ -49,6 +51,7 @@ export function orderTools(prisma: PrismaService): ToolDefinition[] {
               },
             });
             await prisma.contact.update({ where: { id: ctx.contactId }, data: { stage: 'NEGOTIATION' } });
+            if (onOrderCreated) await onOrderCreated(ctx, order.code);
             return {
               ok: true,
               data: {

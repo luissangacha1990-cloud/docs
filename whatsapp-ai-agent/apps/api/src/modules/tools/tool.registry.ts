@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { PrismaService } from '../../common/prisma/prisma.service';
 import { AuditService } from '../../common/audit/audit.service';
 import { ConversationsService } from '../messaging/conversations.service';
+import { AutomationsService } from '../automations/automations.service';
 import { KnowledgeService } from '../knowledge/knowledge.service';
 import { appointmentTools } from './appointments.tools';
 import { catalogTools } from './catalog.tools';
@@ -29,10 +30,13 @@ export class ToolRegistry {
     private readonly audit: AuditService,
     conversations: ConversationsService,
     knowledge: KnowledgeService,
+    automations: AutomationsService,
   ) {
     for (const t of [
       ...catalogTools(prisma),
-      ...orderTools(prisma),
+      ...orderTools(prisma, (ctx, code) =>
+        automations.fire('order.created', { tenantId: ctx.tenantId, contactId: ctx.contactId, conversationId: ctx.conversationId, text: code }).catch((err) => this.logger.error(`Automatizaciones order.created fallaron: ${String(err)}`)),
+      ),
       ...crmTools(prisma),
       ...appointmentTools(prisma),
       ...supportTools(prisma, conversations),

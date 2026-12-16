@@ -1,0 +1,21 @@
+# Changelog
+
+Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
+
+## [0.1.0] — 2026-12-16
+### Añadido
+- API NestJS (procesos `api` y `worker`): webhook oficial de WhatsApp Cloud API con verificación de firma e idempotencia; colas BullMQ de entrada, IA, salida y mensajes muertos con reintentos exponenciales.
+- Agente con Claude (Messages API, bucle de herramientas propio): 18 herramientas con permisos, confirmación verificada, traspaso a humano, imágenes/PDF, notas de voz (ElevenLabs opcional), agrupación de ráfagas, lock por conversación, caché de prompts, fallbacks del servidor, registro de uso y coste.
+- Pedidos de canciones con brief creativo; CRM (contactos, pipeline, memorias, tickets, quejas, tareas, citas, oportunidades).
+- Base de conocimiento PDF/DOCX/TXT/MD/CSV/JSON con pgvector (Voyage) y búsqueda léxica de respaldo.
+- Automatizaciones por evento (`conversation.created`, `message.inbound`, `order.created`) con horarios y límites.
+- Multiempresa con roles, planes y cuotas; auth JWT + refresh rotatorio; cifrado AES-256-GCM de credenciales; auditoría; consentimiento/baja; ventana de 24 h.
+- Panel Next.js: dashboard, conversaciones, contactos, pedidos, productos, conocimiento, automatizaciones, configuración; modo claro/oscuro.
+- Docker Compose (desarrollo y producción con Caddy/HTTPS), copias de seguridad, CLI de alta de empresa, seed DEMO.
+- 46 pruebas automatizadas (unitarias, integración y concurrencia) y humo Playwright del panel.
+
+### Corregido durante el desarrollo
+- Orden de mensajes: se usa la hora de recepción del servidor (la de Meta tiene precisión de segundos).
+- Efecto de React que devolvía una promesa como limpieza (rompía la bandeja en Chromium reciente).
+- `pino-pretty` requerido en imágenes de producción con `NODE_ENV=development`.
+- Copias de seguridad ahora incluyen `--clean` para poder restaurar sobre una base existente.

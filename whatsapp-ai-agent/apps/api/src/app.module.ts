@@ -14,6 +14,15 @@ import { AutomationsController } from './modules/automations/automations.control
 import { AnalyticsController } from './modules/analytics/analytics.controller';
 import { HealthController } from './modules/health/health.controller';
 
+function prettyAvailable(): boolean {
+  try {
+    require.resolve('pino-pretty');
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function loggerModule() {
   const env = loadEnv();
   return LoggerModule.forRoot({
@@ -21,7 +30,7 @@ export function loggerModule() {
       level: env.LOG_LEVEL,
       // Nunca registrar cabeceras de autorización ni cuerpos con datos personales.
       redact: ['req.headers.authorization', 'req.headers.cookie', 'req.headers["x-hub-signature-256"]'],
-      transport: env.NODE_ENV === 'development' ? { target: 'pino-pretty', options: { singleLine: true } } : undefined,
+      transport: env.NODE_ENV === 'development' && prettyAvailable() ? { target: 'pino-pretty', options: { singleLine: true } } : undefined,
       serializers: {
         req: (req: { id: unknown; method: string; url: string }) => ({ id: req.id, method: req.method, url: req.url.split('?')[0] }),
         res: (res: { statusCode: number }) => ({ statusCode: res.statusCode }),

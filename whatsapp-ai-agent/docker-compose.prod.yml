@@ -1,0 +1,22 @@
+# Superposición de producción: HTTPS automático con Caddy (Let's Encrypt) y puertos internos.
+# Uso: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+services:
+  api:
+    ports: !reset []
+    environment:
+      NODE_ENV: production
+  web:
+    ports: !reset []
+  caddy:
+    image: caddy:2
+    ports: ["80:80", "443:443"]
+    environment:
+      API_DOMAIN: ${API_DOMAIN:?define API_DOMAIN}
+      APP_DOMAIN: ${APP_DOMAIN:?define APP_DOMAIN}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+    depends_on: [api, web]
+    restart: unless-stopped
+volumes:
+  caddydata:
