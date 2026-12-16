@@ -10,17 +10,19 @@ const {fontFamily} = loadFont('normal', {weights: ['500', '700', '800', '900'], 
 const FPS = 30;
 const s = (sec: number) => Math.round(sec * FPS);
 
-// Scene timeline (seconds)
-const SCENES = {
-  hook: [0, 7],
-  turn: [7, 9.5],
-  ginger: [9.5, 20],
-  turmeric: [20, 34],
-  chamomile: [34, 43.5],
-  mint: [43.5, 53],
-  close: [53, 62],
-} as const;
-export const TOTAL = s(62);
+// Narration starts VO_LEAD seconds into each scene; each scene lasts as long as its voice clip plus a short tail.
+const VO_LEAD = 0.25;
+const DUR = {hook: 10.4, turn: 2.3, ginger: 10.5, turmeric: 18.9, chamomile: 10.8, mint: 9.5, close: 10.8};
+type Key = keyof typeof DUR;
+const ORDER: Key[] = ['hook', 'turn', 'ginger', 'turmeric', 'chamomile', 'mint', 'close'];
+const SCENES = {} as Record<Key, readonly [number, number]>;
+ORDER.reduce((t0, k) => {
+  SCENES[k] = [t0, t0 + DUR[k]];
+  return t0 + DUR[k];
+}, 0);
+export const TOTAL = s(SCENES.close[1]);
+// time (s) within a scene at which a word is spoken, from the narration's word timestamps
+const v = (sec: number) => s(VO_LEAD + sec);
 
 const CREAM = '#FFF8EC';
 const useLand = () => {
@@ -75,7 +77,8 @@ const Bubbles: React.FC<{color: string}> = ({color}) => {
 const Hook: React.FC = () => {
   const frame = useCurrentFrame();
   const words = ['¿Tu', 'médico', 'sabe', 'que', 'tomas'];
-  const shake = frame > 40 && frame < 60 ? Math.sin(frame * 2.2) * 6 : 0;
+  const wordAt = [0, 0.24, 0.64, 0.96, 1.12];
+  const shake = frame > v(1.44) + 10 && frame < v(1.44) + 30 ? Math.sin(frame * 2.2) * 6 : 0;
   const land = useLand();
   return (
     <AbsoluteFill style={{background: 'linear-gradient(160deg,#2A1A0B 0%,#5B3209 55%,#C26A00 100%)'}}>
@@ -84,32 +87,32 @@ const Hook: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', order: land ? 0 : 0}}>
         <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0 26px', width: 900}}>
           {words.map((w, i) => (
-            <Pop key={w} delay={i * 5}><span style={{fontSize: 104, fontWeight: 800, color: CREAM}}>{w}</span></Pop>
+            <Pop key={w} delay={v(wordAt[i])}><span style={{fontSize: 104, fontWeight: 800, color: CREAM}}>{w}</span></Pop>
           ))}
         </div>
-        <Pop delay={30} from="scale" style={{marginTop: 10}}>
+        <Pop delay={v(1.44)} from="scale" style={{marginTop: 10}}>
           <div style={{fontSize: 170, fontWeight: 900, color: '#FFB020', transform: `translateX(${shake}px)`, textShadow: '0 10px 0 #7A3F00'}}>
             CÚRCUMA?
           </div>
         </Pop>
         {!land && (
-          <Pop delay={55} style={{marginTop: 30}}>
+          <Pop delay={v(2.4)} style={{marginTop: 30}}>
             <Float><Turmeric size={380} /></Float>
           </Pop>
         )}
-        <Pop delay={95} style={{marginTop: 20}}>
+        <Pop delay={v(3.44)} style={{marginTop: 20}}>
           <div style={{background: CREAM, color: INK, fontSize: 64, fontWeight: 900, padding: '18px 40px', borderRadius: 24}}>
             4 hierbas que <span style={{color: '#1F8A4C'}}>SÍ</span> funcionan
           </div>
         </Pop>
-        <Pop delay={135} style={{marginTop: 34}}>
+        <Pop delay={v(6.36)} style={{marginTop: 34}}>
           <div style={{fontSize: 54, fontWeight: 700, color: CREAM, textAlign: 'center', width: 860}}>
             …y el riesgo que nadie te cuenta <span style={{color: '#FFB020'}}>antes de comprarlas</span>
           </div>
         </Pop>
         </div>
         {land && (
-          <Pop delay={55} from="scale">
+          <Pop delay={v(2.4)} from="scale">
             <Float><Turmeric size={600} /></Float>
           </Pop>
         )}
@@ -194,7 +197,7 @@ const B: React.FC<{children: React.ReactNode; c?: string}> = ({children, c = '#C
 /* ---------- CLOSE ---------- */
 const Close: React.FC = () => {
   const frame = useCurrentFrame();
-  const pulse = 1 + Math.max(0, Math.sin((frame - s(5.5)) / 6)) * 0.06 * (frame > s(5.5) ? 1 : 0);
+  const pulse = 1 + Math.max(0, Math.sin((frame - v(8)) / 6)) * 0.06 * (frame > v(8) ? 1 : 0);
   const land = useLand();
   return (
     <AbsoluteFill style={{background: 'linear-gradient(170deg,#0F3D2A 0%,#1F6B45 100%)'}}>
@@ -213,17 +216,17 @@ const Close: React.FC = () => {
         </div>
         </div>
         <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-        <Pop delay={s(1.8)} style={{marginTop: land ? 0 : 40}}>
+        <Pop delay={v(3.2)} style={{marginTop: land ? 0 : 40}}>
           <div style={{fontSize: 56, fontWeight: 700, color: CREAM, textAlign: 'center', width: land ? 760 : 880, lineHeight: 1.2}}>
             ¿Tomas medicamentos o estás embarazada?
           </div>
         </Pop>
-        <Pop delay={s(3.2)} style={{marginTop: 24}}>
+        <Pop delay={v(6.08)} style={{marginTop: 24}}>
           <div style={{fontSize: 70, fontWeight: 900, color: INK, background: '#FFB020', padding: '16px 40px', borderRadius: 24}}>
             Pregunta primero
           </div>
         </Pop>
-        <Pop delay={s(5)} style={{marginTop: 70}}>
+        <Pop delay={v(7.52)} style={{marginTop: 70}}>
           <div style={{transform: `scale(${pulse})`, display: 'flex', alignItems: 'center', gap: 24, background: CREAM, borderRadius: 999, padding: '22px 44px'}}>
             <svg width="56" height="70" viewBox="0 0 56 70"><path d="M4 4 H52 V66 L28 48 L4 66 Z" fill="#1F6B45" /></svg>
             <span style={{fontSize: land ? 44 : 52, fontWeight: 900, color: INK}}>Guárdalo para tenerlo a mano</span>
@@ -274,21 +277,21 @@ const POPS: number[] = [];
 
 const herbItems = {
   ginger: [
-    {kind: 'ok', at: 1.2, text: <>Alivia las <B>náuseas</B>, incluso en el embarazo</>},
-    {kind: 'warn', at: 5.0, text: <>¿Tomas <B>anticoagulantes</B>? Consulta antes</>},
+    {kind: 'ok', at: VO_LEAD + 2.0, text: <>Alivia las <B>náuseas</B>, incluso en el embarazo</>},
+    {kind: 'warn', at: VO_LEAD + 6.48, text: <>¿Tomas <B>anticoagulantes</B>? Consulta antes</>},
   ] as Item[],
   turmeric: [
-    {kind: 'ok', at: 1.2, text: <>Puede reducir el dolor de la <B>artrosis de rodilla</B></>},
-    {kind: 'tip', at: 4.6, text: <>Sola se absorbe mal: tómala con <B c="#2C6BD6">pimienta negra</B></>},
-    {kind: 'warn', at: 8.2, text: <>En suplemento: interactúa con <B>anticoagulantes</B> y, en casos raros, daña el <B>hígado</B></>},
+    {kind: 'ok', at: VO_LEAD + 1.92, text: <>Puede reducir el dolor de la <B>artrosis de rodilla</B></>},
+    {kind: 'tip', at: VO_LEAD + 6.48, text: <>Sola se absorbe mal: tómala con <B c="#2C6BD6">pimienta negra</B></>},
+    {kind: 'warn', at: VO_LEAD + 10.16, text: <>En suplemento: interactúa con <B>anticoagulantes</B> y, en casos raros, daña el <B>hígado</B></>},
   ] as Item[],
   chamomile: [
-    {kind: 'ok', at: 1.2, text: <>Puede ayudar con la <B>ansiedad leve</B></>},
-    {kind: 'warn', at: 4.6, text: <>Evítala si eres alérgico a la <B>ambrosía</B> o las <B>margaritas</B></>},
+    {kind: 'ok', at: VO_LEAD + 2.24, text: <>Puede ayudar con la <B>ansiedad leve</B></>},
+    {kind: 'warn', at: VO_LEAD + 6.4, text: <>Evítala si eres alérgico a la <B>ambrosía</B> o las <B>margaritas</B></>},
   ] as Item[],
   mint: [
-    {kind: 'ok', at: 1.2, text: <>El aceite en <B>cápsulas entéricas</B> alivia el <B>colon irritable</B></>},
-    {kind: 'warn', at: 4.8, text: <>Puede <B>empeorar el reflujo</B></>},
+    {kind: 'ok', at: VO_LEAD + 2.0, text: <>El aceite en <B>cápsulas entéricas</B> alivia el <B>colon irritable</B></>},
+    {kind: 'warn', at: VO_LEAD + 6.56, text: <>Puede <B>empeorar el reflujo</B></>},
   ] as Item[],
 };
 (Object.keys(herbItems) as (keyof typeof herbItems)[]).forEach((k) => {
@@ -313,15 +316,20 @@ export const HierbasShort: React.FC = () => (
     </Scene>
     <Scene range={SCENES.close}><Close /></Scene>
     <Progress />
-    <Audio src={staticFile('music.mp3')} volume={(f) => interpolate(f, [0, 20, TOTAL - 45, TOTAL], [0, 0.55, 0.55, 0], {extrapolateRight: 'clamp'})} />
+    <Audio src={staticFile('music.mp3')} volume={(f) => interpolate(f, [0, 20, TOTAL - 45, TOTAL], [0, 0.16, 0.16, 0], {extrapolateRight: 'clamp'})} />
+    {ORDER.map((k) => (
+      <Sequence key={`vo-${k}`} from={s(SCENES[k][0] + VO_LEAD)} durationInFrames={s(DUR[k])}>
+        <Audio src={staticFile(`vo/${k}.mp3`)} />
+      </Sequence>
+    ))}
     {POPS.map((t, i) => (
       <Sequence key={i} from={s(t)} durationInFrames={s(1)}>
-        <Audio src={staticFile('pop.wav')} volume={0.5} />
+        <Audio src={staticFile('pop.wav')} volume={0.3} />
       </Sequence>
     ))}
     {[SCENES.turn[0], SCENES.ginger[0], SCENES.turmeric[0], SCENES.chamomile[0], SCENES.mint[0], SCENES.close[0]].map((t, i) => (
       <Sequence key={`w${i}`} from={Math.max(0, s(t) - 6)} durationInFrames={s(1)}>
-        <Audio src={staticFile('whoosh.wav')} volume={0.35} />
+        <Audio src={staticFile('whoosh.wav')} volume={0.25} />
       </Sequence>
     ))}
   </AbsoluteFill>
