@@ -6,7 +6,8 @@
     "studio": "remotion studio src/index.ts",
     "timings": "npx tsx scripts/timings.mjs",
     "render": "remotion render src/index.ts SaludIntestinal out/salud_intestinal_16x9.mp4 --codec=h264 --crf=18",
-    "thumbnail": "remotion still src/index.ts Miniatura out/miniatura.png"
+    "thumbnail": "remotion still src/index.ts Miniatura out/miniatura.png",
+    "shorts": "for id in h1 h2 h3 h4 h5 h6 h7; do remotion render src/index.ts Short-$id out/shorts/short_$id.mp4; done"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.550",

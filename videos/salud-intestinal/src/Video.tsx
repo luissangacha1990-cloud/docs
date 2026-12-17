@@ -5,19 +5,19 @@ import {ICONS} from './Icons';
 import {SECTIONS, type Card, type Section} from './script';
 import TIMINGS from './timings.json';
 
-const {fontFamily} = loadFont('normal', {weights: ['500', '700', '800', '900'], subsets: ['latin', 'latin-ext']});
+export const {fontFamily} = loadFont('normal', {weights: ['500', '700', '800', '900'], subsets: ['latin', 'latin-ext']});
 
 export const FPS = 30;
 const s = (sec: number) => Math.round(sec * FPS);
-const CREAM = '#FFF8EC';
-const INK = '#1E1A16';
+export const CREAM = '#FFF8EC';
+export const INK = '#1E1A16';
 
 // Narration starts LEAD s into each section and the section ends TAIL s after it.
 const LEAD = 0.6;
 const TAIL = 0.9;
 
 type Timing = {duration: number; sentences: {start: number; end: number; w?: number[]}[]};
-const T = TIMINGS as Record<string, Timing>;
+export const T = TIMINGS as Record<string, Timing>;
 
 const TIMELINE = (() => {
   let t0 = 0;
@@ -43,12 +43,12 @@ const usePop = (delay: number) => {
   const {fps} = useVideoConfig();
   return spring({frame: frame - delay, fps, config: {damping: 14, mass: 0.7}});
 };
-const Pop: React.FC<{delay: number; children: React.ReactNode; style?: React.CSSProperties; scale?: boolean}> = ({delay, children, style, scale}) => {
+export const Pop: React.FC<{delay: number; children: React.ReactNode; style?: React.CSSProperties; scale?: boolean}> = ({delay, children, style, scale}) => {
   const p = usePop(delay);
   const transform = scale ? `scale(${interpolate(p, [0, 1], [0.5, 1])})` : `translateY(${interpolate(p, [0, 1], [50, 0])}px)`;
   return <div style={{opacity: Math.min(1, p * 1.4), transform, ...style}}>{children}</div>;
 };
-const Float: React.FC<{children: React.ReactNode}> = ({children}) => {
+export const Float: React.FC<{children: React.ReactNode}> = ({children}) => {
   const f = useCurrentFrame();
   return <div style={{transform: `translateY(${Math.sin(f / 45) * 14}px) rotate(${Math.sin(f / 80) * 3}deg)`}}>{children}</div>;
 };
@@ -64,7 +64,7 @@ const Bubbles: React.FC<{color: string}> = ({color}) => {
   );
 };
 
-const KIND = {
+export const KIND = {
   ok: {label: '✓', bg: '#1F8A4C'},
   tip: {label: '+', bg: '#2C6BD6'},
   warn: {label: '!', bg: '#D6452C'},
@@ -256,7 +256,7 @@ const SectionView: React.FC<{sec: Section; dur: number}> = ({sec, dur}) => {
 };
 
 /* ---------- chapter bar + brand ---------- */
-const CHAPTERS = ['Microbiota', 'Comer con calma', 'Fibra', 'Plantas', 'Agua', 'Movimiento', 'Sueño'];
+export const CHAPTERS = ['Microbiota', 'Comer con calma', 'Fibra', 'Plantas', 'Agua', 'Movimiento', 'Sueño'];
 const HABITS = SECTIONS.map((x, i) => ({x, i})).filter(({x}) => /^h\d$/.test(x.id));
 const ChapterBar: React.FC = () => {
   const frame = useCurrentFrame();

@@ -6,6 +6,7 @@ Proyecto de [Remotion](https://www.remotion.dev/) que genera un vídeo largo de 
 |---|---|---|
 | `SaludIntestinal` | 1920×1080, 30 fps | `out/salud_intestinal_16x9.mp4` |
 | `Miniatura` | 1280×720 | `out/miniatura.png` |
+| `Short-h1` … `Short-h7` | 1080×1920 (9:16), ~1 min | `out/shorts/short_h1.mp4` … |
 
 ## Uso
 
@@ -14,12 +15,14 @@ npm install
 npm run studio      # vista previa en el navegador
 npm run render      # vídeo
 npm run thumbnail   # miniatura
+npm run shorts      # los 7 Shorts verticales
 ```
 
 ## Dónde cambiar cosas
 
 - `src/script.ts`: el guion. Cada sección tiene sus frases (lo que se narra) y sus tarjetas (lo que aparece en pantalla y en qué frase).
 - `src/Video.tsx`: diseño, subtítulos, barra de capítulos, cierre y miniatura.
+- `src/Shorts.tsx`: los Shorts, uno por hábito. Cada uno empieza con un gancho propio (`public/shorts/hook_<id>.mp3`), sigue con el tramo del hábito del vídeo largo (frases indicadas en `RANGE`) y termina con un cierre común (`public/shorts/cta.mp3`).
 - `src/Icons.tsx`: iconos SVG de cada hábito.
 - `public/vo/`: narración generada con ElevenLabs (voz "Luis", modelo eleven_v4), un clip por sección.
 - `scripts/words/`: marcas de tiempo por palabra que devolvió ElevenLabs.
