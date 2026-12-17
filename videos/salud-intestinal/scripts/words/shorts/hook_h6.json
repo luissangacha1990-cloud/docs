@@ -1,0 +1,77 @@
+[
+  {
+    "text": "Un",
+    "start": 0,
+    "end": 0.16
+  },
+  {
+    "text": "paseo",
+    "start": 0.24,
+    "end": 0.56
+  },
+  {
+    "text": "corto",
+    "start": 0.64,
+    "end": 0.88
+  },
+  {
+    "text": "después",
+    "start": 1,
+    "end": 1.28
+  },
+  {
+    "text": "de",
+    "start": 1.32,
+    "end": 1.36
+  },
+  {
+    "text": "comer",
+    "start": 1.44,
+    "end": 1.76
+  },
+  {
+    "text": "puede",
+    "start": 2,
+    "end": 2.24
+  },
+  {
+    "text": "ayudar",
+    "start": 2.32,
+    "end": 2.64
+  },
+  {
+    "text": "a",
+    "start": 2.667,
+    "end": 2.693
+  },
+  {
+    "text": "tu",
+    "start": 2.72,
+    "end": 2.8
+  },
+  {
+    "text": "digestión.",
+    "start": 2.88,
+    "end": 3.84
+  },
+  {
+    "text": "Te",
+    "start": 3.88,
+    "end": 3.92
+  },
+  {
+    "text": "explico",
+    "start": 4.04,
+    "end": 4.32
+  },
+  {
+    "text": "por",
+    "start": 4.4,
+    "end": 4.48
+  },
+  {
+    "text": "qué.",
+    "start": 4.56,
+    "end": 5.04
+  }
+]

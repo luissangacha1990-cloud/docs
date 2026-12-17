@@ -1,0 +1,697 @@
+[
+  {
+    "text": "Hábito",
+    "start": 0,
+    "end": 0.4
+  },
+  {
+    "text": "número",
+    "start": 0.56,
+    "end": 0.8
+  },
+  {
+    "text": "cinco:",
+    "start": 0.96,
+    "end": 1.84
+  },
+  {
+    "text": "beber",
+    "start": 1.92,
+    "end": 2.32
+  },
+  {
+    "text": "suficiente",
+    "start": 2.4,
+    "end": 3.12
+  },
+  {
+    "text": "agua.",
+    "start": 3.2,
+    "end": 3.84
+  },
+  {
+    "text": "La",
+    "start": 4.16,
+    "end": 4.24
+  },
+  {
+    "text": "fibra",
+    "start": 4.4,
+    "end": 4.64
+  },
+  {
+    "text": "y",
+    "start": 4.72,
+    "end": 4.76
+  },
+  {
+    "text": "el",
+    "start": 4.8,
+    "end": 4.88
+  },
+  {
+    "text": "agua",
+    "start": 4.96,
+    "end": 5.2
+  },
+  {
+    "text": "trabajan",
+    "start": 5.28,
+    "end": 5.68
+  },
+  {
+    "text": "en",
+    "start": 5.76,
+    "end": 5.84
+  },
+  {
+    "text": "equipo.",
+    "start": 5.96,
+    "end": 6.56
+  },
+  {
+    "text": "La",
+    "start": 6.8,
+    "end": 6.88
+  },
+  {
+    "text": "fibra",
+    "start": 7.04,
+    "end": 7.36
+  },
+  {
+    "text": "retiene",
+    "start": 7.44,
+    "end": 7.84
+  },
+  {
+    "text": "agua",
+    "start": 7.92,
+    "end": 8.08
+  },
+  {
+    "text": "en",
+    "start": 8.16,
+    "end": 8.2
+  },
+  {
+    "text": "el",
+    "start": 8.24,
+    "end": 8.32
+  },
+  {
+    "text": "intestino,",
+    "start": 8.4,
+    "end": 9.28
+  },
+  {
+    "text": "y",
+    "start": 9.32,
+    "end": 9.36
+  },
+  {
+    "text": "eso",
+    "start": 9.44,
+    "end": 9.68
+  },
+  {
+    "text": "hace",
+    "start": 9.76,
+    "end": 9.92
+  },
+  {
+    "text": "que",
+    "start": 10,
+    "end": 10.08
+  },
+  {
+    "text": "las",
+    "start": 10.2,
+    "end": 10.32
+  },
+  {
+    "text": "heces",
+    "start": 10.4,
+    "end": 10.64
+  },
+  {
+    "text": "sean",
+    "start": 10.72,
+    "end": 10.96
+  },
+  {
+    "text": "más",
+    "start": 11.04,
+    "end": 11.2
+  },
+  {
+    "text": "blandas",
+    "start": 11.28,
+    "end": 11.76
+  },
+  {
+    "text": "y",
+    "start": 11.84,
+    "end": 11.92
+  },
+  {
+    "text": "fáciles",
+    "start": 12,
+    "end": 12.48
+  },
+  {
+    "text": "de",
+    "start": 12.507,
+    "end": 12.533
+  },
+  {
+    "text": "expulsar.",
+    "start": 12.56,
+    "end": 13.2
+  },
+  {
+    "text": "Si",
+    "start": 13.76,
+    "end": 13.84
+  },
+  {
+    "text": "aumentas",
+    "start": 13.88,
+    "end": 14.24
+  },
+  {
+    "text": "la",
+    "start": 14.32,
+    "end": 14.4
+  },
+  {
+    "text": "fibra",
+    "start": 14.48,
+    "end": 14.72
+  },
+  {
+    "text": "pero",
+    "start": 14.88,
+    "end": 15.04
+  },
+  {
+    "text": "bebes",
+    "start": 15.08,
+    "end": 15.36
+  },
+  {
+    "text": "poco,",
+    "start": 15.44,
+    "end": 16.08
+  },
+  {
+    "text": "puedes",
+    "start": 16.12,
+    "end": 16.4
+  },
+  {
+    "text": "empeorar",
+    "start": 16.48,
+    "end": 16.88
+  },
+  {
+    "text": "el",
+    "start": 16.92,
+    "end": 16.96
+  },
+  {
+    "text": "estreñimiento",
+    "start": 17.04,
+    "end": 17.76
+  },
+  {
+    "text": "en",
+    "start": 17.8,
+    "end": 17.84
+  },
+  {
+    "text": "lugar",
+    "start": 17.92,
+    "end": 18.16
+  },
+  {
+    "text": "de",
+    "start": 18.2,
+    "end": 18.24
+  },
+  {
+    "text": "mejorarlo.",
+    "start": 18.32,
+    "end": 19.24
+  },
+  {
+    "text": "No",
+    "start": 19.6,
+    "end": 19.68
+  },
+  {
+    "text": "existe",
+    "start": 19.76,
+    "end": 20
+  },
+  {
+    "text": "una",
+    "start": 20.08,
+    "end": 20.16
+  },
+  {
+    "text": "cifra",
+    "start": 20.24,
+    "end": 20.48
+  },
+  {
+    "text": "exacta",
+    "start": 20.68,
+    "end": 20.96
+  },
+  {
+    "text": "que",
+    "start": 21.04,
+    "end": 21.12
+  },
+  {
+    "text": "sirva",
+    "start": 21.16,
+    "end": 21.44
+  },
+  {
+    "text": "para",
+    "start": 21.52,
+    "end": 21.6
+  },
+  {
+    "text": "todo",
+    "start": 21.76,
+    "end": 21.92
+  },
+  {
+    "text": "el",
+    "start": 22,
+    "end": 22.04
+  },
+  {
+    "text": "mundo:",
+    "start": 22.08,
+    "end": 22.88
+  },
+  {
+    "text": "depende",
+    "start": 23.04,
+    "end": 23.28
+  },
+  {
+    "text": "de",
+    "start": 23.32,
+    "end": 23.36
+  },
+  {
+    "text": "tu",
+    "start": 23.44,
+    "end": 23.52
+  },
+  {
+    "text": "tamaño,",
+    "start": 23.56,
+    "end": 24.24
+  },
+  {
+    "text": "del",
+    "start": 24.32,
+    "end": 24.4
+  },
+  {
+    "text": "calor",
+    "start": 24.48,
+    "end": 24.88
+  },
+  {
+    "text": "y",
+    "start": 25.04,
+    "end": 25.12
+  },
+  {
+    "text": "de",
+    "start": 25.16,
+    "end": 25.2
+  },
+  {
+    "text": "tu",
+    "start": 25.28,
+    "end": 25.36
+  },
+  {
+    "text": "actividad.",
+    "start": 25.48,
+    "end": 26
+  },
+  {
+    "text": "Una",
+    "start": 26.48,
+    "end": 26.64
+  },
+  {
+    "text": "referencia",
+    "start": 26.76,
+    "end": 27.12
+  },
+  {
+    "text": "sencilla",
+    "start": 27.2,
+    "end": 27.76
+  },
+  {
+    "text": "es",
+    "start": 27.84,
+    "end": 27.92
+  },
+  {
+    "text": "el",
+    "start": 28,
+    "end": 28.08
+  },
+  {
+    "text": "color",
+    "start": 28.16,
+    "end": 28.4
+  },
+  {
+    "text": "de",
+    "start": 28.44,
+    "end": 28.48
+  },
+  {
+    "text": "la",
+    "start": 28.52,
+    "end": 28.56
+  },
+  {
+    "text": "orina:",
+    "start": 28.64,
+    "end": 29.36
+  },
+  {
+    "text": "si",
+    "start": 29.44,
+    "end": 29.52
+  },
+  {
+    "text": "es",
+    "start": 29.6,
+    "end": 29.68
+  },
+  {
+    "text": "amarilla",
+    "start": 29.8,
+    "end": 30.08
+  },
+  {
+    "text": "clara,",
+    "start": 30.16,
+    "end": 30.64
+  },
+  {
+    "text": "probablemente",
+    "start": 30.76,
+    "end": 31.36
+  },
+  {
+    "text": "vas",
+    "start": 31.44,
+    "end": 31.6
+  },
+  {
+    "text": "bien",
+    "start": 31.68,
+    "end": 31.84
+  },
+  {
+    "text": "hidratado.",
+    "start": 31.92,
+    "end": 32.48
+  },
+  {
+    "text": "Prioriza",
+    "start": 33.04,
+    "end": 33.52
+  },
+  {
+    "text": "el",
+    "start": 33.6,
+    "end": 33.68
+  },
+  {
+    "text": "agua,",
+    "start": 33.84,
+    "end": 34.32
+  },
+  {
+    "text": "ten",
+    "start": 34.4,
+    "end": 34.56
+  },
+  {
+    "text": "una",
+    "start": 34.6,
+    "end": 34.64
+  },
+  {
+    "text": "botella",
+    "start": 34.72,
+    "end": 35.04
+  },
+  {
+    "text": "a",
+    "start": 35.08,
+    "end": 35.12
+  },
+  {
+    "text": "mano",
+    "start": 35.2,
+    "end": 35.44
+  },
+  {
+    "text": "y",
+    "start": 35.6,
+    "end": 35.68
+  },
+  {
+    "text": "recuerda",
+    "start": 35.76,
+    "end": 36.08
+  },
+  {
+    "text": "que",
+    "start": 36.16,
+    "end": 36.24
+  },
+  {
+    "text": "las",
+    "start": 36.32,
+    "end": 36.4
+  },
+  {
+    "text": "frutas,",
+    "start": 36.48,
+    "end": 37.04
+  },
+  {
+    "text": "las",
+    "start": 37.12,
+    "end": 37.2
+  },
+  {
+    "text": "verduras",
+    "start": 37.28,
+    "end": 37.76
+  },
+  {
+    "text": "y",
+    "start": 37.92,
+    "end": 37.96
+  },
+  {
+    "text": "las",
+    "start": 38,
+    "end": 38.16
+  },
+  {
+    "text": "sopas",
+    "start": 38.2,
+    "end": 38.56
+  },
+  {
+    "text": "también",
+    "start": 38.88,
+    "end": 39.28
+  },
+  {
+    "text": "aportan",
+    "start": 39.36,
+    "end": 39.68
+  },
+  {
+    "text": "líquidos.",
+    "start": 39.76,
+    "end": 40.32
+  },
+  {
+    "text": "Un",
+    "start": 40.88,
+    "end": 40.96
+  },
+  {
+    "text": "truco",
+    "start": 41.04,
+    "end": 41.28
+  },
+  {
+    "text": "práctico:",
+    "start": 41.32,
+    "end": 42.32
+  },
+  {
+    "text": "bebe",
+    "start": 42.36,
+    "end": 42.56
+  },
+  {
+    "text": "un",
+    "start": 42.6,
+    "end": 42.64
+  },
+  {
+    "text": "vaso",
+    "start": 42.72,
+    "end": 42.88
+  },
+  {
+    "text": "de",
+    "start": 42.96,
+    "end": 43.04
+  },
+  {
+    "text": "agua",
+    "start": 43.12,
+    "end": 43.28
+  },
+  {
+    "text": "al",
+    "start": 43.32,
+    "end": 43.36
+  },
+  {
+    "text": "levantarte",
+    "start": 43.52,
+    "end": 44
+  },
+  {
+    "text": "y",
+    "start": 44.24,
+    "end": 44.32
+  },
+  {
+    "text": "otro",
+    "start": 44.4,
+    "end": 44.64
+  },
+  {
+    "text": "con",
+    "start": 44.72,
+    "end": 44.88
+  },
+  {
+    "text": "cada",
+    "start": 44.96,
+    "end": 45.12
+  },
+  {
+    "text": "comida.",
+    "start": 45.2,
+    "end": 45.68
+  },
+  {
+    "text": "Y",
+    "start": 46.08,
+    "end": 46.16
+  },
+  {
+    "text": "si",
+    "start": 46.2,
+    "end": 46.24
+  },
+  {
+    "text": "tienes",
+    "start": 46.32,
+    "end": 46.56
+  },
+  {
+    "text": "alguna",
+    "start": 46.64,
+    "end": 46.8
+  },
+  {
+    "text": "enfermedad",
+    "start": 46.88,
+    "end": 47.36
+  },
+  {
+    "text": "renal",
+    "start": 47.44,
+    "end": 47.84
+  },
+  {
+    "text": "o",
+    "start": 47.92,
+    "end": 48
+  },
+  {
+    "text": "cardíaca,",
+    "start": 48.08,
+    "end": 48.88
+  },
+  {
+    "text": "pregunta",
+    "start": 48.96,
+    "end": 49.28
+  },
+  {
+    "text": "a",
+    "start": 49.32,
+    "end": 49.36
+  },
+  {
+    "text": "tu",
+    "start": 49.4,
+    "end": 49.44
+  },
+  {
+    "text": "médico",
+    "start": 49.52,
+    "end": 49.84
+  },
+  {
+    "text": "cuánto",
+    "start": 50,
+    "end": 50.32
+  },
+  {
+    "text": "líquido",
+    "start": 50.4,
+    "end": 50.72
+  },
+  {
+    "text": "te",
+    "start": 50.76,
+    "end": 50.8
+  },
+  {
+    "text": "conviene.",
+    "start": 50.88,
+    "end": 51.6
+  }
+]
