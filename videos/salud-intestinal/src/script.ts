@@ -1,0 +1,250 @@
+// Guion del vídeo "¿Cómo mejorar tu salud intestinal? 7 hábitos que pueden ayudar a tu digestión".
+// Cada sección es un clip de narración (public/vo/<id>.mp3). Cada frase se narra en orden;
+// una tarjeta aparece cuando empieza la frase indicada en `at` (índice de frase dentro de la sección).
+
+export type IconName = 'gut' | 'plate' | 'fiber' | 'veg' | 'water' | 'walk' | 'moon' | 'alert' | 'heart';
+export type Card = {at: number; kind: 'ok' | 'tip' | 'warn' | 'stat'; text: string};
+export type Section = {
+  id: string;
+  kicker: string;
+  title: string;
+  icon: IconName;
+  accent: string;
+  sentences: string[];
+  cards: Card[];
+};
+
+export const SECTIONS: Section[] = [
+  {
+    id: 'intro',
+    kicker: 'NATURAL',
+    title: 'Cuida tu intestino',
+    icon: 'gut',
+    accent: '#F2A007',
+    sentences: [
+      '¿Te sientes hinchado después de comer?',
+      '¿Tienes digestiones pesadas o problemas para ir al baño?',
+      'Tu salud intestinal depende de mucho más que lo que comes.',
+      'Hoy vamos a conocer siete hábitos que pueden ayudarte a mejorar tu digestión.',
+      'Y el último es el que más gente pasa por alto.',
+      'Antes de empezar: este vídeo es informativo y no sustituye la consulta con un profesional de la salud.',
+    ],
+    cards: [
+      {at: 0, kind: 'stat', text: '¿Hinchazón después de comer?'},
+      {at: 1, kind: 'stat', text: '¿Digestiones pesadas? ¿Problemas para ir al baño?'},
+      {at: 3, kind: 'ok', text: '7 hábitos para tu digestión'},
+      {at: 4, kind: 'tip', text: 'Quédate hasta el hábito 7'},
+    ],
+  },
+  {
+    id: 'h1',
+    kicker: 'Hábito 1',
+    title: 'Cuida tu microbiota',
+    icon: 'gut',
+    accent: '#E07BB0',
+    sentences: [
+      'Hábito número uno: entender y cuidar tu microbiota.',
+      'En tu intestino viven decenas de billones de microorganismos, sobre todo bacterias.',
+      'A ese conjunto se le llama microbiota intestinal, y la mayor parte vive en el intestino grueso.',
+      'No son invasores: trabajan contigo.',
+      'Ayudan a fermentar la fibra que tu cuerpo no puede digerir por sí solo, y al hacerlo producen sustancias como los ácidos grasos de cadena corta, que alimentan las células de la pared del intestino.',
+      'También participan en el entrenamiento del sistema inmunitario y en la protección frente a microorganismos dañinos.',
+      'Lo que se repite en los estudios es que una microbiota más diversa suele asociarse con una mejor salud.',
+      'Y una de las formas más sencillas de favorecer esa diversidad es comer una mayor variedad de alimentos de origen vegetal.',
+      'Guarda esa idea, porque vamos a volver a ella.',
+    ],
+    cards: [
+      {at: 1, kind: 'stat', text: 'Decenas de billones de microorganismos'},
+      {at: 4, kind: 'ok', text: 'Fermentan la fibra → ácidos grasos de cadena corta'},
+      {at: 5, kind: 'ok', text: 'Entrenan al sistema inmunitario'},
+      {at: 6, kind: 'stat', text: 'Más diversidad, mejor salud (asociación)'},
+      {at: 7, kind: 'tip', text: 'Clave: variedad de alimentos vegetales'},
+    ],
+  },
+  {
+    id: 'h2',
+    kicker: 'Hábito 2',
+    title: 'Come con calma y con regularidad',
+    icon: 'plate',
+    accent: '#F28C38',
+    sentences: [
+      'Hábito número dos: comer con calma y con regularidad.',
+      'La digestión empieza antes del estómago: empieza en la boca.',
+      'Masticar bien divide los alimentos en trozos más pequeños y facilita el trabajo de las enzimas digestivas.',
+      'Cuando comemos deprisa, masticamos menos y además tragamos más aire, lo que puede aumentar la sensación de hinchazón.',
+      'El tamaño y el tipo de comida también importan.',
+      'Las comidas muy abundantes o muy grasas tardan más en salir del estómago, y eso puede provocar pesadez.',
+      'Por otro lado, una dieta basada en productos ultraprocesados suele aportar poca fibra y mucha grasa, azúcar y sal.',
+      'Un buen punto de partida: comer sin pantallas, dejar los cubiertos en la mesa entre bocado y bocado, y mantener horarios de comida más o menos estables.',
+      'Y si notas que un alimento concreto te sienta mal una y otra vez, apúntalo y coméntalo con tu médico o con un dietista.',
+    ],
+    cards: [
+      {at: 1, kind: 'ok', text: 'Mastica bien: la digestión empieza en la boca'},
+      {at: 3, kind: 'warn', text: 'Comer rápido = más aire tragado'},
+      {at: 5, kind: 'warn', text: 'Comidas copiosas o grasas → pesadez'},
+      {at: 6, kind: 'warn', text: 'Ultraprocesados: poca fibra'},
+      {at: 7, kind: 'tip', text: 'Sin pantallas · cubiertos en la mesa · horarios estables'},
+      {at: 8, kind: 'tip', text: '¿Un alimento te sienta mal? Anótalo'},
+    ],
+  },
+  {
+    id: 'h3',
+    kicker: 'Hábito 3',
+    title: 'Aumenta la fibra',
+    icon: 'fiber',
+    accent: '#C9A227',
+    sentences: [
+      'Hábito número tres: comer más fibra.',
+      'La fibra es la parte de los vegetales que no digerimos, y precisamente por eso es tan útil.',
+      'Hay dos tipos principales.',
+      'La fibra soluble, presente en la avena, las legumbres o la manzana, forma una especie de gel y es la que más fermentan tus bacterias.',
+      'La fibra insoluble, presente en los cereales integrales, los frutos secos y la piel de muchas frutas y verduras, da volumen a las heces y ayuda a que el tránsito sea más regular.',
+      'Muchas guías recomiendan que un adulto consuma al menos veinticinco gramos de fibra al día, y una gran parte de la población no llega a esa cifra.',
+      'Ahora, un detalle importante: si hoy comes poca fibra, no la aumentes de golpe.',
+      'Súbela poco a poco, a lo largo de varias semanas, y acompáñala de agua.',
+      'Si la aumentas de repente, es normal tener más gases e hinchazón al principio.',
+    ],
+    cards: [
+      {at: 3, kind: 'ok', text: 'Soluble: avena, legumbres, manzana → forma gel'},
+      {at: 4, kind: 'ok', text: 'Insoluble: integrales, frutos secos, pieles → volumen'},
+      {at: 5, kind: 'stat', text: 'Objetivo: al menos 25 g al día'},
+      {at: 7, kind: 'tip', text: 'Súbela poco a poco y con agua'},
+      {at: 8, kind: 'warn', text: 'De golpe → más gases al principio'},
+    ],
+  },
+  {
+    id: 'h4',
+    kicker: 'Hábito 4',
+    title: 'Llena tu plato de plantas',
+    icon: 'veg',
+    accent: '#4CB86B',
+    sentences: [
+      'Hábito número cuatro: llenar tu plato de plantas.',
+      '¿Recuerdas la diversidad de la microbiota? Aquí es donde se trabaja.',
+      'Una forma práctica es la regla del plato: que la mitad sean verduras y hortalizas, una cuarta parte proteína, y la otra cuarta parte cereales, mejor integrales.',
+      'Intenta variar los colores a lo largo de la semana: cada tipo de vegetal aporta fibras y compuestos distintos.',
+      'Las legumbres merecen una mención especial: garbanzos, lentejas, alubias.',
+      'Son ricas en fibra y en proteína, pero a algunas personas les producen gases.',
+      'Para tolerarlas mejor, empieza con raciones pequeñas, déjalas en remojo y cocínalas bien, o usa legumbres de bote bien enjuagadas.',
+      'Algunas ideas fáciles: fruta entera en lugar de zumo, un puñado de frutos secos, verduras en cada comida y legumbres varias veces por semana.',
+      'También puedes probar alimentos fermentados como el yogur natural o el kéfir, si te sientan bien.',
+    ],
+    cards: [
+      {at: 2, kind: 'ok', text: '½ verduras · ¼ proteína · ¼ cereales integrales'},
+      {at: 3, kind: 'tip', text: 'Varía los colores cada semana'},
+      {at: 4, kind: 'ok', text: 'Legumbres: fibra + proteína'},
+      {at: 6, kind: 'tip', text: 'Raciones pequeñas · remojo · buena cocción'},
+      {at: 7, kind: 'tip', text: 'Fruta entera mejor que zumo'},
+      {at: 8, kind: 'ok', text: 'Fermentados: yogur natural, kéfir'},
+    ],
+  },
+  {
+    id: 'h5',
+    kicker: 'Hábito 5',
+    title: 'Bebe suficiente agua',
+    icon: 'water',
+    accent: '#3FA7E0',
+    sentences: [
+      'Hábito número cinco: beber suficiente agua.',
+      'La fibra y el agua trabajan en equipo.',
+      'La fibra retiene agua en el intestino, y eso hace que las heces sean más blandas y fáciles de expulsar.',
+      'Si aumentas la fibra pero bebes poco, puedes empeorar el estreñimiento en lugar de mejorarlo.',
+      'No existe una cifra exacta que sirva para todo el mundo: depende de tu tamaño, del calor y de tu actividad.',
+      'Una referencia sencilla es el color de la orina: si es amarilla clara, probablemente vas bien hidratado.',
+      'Prioriza el agua, ten una botella a mano y recuerda que las frutas, las verduras y las sopas también aportan líquidos.',
+      'Un truco práctico: bebe un vaso de agua al levantarte y otro con cada comida.',
+      'Y si tienes alguna enfermedad renal o cardíaca, pregunta a tu médico cuánto líquido te conviene.',
+    ],
+    cards: [
+      {at: 1, kind: 'ok', text: 'Fibra + agua = trabajo en equipo'},
+      {at: 3, kind: 'warn', text: 'Mucha fibra + poca agua → estreñimiento'},
+      {at: 5, kind: 'stat', text: 'Guía: orina amarilla clara'},
+      {at: 6, kind: 'tip', text: 'Agua primero · botella a mano'},
+      {at: 7, kind: 'tip', text: 'Un vaso al levantarte y uno con cada comida'},
+      {at: 8, kind: 'warn', text: '¿Enfermedad renal o cardíaca? Consulta'},
+    ],
+  },
+  {
+    id: 'h6',
+    kicker: 'Hábito 6',
+    title: 'Muévete cada día',
+    icon: 'walk',
+    accent: '#8E7CF0',
+    sentences: [
+      'Hábito número seis: moverte cada día.',
+      'El movimiento del cuerpo ayuda al movimiento del intestino.',
+      'La actividad física regular se asocia con un tránsito intestinal más ágil y con menos estreñimiento.',
+      'No hace falta correr una maratón.',
+      'Las recomendaciones generales hablan de unos ciento cincuenta minutos de actividad moderada a la semana, como caminar a paso ligero.',
+      'Un hábito muy sencillo es dar un paseo corto de diez o quince minutos después de comer: puede ayudar a reducir la sensación de pesadez.',
+      'Y si pasas muchas horas sentado, levántate cada hora, estírate y camina un poco.',
+      'Más ideas: sube por las escaleras en lugar de usar el ascensor, bájate una parada antes del autobús o haz una pequeña rutina de estiramientos por la mañana.',
+      'El yoga o los estiramientos suaves también pueden ayudarte a relajarte, y eso, como verás en el siguiente hábito, también influye en tu intestino.',
+    ],
+    cards: [
+      {at: 1, kind: 'ok', text: 'Mover el cuerpo ayuda a mover el intestino'},
+      {at: 4, kind: 'stat', text: '150 min a la semana de actividad moderada'},
+      {at: 5, kind: 'tip', text: 'Paseo de 10–15 min después de comer'},
+      {at: 6, kind: 'tip', text: 'Levántate cada hora'},
+      {at: 7, kind: 'tip', text: 'Escaleras · una parada antes · estiramientos'},
+    ],
+  },
+  {
+    id: 'h7',
+    kicker: 'Hábito 7',
+    title: 'Duerme bien y ten rutinas',
+    icon: 'moon',
+    accent: '#5B7BD5',
+    sentences: [
+      'Hábito número siete, el que más gente pasa por alto: dormir bien y mantener rutinas.',
+      'Tu intestino también tiene un reloj.',
+      'Las bacterias intestinales y el propio sistema digestivo siguen ritmos diarios, que se alteran cuando dormimos poco o con horarios muy irregulares.',
+      'Dormir poco se ha relacionado con peores elecciones de comida y, en algunas personas, con más molestias digestivas.',
+      'La mayoría de los adultos necesita entre siete y nueve horas de sueño.',
+      'Intenta acostarte y levantarte a horas parecidas, y deja dos o tres horas entre la cena y la cama, sobre todo si tienes reflujo.',
+      'La regularidad también vale para el baño: muchas personas tienen más facilidad por la mañana, después del desayuno.',
+      'No ignores las ganas de ir, y date tiempo, sin prisas.',
+      'Y gestiona el estrés: el intestino y el cerebro están conectados, y el estrés puede empeorar los síntomas digestivos.',
+    ],
+    cards: [
+      {at: 1, kind: 'stat', text: 'Tu intestino tiene reloj'},
+      {at: 4, kind: 'stat', text: '7 a 9 horas de sueño'},
+      {at: 5, kind: 'tip', text: 'Cena 2–3 horas antes de dormir'},
+      {at: 6, kind: 'tip', text: 'Horarios regulares, también para el baño'},
+      {at: 7, kind: 'ok', text: 'No ignores las ganas de ir'},
+      {at: 8, kind: 'tip', text: 'Intestino ↔ cerebro: gestiona el estrés'},
+    ],
+  },
+  {
+    id: 'alerta',
+    kicker: 'Importante',
+    title: 'Cuándo ir al médico',
+    icon: 'alert',
+    accent: '#D6452C',
+    sentences: [
+      'Una advertencia antes de terminar.',
+      'Si tienes sangre en las heces, pérdida de peso sin explicación, dolor abdominal intenso, o cambios en tu ritmo intestinal que duran más de unas semanas, no lo achaques a la dieta: consulta a un médico.',
+    ],
+    cards: [
+      {at: 1, kind: 'warn', text: 'Sangre en las heces'},
+      {at: 1, kind: 'warn', text: 'Pérdida de peso sin explicación'},
+      {at: 1, kind: 'warn', text: 'Dolor abdominal intenso'},
+      {at: 1, kind: 'warn', text: 'Cambios que duran semanas → médico'},
+    ],
+  },
+  {
+    id: 'cierre',
+    kicker: 'Resumen',
+    title: 'Tu intestino, cada día',
+    icon: 'heart',
+    accent: '#4CB86B',
+    sentences: [
+      'Resumen: cuida tu microbiota, come con calma, aumenta la fibra poco a poco, llena tu plato de plantas, bebe agua, muévete cada día y duerme bien.',
+      'Tu intestino merece atención todos los días.',
+      'Si quieres aprender más sobre salud natural, suscríbete a NATURAL y comparte este vídeo con alguien que necesite esta información.',
+    ],
+    cards: [],
+  },
+];
+
+export const voText = (s: Section) => s.sentences.join(' ');
