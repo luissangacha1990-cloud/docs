@@ -4,6 +4,7 @@ import { ROLE_LABELS, can, formatInZone } from "@media-os/core";
 import { Card, CardTitle } from "@/components/ui/card";
 import { LoadingBlock, PageHeader } from "@/components/ui/page-header";
 import { requireSession } from "@/lib/auth";
+import { SecurityCard } from "./security-card";
 import { KillSwitch, OrganizationForm } from "./settings-forms";
 
 export const metadata: Metadata = { title: "Configuración" };
@@ -20,6 +21,7 @@ async function SettingsContent() {
         canEdit={canEdit}
       />
       <OrganizationForm org={org} canEdit={canEdit} />
+      <SecurityCard timezone={org.timezone} />
       <Card>
         <CardTitle>Cuenta</CardTitle>
         <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-2 lg:grid-cols-4">

@@ -48,7 +48,7 @@ describe("paquete SQL para el SQL Editor", () => {
     await db.query(sql);
     await db.query(sql); // segunda vez: no hace nada
     const { rows: history } = await db.query("select version from supabase_migrations.schema_migrations order by version");
-    expect(history.map((r) => r.version)).toEqual(["20261219000100", "20261219000200", "20261219000300", "20261220000100", "20261221000100", "20261222000100"]);
+    expect(history.map((r) => r.version)).toEqual(["20261219000100", "20261219000200", "20261219000300", "20261220000100", "20261221000100", "20261222000100", "20261223000100"]);
     const { rows: tables } = await db.query(
       "select count(*)::int as n from pg_tables where schemaname = 'public' and rowsecurity",
     );

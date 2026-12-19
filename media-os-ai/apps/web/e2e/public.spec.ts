@@ -7,7 +7,7 @@ test.describe("acceso y protección de rutas", () => {
     await expect(page.getByRole("heading", { name: "Iniciar sesión" })).toBeVisible();
   });
 
-  for (const path of ["/dashboard", "/brands", "/settings", "/library", "/ai"]) {
+  for (const path of ["/dashboard", "/brands", "/settings", "/library", "/ai", "/mfa"]) {
     test(`${path} exige sesión y conserva el destino`, async ({ page }) => {
       await page.goto(path);
       await expect(page).toHaveURL(new RegExp(`/login\\?next=${path.replace("/", "%2F")}`));
@@ -53,6 +53,21 @@ test.describe("acceso y protección de rutas", () => {
     expect(res.headers()["x-frame-options"]).toBe("DENY");
     expect(res.headers()["x-content-type-options"]).toBe("nosniff");
     expect(res.headers()["x-powered-by"]).toBeUndefined();
+    const csp = res.headers()["content-security-policy"] ?? "";
+    expect(csp).toContain("default-src 'self'");
+    expect(csp).toContain("frame-ancestors 'none'");
+    expect(csp).toContain("object-src 'none'");
+  });
+
+  test("la CSP no bloquea la propia aplicación", async ({ page }) => {
+    const violations: string[] = [];
+    page.on("console", (msg) => {
+      if (/Content Security Policy/i.test(msg.text())) violations.push(msg.text());
+    });
+    await page.goto("/login");
+    await page.getByLabel("Email").fill("nadie@example.com");
+    await expect(page.getByRole("button", { name: "Iniciar sesión" })).toBeEnabled();
+    expect(violations).toEqual([]);
   });
 
   test("el login no desborda en pantallas pequeñas", async ({ page }) => {

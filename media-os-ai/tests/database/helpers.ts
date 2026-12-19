@@ -66,12 +66,13 @@ export async function asUser<T>(
   userId: string | null,
   fn: (q: pg.Client["query"]) => Promise<T>,
   role: "authenticated" | "anon" = "authenticated",
+  extraClaims: Record<string, unknown> = {},
 ): Promise<T> {
   await db.query("begin");
   try {
     await db.query(`set local role ${role}`);
     await db.query("select set_config('request.jwt.claims', $1, true)", [
-      JSON.stringify(userId ? { sub: userId, role } : { role }),
+      JSON.stringify(userId ? { sub: userId, role, ...extraClaims } : { role, ...extraClaims }),
     ]);
     const result = await fn(db.query.bind(db) as pg.Client["query"]);
     await db.query("commit");

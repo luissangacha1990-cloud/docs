@@ -43,8 +43,19 @@ export async function proxy(request: NextRequest) {
     if (pathname !== "/") url.searchParams.set("next", pathname);
     return NextResponse.redirect(url);
   }
-  if (isAuthenticated && pathname === "/login") {
-    return NextResponse.redirect(new URL("/dashboard", request.url));
+  if (isAuthenticated && !pathname.startsWith("/auth/")) {
+    // Segundo factor: si el usuario tiene TOTP verificado y la sesión aún es aal1,
+    // sólo puede ver /mfa. (Lee la sesión de la cookie ya validada; RLS lo exige igualmente.)
+    const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    const needsMfa = aal?.nextLevel === "aal2" && aal.currentLevel !== "aal2";
+    if (needsMfa && pathname !== "/mfa") {
+      const url = new URL("/mfa", request.url);
+      if (pathname !== "/" && pathname !== "/login") url.searchParams.set("next", pathname);
+      return NextResponse.redirect(url);
+    }
+    if (!needsMfa && (pathname === "/mfa" || pathname === "/login")) {
+      return NextResponse.redirect(new URL("/dashboard", request.url));
+    }
   }
   return response;
 }
