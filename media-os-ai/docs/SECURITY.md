@@ -13,6 +13,7 @@
 | Control | Dónde |
 | --- | --- |
 | Autenticación con Supabase Auth; registro público desactivado | `supabase/config.jsonc` (`enable_signup: false`) + desactivarlo también en el panel de Supabase |
+| Registro cerrado también en la base de datos: Auth sólo puede crear cuentas de emails en `app.signup_allowlist` (aunque el registro público quede activado por error) | migración `20261221000100_signup_allowlist.sql`; autorizar con `insert into app.signup_allowlist (email) values ('persona@dominio.com');` en el SQL Editor |
 | Política de contraseñas: mínimo 12, mayúsculas, minúsculas y números | `supabase/config.jsonc`, `scripts/create-owner.mjs` (configurar igual en el panel) |
 | Validación de sesión en el servidor con `getClaims()` (verifica la firma del JWT) | `src/proxy.ts`, `src/lib/auth.ts` |
 | Protección de rutas (proxy) + comprobación de sesión en cada página | `src/proxy.ts`, `requireSession()` |

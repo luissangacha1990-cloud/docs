@@ -3,6 +3,7 @@
 create role anon nologin;
 create role authenticated nologin;
 create role service_role nologin bypassrls;
+create role supabase_auth_admin nologin;
 
 create schema auth;
 create table auth.users (
@@ -25,6 +26,8 @@ as $$
 $$;
 
 grant usage on schema auth to anon, authenticated, service_role;
+grant usage on schema auth to supabase_auth_admin;
+grant select, insert, update on auth.users to supabase_auth_admin;
 grant execute on function auth.uid() to anon, authenticated, service_role;
 grant usage on schema public to anon, authenticated, service_role;
 

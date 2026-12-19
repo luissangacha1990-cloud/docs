@@ -3,7 +3,7 @@
 ## 1. Supabase
 
 1. Crea un proyecto en [supabase.com](https://supabase.com) (el plan gratuito sirve para empezar; ver [COSTS.md](COSTS.md)).
-2. **Authentication → Sign In / Providers → Email:** desactiva *Allow new users to sign up*.
+2. **Authentication → Sign In / Providers → Email:** desactiva *Allow new users to sign up*. (Recomendado, aunque la base de datos ya rechaza cualquier email que no esté en `app.signup_allowlist`: añade allí tu email antes de crear tu usuario.)
    Configura la longitud mínima de contraseña (12) y la exigencia de mayúsculas, minúsculas y números.
 3. **Authentication → URL Configuration:** `Site URL` = tu dominio (p. ej. `https://panel.tudominio.com`).
 4. Aplica las migraciones:
