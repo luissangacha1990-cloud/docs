@@ -44,6 +44,38 @@ export class OutboundService {
     return message;
   }
 
+  /**
+   * Archivo (audio o documento) guardado en FileStorage. El worker lo sube a Meta y lo envía.
+   * Igual que el texto libre, solo dentro de la ventana de 24 h.
+   */
+  async sendMedia(
+    tenantId: string,
+    conversationId: string,
+    media: { kind: 'audio' | 'document'; storageKey: string; mimeType: string; filename: string; caption?: string },
+    sender: { type: SenderType; userId?: string },
+  ) {
+    const conversation = await this.conversations.getForTenant(tenantId, conversationId);
+    if (!this.conversations.isWindowOpen(conversation.lastInboundAt)) throw new WindowClosedError();
+    const message = await this.prisma.message.create({
+      data: {
+        tenantId,
+        conversationId,
+        direction: 'OUTBOUND',
+        senderType: sender.type,
+        senderUserId: sender.userId,
+        type: media.kind,
+        // Texto descriptivo para el historial (panel y memoria del agente).
+        text: `[Archivo enviado al cliente: ${media.filename}]${media.caption ? ` ${media.caption}` : ''}`,
+        mediaMime: media.mimeType,
+        status: 'queued',
+        metadata: { storageKey: media.storageKey, filename: media.filename, caption: media.caption ?? null },
+      },
+    });
+    await this.prisma.conversation.update({ where: { id: conversationId }, data: { lastMessageAt: new Date() } });
+    await this.queue.add('send', { messageId: message.id }, { ...OUTBOUND_JOB_OPTS, jobId: message.id });
+    return message;
+  }
+
   /** Plantillas aprobadas: únicas permitidas fuera de la ventana. Marketing exige consentimiento. */
   async sendTemplate(
     tenantId: string,

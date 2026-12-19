@@ -4,6 +4,7 @@ import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Auth, Roles } from '../../common/auth/decorators';
 import { AuthContext } from '../../common/auth/auth.types';
 import { KnowledgeService } from './knowledge.service';
+import { uploadedFilename } from '../../common/upload/filename';
 
 const MAX_FILE = 15 * 1024 * 1024;
 
@@ -23,7 +24,7 @@ export class KnowledgeController {
   @UseInterceptors(FileInterceptor('file', { limits: { fileSize: MAX_FILE } }))
   upload(@Auth() auth: AuthContext, @UploadedFile() file: Express.Multer.File | undefined, @Body('title') title?: string) {
     if (!file) throw new BadRequestException('Archivo requerido (campo "file")');
-    return this.knowledge.ingest(auth.tenantId, auth.userId, title?.trim() || file.originalname, file.mimetype, file.buffer);
+    return this.knowledge.ingest(auth.tenantId, auth.userId, title?.trim() || uploadedFilename(file.originalname), file.mimetype, file.buffer);
   }
 
   @Put(':id')

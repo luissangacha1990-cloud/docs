@@ -59,11 +59,22 @@ Expón la API local con un túnel HTTPS (p. ej. `cloudflared tunnel --url http:/
 | Logs | `docker compose logs -f api worker` |
 | Actualizar | `git pull && docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build` (las migraciones corren solas) |
 | Escalar workers | `docker compose ... up -d --scale worker=3` (el lock por conversación evita respuestas duplicadas) |
-| Copia de seguridad | `deploy/backup.sh` (pg_dump comprimido con `--clean`, restauración probada, retención 14 días; prográmalo en cron diario y copia los archivos fuera del servidor) |
-| Restaurar | `deploy/restore.sh backups/archivo.sql.gz` |
+| Copia de seguridad | `deploy/backup.sh` (base de datos con `--clean` + archivos entregables del volumen `files`; copia y restauración probadas en Docker, retención 14 días; prográmalo en cron diario y copia los archivos fuera del servidor) |
+| Restaurar | `deploy/restore.sh backups/waa-FECHA.sql.gz backups/waa-files-FECHA.tar.gz` |
 | Mensajes fallidos | quedan en la cola `dead-letter` y en `Message.status = failed`/`WebhookEvent.status = failed` con el error |
 
 Redis usa `noeviction` y AOF: no lo compartas con cachés que expulsen claves.
+
+Las canciones subidas viven en el volumen Docker `files` (compartido por `api` y `worker`). Con varios servidores hace falta almacenamiento compartido (S3, en el ROADMAP).
+
+## 5.1 Entregar una canción
+1. Verifica el pago y cambia el pedido a **Pagado** (marca *Avisar al cliente* si quieres que reciba el aviso).
+2. En **Pedidos → Brief y entrega**, sube el archivo final (MP3 recomendado).
+3. Escribe un mensaje opcional y pulsa **Entregar** (*Como audio* para que se reproduzca en el chat, hasta 16 MB; *Como documento* conserva el nombre y admite hasta 100 MB).
+4. El estado de entrega (enviado, entregado, leído) se ve en la conversación. Si pasaron más de 24 h desde el último mensaje del cliente, WhatsApp exige una plantilla aprobada antes.
+
+## 5.2 Integración continua
+`.github/workflows/whatsapp-ai-agent.yml` ejecuta en GitHub Actions, en cada cambio del proyecto: typecheck, build y las pruebas de la API (con PostgreSQL+pgvector y Redis como servicios) y el build del panel.
 
 ## 6. Lista de verificación antes de abrir al público
 - [ ] Webhook verificado y mensajes de prueba ida y vuelta con el número real.

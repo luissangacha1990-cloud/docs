@@ -21,10 +21,12 @@
 | Consentimiento y baja (STOP/BAJA/ALTA); marketing bloqueado sin consentimiento | `opt-out.ts`, `outbound.service.ts` | `opt-out.spec`, `pipeline.spec` |
 | Ventana de 24 h respetada (fuera solo plantillas) | `outbound.service.ts` | `pipeline.spec` |
 | Contenedores sin root, imágenes slim | Dockerfiles | build verificado |
+| Archivos entregables: formatos permitidos, límite de tamaño, nombres saneados, claves sin `..` ni rutas absolutas, aislados por tenant; solo OWNER/ADMIN/SUPERVISOR suben o entregan | `order-delivery.service.ts`, `file-storage.ts` | `delivery.spec` |
+| Un mensaje que Meta ya aceptó no se reenvía aunque falle su registro en BD (evita duplicados al cliente) | `outbound.processor.ts` | `pipeline.spec` |
 
 ## Privacidad (LOPDP Ecuador / buenas prácticas)
 - Minimización: solo se guarda lo necesario para atender el pedido; los hechos recordados por la IA son visibles y corregibles en el panel.
-- Derecho de supresión: `DELETE /contacts/:id` (auditado).
+- Derecho de supresión: `DELETE /contacts/:id` (auditado); también borra los archivos entregables del contacto.
 - Transparencia: el agente se identifica como asistente virtual si le preguntan y nunca finge ser humano.
 - **Pendiente del responsable del negocio**: publicar aviso de privacidad, definir base legal y plazo de retención, firmar acuerdos de encargo con Meta, Anthropic y (si se usan) Voyage/ElevenLabs, y registrar la base de datos si aplica. El software no sustituye asesoría legal.
 

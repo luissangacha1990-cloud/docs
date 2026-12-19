@@ -19,6 +19,10 @@ COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/prisma ./prisma
 COPY package.json ./
+# Directorio de archivos (canciones entregables). Debe existir con dueño node para que el
+# volumen con nombre herede los permisos; si no, la subida falla con "Permission denied".
+ENV STORAGE_DIR=/app/storage
+RUN mkdir -p /app/storage && chown node:node /app/storage
 USER node
 EXPOSE 3001
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s CMD node -e "fetch('http://localhost:3001/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"

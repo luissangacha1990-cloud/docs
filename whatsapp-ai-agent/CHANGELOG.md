@@ -2,6 +2,21 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [0.2.0] — 2026-12-19
+### Añadido
+- Entrega de la canción por WhatsApp: subida del archivo final al pedido (`POST /orders/:id/deliverable`), envío como audio o documento (`POST /orders/:id/deliver`) con subida multipart a Meta y reutilización del media id en reintentos; pedido a `DELIVERED`.
+- Avisos opcionales al cliente al cambiar el estado del pedido (pagado, en producción, cancelado).
+- Puerto `FileStorage` con adaptador de disco local; volumen Docker `files`; copias de seguridad que incluyen los archivos.
+- Panel de pedidos: subir/reemplazar archivo, entregar/reenviar, casilla "Avisar al cliente".
+- CI en GitHub Actions.
+
+### Corregido
+- Un mensaje aceptado por Meta podía reenviarse si fallaba su registro en la base de datos (duplicado al cliente).
+- Nombres de archivo con acentos llegaban mal codificados en las subidas (multer los lee como latin1).
+- La imagen Docker no permitía escribir en el volumen de archivos con el usuario sin privilegios.
+- Al reemplazar un archivo, el anterior se borraba antes de guardar el cambio en la base de datos.
+- La supresión de un contacto ahora borra también sus archivos.
+
 ## [0.1.0] — 2026-12-16
 ### Añadido
 - API NestJS (procesos `api` y `worker`): webhook oficial de WhatsApp Cloud API con verificación de firma e idempotencia; colas BullMQ de entrada, IA, salida y mensajes muertos con reintentos exponenciales.

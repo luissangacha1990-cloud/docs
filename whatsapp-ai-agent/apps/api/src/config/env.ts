@@ -38,6 +38,7 @@ const EnvSchema = z.object({
   ELEVENLABS_API_KEY: z.string().optional(),
 
   LOG_LEVEL: z.string().default('info'),
+  STORAGE_DIR: z.string().default('./storage'),
 });
 
 export type Env = z.infer<typeof EnvSchema>;

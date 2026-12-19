@@ -1,4 +1,5 @@
-import { Body, Controller, Delete, Get, NotFoundException, Param, Patch, Post, Query } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Delete, Get, NotFoundException, Param, Patch, Post, Query, UploadedFile, UseInterceptors } from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { OrderStatus, PipelineStage, Prisma } from '@prisma/client';
 import { z } from 'zod';
@@ -7,6 +8,7 @@ import { AuthContext } from '../../common/auth/auth.types';
 import { ZodPipe } from '../../common/validation/zod.pipe';
 import { PrismaService } from '../../common/prisma/prisma.service';
 import { AuditService } from '../../common/audit/audit.service';
+import { OrderDeliveryService, WA_DOCUMENT_MAX } from './order-delivery.service';
 
 const ProductSchema = z.object({
   sku: z.string().min(1).max(100),
@@ -26,14 +28,19 @@ const ContactPatch = z.object({
   assignedUserId: z.string().nullable().optional(),
   marketingConsent: z.boolean().optional(),
 });
-const OrderPatch = z.object({ status: z.nativeEnum(OrderStatus) });
+const OrderPatch = z.object({ status: z.nativeEnum(OrderStatus), notifyCustomer: z.boolean().default(false) });
+const DeliverSchema = z.object({ as: z.enum(['audio', 'document']).default('document'), caption: z.string().max(1000).optional() });
 const MemoryPatch = z.object({ value: z.string().min(1).max(300) });
 
 @ApiTags('crm')
 @ApiBearerAuth()
 @Controller()
 export class CrmController {
-  constructor(private readonly prisma: PrismaService, private readonly audit: AuditService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly audit: AuditService,
+    private readonly delivery: OrderDeliveryService,
+  ) {}
 
   // ---------- Productos ----------
   @Get('products')
@@ -106,6 +113,7 @@ export class CrmController {
   @Delete('contacts/:id')
   @Roles('OWNER', 'ADMIN')
   async eraseContact(@Auth() auth: AuthContext, @Param('id') id: string) {
+    await this.delivery.removeFilesForContact(auth.tenantId, id);
     const res = await this.prisma.contact.deleteMany({ where: { id, tenantId: auth.tenantId } });
     if (!res.count) throw new NotFoundException();
     await this.audit.record({ tenantId: auth.tenantId, actorType: 'user', actorId: auth.userId, action: 'contact.erased', entity: 'contact', entityId: id });
@@ -138,7 +146,24 @@ export class CrmController {
     const updated = await this.prisma.order.update({ where: { id }, data: { status: body.status } });
     if (body.status === 'PAID') await this.prisma.contact.update({ where: { id: order.contactId }, data: { stage: 'WON' } });
     await this.audit.record({ tenantId: auth.tenantId, actorType: 'user', actorId: auth.userId, action: 'order.status_changed', entity: 'order', entityId: id, metadata: { from: order.status, to: body.status } });
-    return updated;
+    const notification = body.notifyCustomer && order.status !== body.status ? await this.delivery.notifyStatus(auth.tenantId, auth.userId, id) : null;
+    return { ...updated, notification };
+  }
+
+  /** Sube (o reemplaza) el archivo final del pedido, p.ej. la canción en MP3. */
+  @Post('orders/:id/deliverable')
+  @Roles('OWNER', 'ADMIN', 'SUPERVISOR')
+  @UseInterceptors(FileInterceptor('file', { limits: { fileSize: WA_DOCUMENT_MAX } }))
+  attachDeliverable(@Auth() auth: AuthContext, @Param('id') id: string, @UploadedFile() file: Express.Multer.File | undefined) {
+    if (!file) throw new BadRequestException('Archivo requerido (campo "file")');
+    return this.delivery.attach(auth.tenantId, auth.userId, id, file);
+  }
+
+  /** Envía el archivo al cliente por WhatsApp y marca el pedido como entregado. */
+  @Post('orders/:id/deliver')
+  @Roles('OWNER', 'ADMIN', 'SUPERVISOR')
+  deliver(@Auth() auth: AuthContext, @Param('id') id: string, @Body(new ZodPipe(DeliverSchema)) body: z.infer<typeof DeliverSchema>) {
+    return this.delivery.deliver(auth.tenantId, auth.userId, id, body);
   }
 
   // ---------- Tickets y tareas ----------

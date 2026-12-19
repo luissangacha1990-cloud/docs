@@ -49,7 +49,9 @@ Errores: JSON `{ statusCode, message, issues? }`. Validación con Zod → `400` 
 | PATCH | `/contacts/:id/memories/:key` | Corregir/borrar un dato recordado por la IA |
 | DELETE | `/contacts/:id` | OWNER, ADMIN. Supresión de datos (derecho de eliminación) |
 | GET | `/pipeline` | Conteo por etapa |
-| GET / PATCH | `/orders?status=`, `/orders/:id` | PATCH: OWNER, ADMIN, SUPERVISOR. Marcar `PAID` lo hace una persona; el contacto pasa a `WON` |
+| GET / PATCH | `/orders?status=`, `/orders/:id` | PATCH: OWNER, ADMIN, SUPERVISOR. `{status, notifyCustomer?}`. Marcar `PAID` lo hace una persona; el contacto pasa a `WON`. Con `notifyCustomer: true` y estado `PAID`, `IN_PRODUCTION` o `CANCELLED` se avisa al cliente por WhatsApp; la respuesta incluye `notification: {notified, reason?}` (`window_closed`, `no_conversation`, `not_applicable`). El aviso nunca bloquea el cambio de estado |
+| POST | `/orders/:id/deliverable` | OWNER, ADMIN, SUPERVISOR. multipart `file` (MP3, M4A, AAC, OGG, AMR, WAV, MP4, PDF, ZIP; hasta 100 MB). Reemplaza el anterior |
+| POST | `/orders/:id/deliver` | OWNER, ADMIN, SUPERVISOR. `{as: "audio" \| "document", caption?}`. Solo pedidos `PAID`, `IN_PRODUCTION` o `DELIVERED` (reenvío). Como audio: MP3/M4A/AAC/OGG/AMR de hasta 16 MB (el texto va antes como mensaje aparte). `400` si la ventana de 24 h está cerrada. Marca `DELIVERED` |
 | GET | `/tickets` · `/tasks` · PATCH `/tasks/:id/done` | — |
 | GET | `/audit-logs` | OWNER, ADMIN |
 

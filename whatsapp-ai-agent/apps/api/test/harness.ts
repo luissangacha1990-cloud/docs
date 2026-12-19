@@ -16,7 +16,7 @@ import { InboundProcessor } from '../src/modules/messaging/inbound.processor';
 import { OutboundProcessor } from '../src/modules/messaging/outbound.processor';
 import { AgentProcessor } from '../src/modules/ai/agent.processor';
 import { LlmClient, LlmRequest, LlmResponse } from '../src/modules/ai/llm.client';
-import { WhatsAppGateway } from '../src/modules/whatsapp/whatsapp.gateway';
+import { OutboundMedia, WhatsAppGateway } from '../src/modules/whatsapp/whatsapp.gateway';
 import { WhatsAppCredentials } from '../src/modules/whatsapp/whatsapp.types';
 import { PrismaService } from '../src/common/prisma/prisma.service';
 import { CryptoService } from '../src/common/crypto/crypto.service';
@@ -26,7 +26,8 @@ import { AccessTokenPayload } from '../src/common/auth/auth.types';
 
 /** Doble de WhatsApp: registra lo que se habría enviado a Meta. */
 export class FakeWhatsAppGateway extends WhatsAppGateway {
-  sent: Array<{ to: string; body: string; kind: 'text' | 'template' }> = [];
+  sent: Array<{ to: string; body: string; kind: 'text' | 'template' | 'audio' | 'document'; mediaId?: string; filename?: string }> = [];
+  uploads: Array<{ mediaId: string; size: number; mimeType: string; filename: string; data: Buffer }> = [];
   failNext: Error | null = null;
   private seq = 0;
   async sendText(_c: WhatsAppCredentials, to: string, body: string) {
@@ -42,7 +43,18 @@ export class FakeWhatsAppGateway extends WhatsAppGateway {
     this.sent.push({ to, body: name, kind: 'template' });
     return `wamid.out.${++this.seq}`;
   }
-  async sendDocument() {
+  async uploadMedia(_c: WhatsAppCredentials, data: Buffer, mimeType: string, filename: string) {
+    const mediaId = `media.${this.uploads.length + 1}`;
+    this.uploads.push({ mediaId, size: data.length, mimeType, filename, data });
+    return mediaId;
+  }
+  async sendMedia(_c: WhatsAppCredentials, to: string, media: OutboundMedia) {
+    if (this.failNext) {
+      const e = this.failNext;
+      this.failNext = null;
+      throw e;
+    }
+    this.sent.push({ to, body: media.caption ?? '', kind: media.kind, mediaId: media.mediaId, filename: media.filename });
     return `wamid.out.${++this.seq}`;
   }
   async downloadMedia() {
@@ -142,6 +154,7 @@ export async function resetData(h: Harness) {
   h.llm.steps = [];
   h.llm.requests = [];
   h.wa.sent = [];
+  h.wa.uploads = [];
 }
 
 export const APP_SECRET = 'test-app-secret-1234567890';

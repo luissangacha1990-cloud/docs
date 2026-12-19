@@ -18,6 +18,8 @@ import { MemoryService } from './memory/memory.service';
 import { AnthropicLlmClient, LlmClient } from './ai/llm.client';
 import { AgentOrchestrator } from './ai/agent.orchestrator';
 import { QuotaService } from './billing/quota.service';
+import { FileStorage, LocalDiskStorage } from './storage/file-storage';
+import { OrderDeliveryService } from './crm/order-delivery.service';
 
 /**
  * Servicios de dominio compartidos por la API HTTP y los workers. Los adaptadores externos
@@ -38,6 +40,8 @@ const providers = [
   { provide: LlmClient, useClass: AnthropicLlmClient },
   AgentOrchestrator,
   QuotaService,
+  { provide: FileStorage, useClass: LocalDiskStorage },
+  OrderDeliveryService,
 ];
 
 @Global()

@@ -333,6 +333,12 @@ model Order {
   currency        String
   brief           Json
   customerConfirmedAt DateTime?
+  // Archivo final (p.ej. la canción en MP3) guardado en el almacenamiento de archivos.
+  deliverableKey  String?
+  deliverableName String?
+  deliverableMime String?
+  deliverableSize Int?
+  deliveredAt     DateTime?
   createdAt       DateTime    @default(now())
   updatedAt       DateTime    @updatedAt
   tenant          Tenant      @relation(fields: [tenantId], references: [id], onDelete: Cascade)

@@ -6,6 +6,7 @@ process.env.JWT_ACCESS_SECRET = 'test-secret-test-secret-test-secret-1234';
 process.env.ENCRYPTION_KEY = Buffer.alloc(32, 7).toString('base64');
 process.env.AI_DEBOUNCE_MS = '0';
 process.env.LOG_LEVEL = 'silent';
+process.env.STORAGE_DIR = require('path').join(require('os').tmpdir(), `waa-test-storage-${process.pid}`);
 delete process.env.ANTHROPIC_API_KEY;
 delete process.env.VOYAGE_API_KEY;
 delete process.env.ELEVENLABS_API_KEY;

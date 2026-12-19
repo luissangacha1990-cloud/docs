@@ -5,14 +5,16 @@ Prioridades ordenadas por impacto en el negocio de canciones y por riesgo.
 ## Fase 2 — Validación en vivo (bloqueante para producción)
 - [ ] Prueba de extremo a extremo con número real de Meta y clave real de Anthropic (lista en DEPLOYMENT.md §6).
 - [ ] Ajustar prompts del agente con conversaciones reales (evaluación con un set de casos).
-- [ ] CI (GitHub Actions): typecheck, pruebas con servicios PostgreSQL/Redis, build de imágenes, humo Playwright.
+- [x] CI (GitHub Actions): typecheck, build y pruebas con PostgreSQL/Redis; build del panel.
+- [ ] CI: build de imágenes Docker y humo Playwright.
 
 ## Fase 3 — Ciclo completo del pedido
-- [ ] **Entrega de la canción por WhatsApp**: subir MP3/MP4 al pedido (S3 compatible), enviarlo como documento/audio y marcar `DELIVERED`.
-- [ ] Notificaciones al cliente en cambios de estado (pago verificado, en producción, entregado) con plantillas.
+- [x] **Entrega de la canción por WhatsApp**: subir el archivo al pedido, enviarlo como audio o documento y marcar `DELIVERED` (almacenamiento en disco/volumen).
+- [x] Avisos al cliente en cambios de estado (pagado, en producción, cancelado) dentro de la ventana de 24 h.
+- [ ] Avisos fuera de la ventana mediante plantillas aprobadas; textos de aviso editables por empresa.
 - [ ] Revisiones de la canción (rondas incluidas según política) y encuesta de satisfacción.
 - [ ] Integración opcional con pasarela de pago (Payphone, Kushki, Stripe…) con webhooks verificados; hoy el pago lo valida una persona.
-- [ ] Almacenamiento S3 para media entrante y archivos de conocimiento.
+- [ ] Adaptador S3 compatible del puerto `FileStorage` (necesario para varios servidores) y uso para media entrante y archivos de conocimiento.
 
 ## Fase 4 — Automatización y crecimiento
 - [ ] Automatizaciones programadas (seguimientos, recordatorios de pago, reactivación) con plantillas y consentimiento.

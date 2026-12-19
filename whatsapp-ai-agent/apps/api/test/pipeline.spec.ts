@@ -256,6 +256,24 @@ describe('Flujo WhatsApp → IA → WhatsApp (integración)', () => {
     expect((await h.prisma.message.findUniqueOrThrow({ where: { id: msg.id } })).status).toBe('sent');
   });
 
+  it('Meta acepta pero falla el registro en BD: no se reenvía (sin duplicados al cliente)', async () => {
+    h.llm.steps.push(() => ({ content: [text('Hola')] }));
+    await post(waPayload('PNID_A', [textMessage('hola')])).expect(200);
+    const real = h.prisma.message.update.bind(h.prisma.message);
+    const spy = jest.spyOn(h.prisma.message, 'update').mockImplementation(((args: { data: { waMessageId?: string } }) =>
+      args.data.waMessageId ? Promise.reject(new Error('conexión perdida')) : real(args as never)) as never);
+    try {
+      await expect(drain(h)).rejects.toThrow('Aceptado por Meta');
+    } finally {
+      spy.mockRestore();
+    }
+    const msg = await h.prisma.message.findFirstOrThrow({ where: { direction: 'OUTBOUND' } });
+    expect(msg.status).toBe('sent');
+    expect(msg.error).toContain('Aceptado por Meta');
+    await h.outbound.process({ data: { messageId: msg.id } } as never); // un reintento manual tampoco reenvía
+    expect(h.wa.sent).toHaveLength(1);
+  });
+
   it('sin ANTHROPIC_API_KEY: no se simulan respuestas, se transfiere a humano', async () => {
     h.llm.enabled = false;
     try {

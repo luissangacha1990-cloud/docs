@@ -7,6 +7,7 @@ x-api-env: &api-env
   environment:
     DATABASE_URL: postgresql://${POSTGRES_USER:-waa}:${POSTGRES_PASSWORD:?define POSTGRES_PASSWORD en .env}@postgres:5432/${POSTGRES_DB:-waa}
     REDIS_URL: redis://redis:6379
+    STORAGE_DIR: /app/storage
 
 services:
   postgres:
@@ -45,6 +46,7 @@ services:
     build: ./apps/api
     <<: *api-env
     ports: ["3001:3001"]
+    volumes: [files:/app/storage]
     depends_on:
       migrate: { condition: service_completed_successfully }
       redis: { condition: service_healthy }
@@ -54,6 +56,7 @@ services:
     build: ./apps/api
     <<: *api-env
     command: ["node", "dist/worker.js"]
+    volumes: [files:/app/storage]
     healthcheck: { disable: true }
     depends_on:
       migrate: { condition: service_completed_successfully }
@@ -72,3 +75,4 @@ services:
 volumes:
   pgdata:
   redisdata:
+  files: # canciones y archivos entregables (incluido en deploy/backup.sh)

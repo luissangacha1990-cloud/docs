@@ -6,7 +6,7 @@ Agente de inteligencia artificial para WhatsApp que atiende clientes, vende y **
 - **IA:** Anthropic API (Claude Opus 5.5 por defecto) con herramientas controladas por permisos.
 - **Stack:** NestJS + TypeScript · Next.js + Tailwind · PostgreSQL + pgvector · Redis + BullMQ · Prisma · Docker.
 
-> Estado: **MVP funcional verificado localmente** (46 pruebas automáticas + recorrido del panel con Playwright + stack Docker levantado). **No se ha probado aún con cuentas reales de Meta ni de Anthropic** porque no había credenciales: ver [PROGRESS.md](PROGRESS.md) y [ROADMAP.md](ROADMAP.md) antes de ir a producción.
+> Estado: **MVP funcional verificado localmente** (56 pruebas automáticas + recorrido del panel con Playwright + stack Docker levantado). **No se ha probado aún con cuentas reales de Meta ni de Anthropic** porque no había credenciales: ver [PROGRESS.md](PROGRESS.md) y [ROADMAP.md](ROADMAP.md) antes de ir a producción.
 
 ## Qué hace hoy
 
@@ -14,7 +14,7 @@ Agente de inteligencia artificial para WhatsApp que atiende clientes, vende y **
 |---|---|
 | WhatsApp | Verificación de webhook, firma HMAC `X-Hub-Signature-256`, idempotencia, texto/imagen/documento/audio/botones, estados (enviado/entregado/leído/fallido), ventana de 24 h, plantillas, reintentos con backoff y cola de mensajes muertos |
 | Agente IA | Bucle de herramientas con Claude, 18 herramientas con permisos por agente, confirmación verificada del cliente antes de crear pedidos/citas, traspaso a humano, contexto del cliente que vuelve, imágenes y PDF al modelo, agrupación de ráfagas de mensajes, un solo agente por conversación (lock en Redis) |
-| Pedidos de canciones | Brief creativo (para quién, ocasión, género, historia, frases obligatorias, voz, fecha) → pedido "pendiente de pago" → una persona verifica el pago en el panel |
+| Pedidos de canciones | Brief creativo (para quién, ocasión, género, historia, frases obligatorias, voz, fecha) → pedido "pendiente de pago" → una persona verifica el pago en el panel (con aviso opcional al cliente) → sube la canción y la **entrega por WhatsApp** como audio o documento |
 | CRM | Contactos por empresa, pipeline de 8 etapas, intereses, etiquetas, notas, oportunidades, tickets, quejas, tareas, citas, consentimiento y baja (STOP/BAJA) |
 | Conocimiento (RAG) | Subida de PDF/DOCX/TXT/MD/CSV/JSON, fragmentación, búsqueda vectorial (pgvector + Voyage) o léxica (PostgreSQL) si no hay clave de embeddings |
 | Supervisión humana | Bandeja de entrada, tomar conversación, respuesta manual (pausa a la IA), devolver a la IA, cerrar, motivo y resumen del traspaso |
