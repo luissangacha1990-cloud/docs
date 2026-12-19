@@ -1,0 +1,22 @@
+{
+  "name": "@media-os/media-processing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Operaciones FFmpeg/FFprobe de MEDIA OS AI (Video Studio). Sólo servidor/worker.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@media-os/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

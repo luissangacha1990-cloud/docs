@@ -15,15 +15,15 @@
                          │  Supabase                     │
                          │  · Auth (registro desactivado)│
                          │  · PostgreSQL + RLS  ◀── autoridad de permisos
-                         │  · Storage (Fase 2)           │
+                         │  · Storage (bucket privado)   │
                          └──────────────┬────────────────┘
                                         │ service_role (sólo backend)
              ┌──────────────────────────┼──────────────────────────┐
              ▼                          ▼                          ▼
-   apps/worker (Fase 4)        FFmpeg jobs (Fase 2)        n8n (Fase 5)
-   motor de publicación        procesamiento de video      workflows auxiliares
-   + Redis/BullMQ si se        en segundo plano            (el estado crítico vive
-   justifica                                               en PostgreSQL)
+   motor de publicación        apps/worker (Fase 2)        n8n (Fase 5)
+   (Fase 4)                    cola media_jobs + FFmpeg    workflows auxiliares
+                               en segundo plano            (el estado crítico vive
+                                                           en PostgreSQL)
 ```
 
 ## Decisiones (y por qué)
@@ -58,12 +58,37 @@
 | Marcas y perfil editorial | ✅ Fase 1 |
 | Configuración, autonomía, interruptor de emergencia | ✅ Fase 1 (se guarda; el motor lo aplicará en la Fase 4) |
 | Esquema de datos de todos los módulos | ✅ Fase 1 (tablas creadas, sin interfaz aún) |
-| Biblioteca multimedia, Video Studio | Fase 2 |
+| Biblioteca multimedia, Video Studio | ✅ Fase 2 |
 | IA editorial y control de costos | Fase 3 |
 | OAuth, YouTube, motor de publicación, calendario | Fase 4 |
 | n8n, alertas, reportes | Fase 5 |
 | Analytics, Revenue Center | Fase 6 |
 | SaaS multiempresa | Fase 7 |
+
+## Biblioteca multimedia y procesamiento (Fase 2)
+
+```
+Navegador ──1. requestUpload (Server Action)──▶ valida extensión/tamaño, register_media_upload (RLS + cuota),
+                                                createSignedUploadUrl  ──▶ URL firmada
+          ──2. PUT directo a Storage (con progreso; el archivo no pasa por el servidor web)
+          ──3. completeUpload ──▶ comprueba tamaño y firma binaria (primeros 4 KB) → estado "uploaded"
+                                   └─ trigger SQL encola el trabajo "probe"
+apps/worker ──▶ reclama media_jobs (FOR UPDATE SKIP LOCKED) → descarga a /work → FFprobe/FFmpeg →
+                sube el resultado → actualiza media_assets / media_variants → notificación si falla
+```
+
+- **Paquetes:** `packages/media-processing` (constructores de argumentos puros + ejecución con `spawn` sin shell,
+  probados con FFmpeg real) y `apps/worker` (cola, almacenamiento y lógica de cada trabajo).
+- **Tipos de trabajo:** `probe` (checksum, metadatos, validación del contenedor, duplicados), `poster`,
+  `variant`, `compress`, `convert`, `subtitles` (producen `media_variants`) y `thumbnail`, `extract_audio`,
+  `clip` (producen archivos nuevos con `source_asset_id`, que se analizan igual que una subida).
+- **Sin deformar:** se escala conservando la proporción y después se recorta al centro (`fill`) o se completa
+  con el propio video desenfocado (`fit`); siempre `setsar=1`. H.264/AAC/yuv420p/faststart.
+- **Fiabilidad:** reintentos (30 s, 2 min, 8 min) sólo para errores transitorios; archivos inválidos o
+  parámetros incorrectos fallan sin reintento. Trabajos `running` con bloqueo de más de 3 h vuelven a la cola.
+  Índice único para no repetir el mismo trabajo en curso. El worker termina el trabajo actual antes de parar.
+- **Por qué PostgreSQL y no Redis/BullMQ:** con el volumen de una operación privada la cola en PostgreSQL es
+  suficiente, transaccional y no añade servicios.
 
 ## Motor de publicación (diseño previsto, Fase 4)
 

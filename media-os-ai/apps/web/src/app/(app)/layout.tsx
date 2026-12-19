@@ -18,7 +18,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         <Suspense fallback={<NavList pathname="" />}>
           <SidebarNav />
         </Suspense>
-        <p className="mt-auto px-3 text-[11px] text-muted/70">v0.1 · Fase 1 — Fundamentos</p>
+        <p className="mt-auto px-3 text-[11px] text-muted/70">v0.2 · Fase 2 — Biblioteca y Video Studio</p>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-40 flex h-16 items-center justify-between gap-3 border-b border-border bg-bg/85 px-4 backdrop-blur sm:px-6">

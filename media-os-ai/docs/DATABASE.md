@@ -7,6 +7,7 @@ PostgreSQL (Supabase, versión 17 en la configuración local). Migraciones en `s
 | `20261219000100_schema.sql` | Esquema `app` (funciones internas) y las 21 tablas, índices, restricciones y `updated_at` automático |
 | `20261219000200_security.sql` | Privilegios explícitos, RLS y políticas, reglas de negocio en triggers |
 | `20261219000300_functions.sql` | Perfil automático de usuario, auditoría, `create_organization`, `create_brand`, `dashboard_metrics` |
+| `20261220000100_media_library.sql` | Fase 2: cola `media_jobs`, cuota de almacenamiento, protección de `media_assets`, bucket privado `media` y políticas de Storage, RPC de la biblioteca |
 
 ## Tablas
 
@@ -19,8 +20,9 @@ PostgreSQL (Supabase, versión 17 en la configuración local). Migraciones en `s
 | `brand_profiles` | Identidad editorial para la IA: tono, público, estilo, temáticas, palabras clave, restricciones, CTA, hashtags, plantillas |
 | `social_accounts` | Cuentas conectadas por marca y plataforma (sin secretos) |
 | `social_account_credentials` | Tokens OAuth **cifrados**. Sin acceso para usuarios: sólo el backend |
-| `media_assets` | Archivos (video, imagen, audio, miniatura, subtítulo) con checksum para detectar duplicados |
-| `media_variants` | Versiones por formato (16:9, 9:16, 1:1, 4:5) generadas con FFmpeg |
+| `media_assets` | Archivos (video, imagen, audio, miniatura, subtítulo): ruta en Storage, checksum SHA-256 (duplicados), duración, resolución, metadatos técnicos (`metadata.probe`), vista previa (`poster_path`), origen (`source_asset_id`) y error |
+| `media_variants` | Versiones generadas con FFmpeg (formatos 16:9, 9:16, 1:1, 4:5, compresión, conversión, subtítulos) |
+| `media_jobs` | Cola de procesamiento del worker: tipo, parámetros, estado, intentos, progreso, resultado |
 | `publications` | Pieza editorial (un contenido) y su estado de aprobación |
 | `publication_targets` | Una fila por plataforma/cuenta: textos propios, programación, estado, id y URL externos, clave de idempotencia |
 | `publication_jobs` | Cola de trabajos del motor (reintentos, bloqueo, idempotencia) |
@@ -57,6 +59,12 @@ Todas tienen clave primaria, `created_at` y (si son editables) `updated_at` mant
 | No duplicar el mismo destino en una publicación | `unique nulls not distinct (publication_id, platform, social_account_id)` |
 | No registrar dos veces la misma publicación externa | índice único `(platform, external_id)` |
 | Auditoría inmutable | trigger `audit_logs_immutable` |
+| Archivos nuevos sólo mediante `register_media_upload`; los datos técnicos sólo los escribe el sistema | trigger `media_assets_guard` |
+| Estados de archivo permitidos al usuario: confirmar subida, archivar, restaurar | trigger `media_assets_guard` |
+| Al confirmar la subida se encola el análisis técnico | trigger `media_assets_enqueue_probe` |
+| No repetir el mismo trabajo (tipo + parámetros) mientras está en curso | índice único parcial `media_jobs_one_active` |
+| Cuota de almacenamiento por organización (`organizations.storage_quota_bytes`, 1 GB por defecto) | `register_media_upload` (error `53400`) y worker |
+| Storage: subir sólo a rutas registradas y pendientes de tu organización; borrar sólo owner/administrator | políticas `media_objects_*` |
 
 ## Funciones RPC
 
@@ -64,7 +72,10 @@ Todas tienen clave primaria, `created_at` y (si son editables) `updated_at` mant
 | --- | --- |
 | `create_organization(p_name, p_slug, p_timezone)` | Onboarding: crea la organización, la membresía de propietario y las 6 marcas con su perfil. En la etapa privada, una organización por usuario |
 | `create_brand(p_org, p_name, p_slug, p_category, p_audience, p_languages)` | Crea marca + perfil en una transacción (respeta RLS) |
-| `dashboard_metrics(p_org)` | Indicadores del dashboard (respeta RLS: devuelve ceros si no eres miembro) |
+| `dashboard_metrics(p_org)` | Indicadores del dashboard (respeta RLS: devuelve ceros si no eres miembro). "Videos disponibles" cuenta sólo los listos |
+| `register_media_upload(p_org, p_brand, p_kind, p_filename, p_mime, p_size, p_safe_name)` | Registra una subida pendiente (comprueba rol y cuota) y devuelve `asset_id` y `storage_path` |
+| `reject_media_upload(p_asset, p_reason)` | Marca como fallida una subida pendiente que no superó la verificación del servidor |
+| `storage_usage(p_org)` | Uso de almacenamiento: cuota, bytes de originales y de versiones, por tipo y número de archivos |
 
 ## Marcas precargadas
 
@@ -84,14 +95,15 @@ Los textos de perfil son un punto de partida editable desde **Marcas → (marca)
 npx supabase link --project-ref <ref>
 npx supabase db push
 ```
-Alternativa: pegar los tres archivos, en orden, en el SQL Editor del panel de Supabase.
+Alternativa: pegar los archivos, en orden, en el SQL Editor del panel de Supabase.
 
 ## Pruebas
 
 `pnpm test:db` crea un PostgreSQL temporal, carga un stub mínimo de Supabase
 (`tests/database/supabase-stub.sql`: roles `anon`/`authenticated`/`service_role`, `auth.users`,
-`auth.uid()`, y los privilegios por defecto amplios que trae Supabase), aplica las migraciones y
-ejecuta 27 pruebas de aislamiento, roles, aprobación, secretos, auditoría e idempotencia.
+`auth.uid()`, tablas de Storage y los privilegios por defecto amplios que trae Supabase), aplica las
+migraciones y ejecuta las pruebas de aislamiento, roles, aprobación, secretos, auditoría, idempotencia,
+biblioteca y Storage (`tests/database`), además de las del worker con FFmpeg real (`tests/worker`).
 Para usar otro servidor desechable: `TEST_DATABASE_URL=postgresql://… pnpm test:db`.
 
 ## Copias de seguridad

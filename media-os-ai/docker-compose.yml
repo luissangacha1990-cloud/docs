@@ -1,7 +1,7 @@
 # MEDIA OS AI — despliegue mínimo en un VPS.
 # Base de datos y autenticación: Supabase (gestionado). Ver docs/DEPLOYMENT.md.
-# Servicios futuros (se añadirán en sus fases): worker de publicación + Redis
-# (Fase 4), n8n (Fase 5).
+# Servicios futuros (se añadirán en sus fases): worker de publicación (Fase 4),
+# n8n (Fase 5).
 services:
   web:
     build:
@@ -19,3 +19,24 @@ services:
       - /app/apps/web/.next/cache:uid=1001,gid=1001
     security_opt:
       - no-new-privileges:true
+
+  # Procesamiento multimedia en segundo plano (FFmpeg). No expone puertos.
+  worker:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/worker.Dockerfile
+    image: media-os-worker:latest
+    restart: unless-stopped
+    env_file:
+      - .env.worker
+    read_only: true
+    volumes:
+      - worker-tmp:/work # archivos temporales de FFmpeg (pueden ocupar varios GB)
+    tmpfs:
+      - /tmp
+    stop_grace_period: 5m # termina el trabajo en curso antes de detenerse
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  worker-tmp:

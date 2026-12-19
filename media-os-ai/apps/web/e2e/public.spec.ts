@@ -14,6 +14,11 @@ test.describe("acceso y protección de rutas", () => {
     });
   }
 
+  test("las descargas exigen sesión", async ({ page }) => {
+    await page.goto("/library/00000000-0000-4000-8000-000000000000/download");
+    await expect(page).toHaveURL(/\/login/);
+  });
+
   test("el login muestra la identidad del producto y no ofrece registro", async ({ page }) => {
     await page.goto("/login");
     await expect(page.getByText("MEDIA OS AI").first()).toBeVisible();

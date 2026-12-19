@@ -1,4 +1,4 @@
-import type { AutonomyLevel, Audience, BrandStatus, Language, Role } from "@media-os/core";
+import type { AutonomyLevel, Audience, BrandStatus, Language, MediaJobKind, MediaKind, MediaStatus, Role } from "@media-os/core";
 
 /** Tipos de filas usadas por la interfaz (subconjunto del esquema SQL). */
 export interface Organization {
@@ -73,4 +73,74 @@ export interface SessionContext {
   fullName: string | null;
   role: Role;
   organization: Organization;
+}
+
+export interface MediaAsset {
+  id: string;
+  organization_id: string;
+  brand_id: string;
+  kind: MediaKind;
+  status: MediaStatus;
+  storage_bucket: string;
+  storage_path: string;
+  original_filename: string;
+  mime_type: string;
+  size_bytes: number;
+  checksum_sha256: string | null;
+  duration_seconds: number | null;
+  width: number | null;
+  height: number | null;
+  title: string | null;
+  description: string | null;
+  tags: string[];
+  metadata: {
+    probe?: { format?: string; video_codec?: string | null; audio_codec?: string | null; fps?: number | null; has_audio?: boolean };
+    duplicate_of?: string[];
+  };
+  poster_path: string | null;
+  source_asset_id: string | null;
+  error: string | null;
+  uploaded_by: string | null;
+  archived_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface MediaVariant {
+  id: string;
+  asset_id: string;
+  preset: string;
+  aspect_ratio: string;
+  status: "queued" | "processing" | "ready" | "failed";
+  storage_path: string | null;
+  mime_type: string | null;
+  size_bytes: number | null;
+  width: number | null;
+  height: number | null;
+  duration_seconds: number | null;
+  error: string | null;
+  updated_at: string;
+}
+
+export interface MediaJobRow {
+  id: string;
+  kind: MediaJobKind;
+  params: Record<string, unknown>;
+  status: "queued" | "running" | "succeeded" | "failed" | "cancelled";
+  attempt: number;
+  max_attempts: number;
+  progress: number | null;
+  result: Record<string, unknown> | null;
+  error: string | null;
+  run_at: string;
+  created_at: string;
+  finished_at: string | null;
+}
+
+export interface StorageUsage {
+  quota_bytes: number;
+  assets_bytes: number;
+  variants_bytes: number;
+  by_kind: Partial<Record<MediaKind, number>>;
+  count: number;
 }

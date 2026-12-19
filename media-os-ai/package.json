@@ -10,7 +10,9 @@
     "build": "pnpm --filter @media-os/web build",
     "lint": "pnpm --filter @media-os/web lint",
     "typecheck": "pnpm -r --if-present typecheck",
-    "test": "pnpm --filter @media-os/core test",
+    "test": "pnpm --filter @media-os/core --filter @media-os/media-processing test",
+    "worker:build": "pnpm --filter @media-os/worker build",
+    "worker:start": "pnpm --filter @media-os/worker start",
     "test:db": "bash scripts/test-db.sh",
     "test:e2e": "pnpm --filter @media-os/web test:e2e",
     "create-owner": "node scripts/create-owner.mjs"

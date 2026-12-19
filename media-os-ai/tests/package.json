@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Pruebas de base de datos (RLS, aislamiento, reglas de negocio) contra PostgreSQL real.",
+  "description": "Pruebas de base de datos (RLS, aislamiento, reglas de negocio) y del worker contra PostgreSQL y FFmpeg reales.",
   "scripts": {
     "test:db": "vitest run --config vitest.config.ts",
     "typecheck": "tsc --noEmit"
@@ -14,5 +14,10 @@
     "pg": "^8.23.1",
     "typescript": "5.9.3",
     "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "@media-os/core": "workspace:*",
+    "@media-os/media-processing": "workspace:*",
+    "@media-os/worker": "workspace:*"
   }
 }

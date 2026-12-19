@@ -2,7 +2,7 @@
 
 ## Principios
 
-1. **La base de datos decide los permisos.** RLS en las 21 tablas; la interfaz sólo oculta lo que no puedes hacer.
+1. **La base de datos decide los permisos.** RLS en todas las tablas (y en Storage); la interfaz sólo oculta lo que no puedes hacer.
 2. **Ningún secreto en el navegador.** Sólo se exponen la URL de Supabase y la clave publicable (diseñadas para ser públicas).
 3. **Mínimo privilegio.** `anon` no tiene acceso a ninguna tabla; `authenticated` sólo tiene los privilegios
    concedidos explícitamente; los tokens OAuth sólo los lee el backend.
@@ -30,24 +30,42 @@
 | `.env` fuera de Git; `.env.example` sin valores | `.gitignore` |
 | Contenedor sin root, sistema de archivos de sólo lectura, `no-new-privileges` | `web.Dockerfile`, `docker-compose.yml` |
 
+## Implementado en la Fase 2 (archivos)
+
+| Control | Dónde |
+| --- | --- |
+| Bucket privado; sin URLs públicas: lectura con URLs firmadas de 1 h (descargas: 5 min) | migración `20261220000100`, `src/lib/media.ts`, `library/[id]/download` |
+| Lista blanca de tipos MIME en el bucket (igual a la de `@media-os/core`, comprobado en pruebas) | migración + `tests/database/media.test.ts` |
+| Subida sólo a rutas registradas y pendientes de la propia organización, y sólo por owner/administrator/editor | política `media_objects_insert` |
+| Validación en 3 capas: extensión + tamaño → firma binaria real → contenedor permitido según FFprobe | `@media-os/core`, `completeUpload`, `assertProbeMatchesKind` |
+| Rechazo de listas de reproducción y contenedores no permitidos antes de transcodificar (evita lecturas de archivos locales vía demuxers HLS/concat) | `packages/media-processing/src/probe.ts` |
+| FFmpeg sin shell (`spawn` con argumentos), rutas absolutas `file:`, nombres de subtítulos fijos, tiempo máximo por proceso | `packages/media-processing` |
+| Eliminación de metadatos del original (p. ej. GPS) en los archivos generados | `-map_metadata -1` |
+| Nombres de archivo saneados; nunca se usan rutas del usuario | `sanitizeFilename`, `register_media_upload` |
+| Datos técnicos (checksum, tamaño, dimensiones, rutas) sólo los escribe el sistema | trigger `media_assets_guard` |
+| Los usuarios sólo encolan trabajos manuales en estado inicial; no pueden modificar ni borrar trabajos | RLS de `media_jobs` |
+| Cuota de almacenamiento por organización | `register_media_upload`, worker |
+| El worker usa la clave secreta y una conexión directa a PostgreSQL; nunca la web | `apps/worker`, `.env.worker` |
+| Contenedor del worker sin root, raíz de sólo lectura, sin puertos | `worker.Dockerfile`, `docker-compose.yml` |
+
 ## Pendiente por fase
 
 | Control | Fase |
 | --- | --- |
-| Carga segura de archivos: validación de MIME real (firma), extensión, tamaño; bucket privado + URLs firmadas | 2 |
 | Cifrado AES-256-GCM de tokens OAuth con `TOKEN_ENCRYPTION_KEY` (rotación por `key_version`) | 4 |
 | Revocación de conexiones sociales (borrado de credenciales + revocación en la plataforma) | 4 |
 | Límite de solicitudes en login y acciones sensibles (Supabase Auth ya limita el login; añadir límite propio en el proxy/API) | 2–4 |
 | Webhooks: verificación de firma (HMAC) y protección contra repetición | 4–5 |
-| Content-Security-Policy con nonces | 2 |
-| MFA (TOTP) para el propietario — Supabase Auth lo soporta | 2 |
+| Content-Security-Policy con nonces | 3 |
+| MFA (TOTP) para el propietario — Supabase Auth lo soporta | 3 |
+| Análisis antivirus de archivos subidos (p. ej. ClamAV en el worker) si se reciben archivos de terceros | cuando se necesite |
 | Gestión de miembros e invitaciones | 7 (estructura ya preparada) |
 
 ## Gestión de secretos
 
 - Desarrollo: `apps/web/.env.local` (ignorado por Git).
 - Producción: `.env.production` en el servidor con permisos `600`, o el gestor de secretos del proveedor.
-- La clave secreta de Supabase (`sb_secret_…` / `service_role`) sólo la usan `scripts/create-owner.mjs` y el futuro worker.
+- La clave secreta de Supabase (`sb_secret_…` / `service_role`) sólo la usan `scripts/create-owner.mjs` y el worker.
 - Si una clave se filtra: rótala en el panel de Supabase inmediatamente y revisa `audit_logs`.
 
 ## Contenido infantil (TUKI STUDIO AI)

@@ -1,0 +1,28 @@
+{
+  "name": "@media-os/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Worker de procesamiento multimedia (FFmpeg) de MEDIA OS AI: consume la cola media_jobs.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "esbuild src/main.ts --bundle --platform=node --target=node22 --format=esm --outfile=dist/main.mjs --external:pg-native --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\"",
+    "start": "node dist/main.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@media-os/core": "workspace:*",
+    "@media-os/media-processing": "workspace:*",
+    "@supabase/supabase-js": "2.120.1",
+    "pg": "^8.23.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  }
+}

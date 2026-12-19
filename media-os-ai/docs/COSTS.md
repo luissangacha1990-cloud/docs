@@ -14,13 +14,22 @@
 
 Se puede empezar en 0 USD ejecutando el panel en local contra Supabase Free.
 
+## Fase 2 (lo construido)
+
+Sin servicios nuevos de pago. El worker con FFmpeg corre en el mismo VPS.
+
+| Concepto | Notas |
+| --- | --- |
+| Supabase Storage Free | 1 GB de almacenamiento y archivos de hasta 50 MB. Por eso la cuota por defecto es 1 GB y `MEDIA_MAX_UPLOAD_MB=50`. Las versiones generadas también ocupan cuota |
+| CPU del VPS | Codificar video es intensivo: con 1–2 GB de RAM, usa `WORKER_CONCURRENCY=1`. Para videos largos en 1080p, conviene un VPS de 4 GB / 2 vCPU (≈ 8–25 USD/mes) |
+| Disco del VPS | El worker necesita espacio temporal de ~3× el tamaño del video que procesa (volumen `worker-tmp`) |
+
 ## Fases siguientes (estimación)
 
 | Concepto | Fase | Costo | Notas |
 | --- | --- | --- | --- |
-| Supabase Pro | 2 (al subir videos) | ~25 USD/mes | Más almacenamiento y copias diarias. Los videos ocupan mucho: vigilar el uso de Storage y la transferencia |
+| Supabase Pro | cuando 1 GB / 50 MB por archivo se quede corto | ~25 USD/mes | Más almacenamiento y copias diarias. Los videos ocupan mucho: vigilar el uso de Storage y la transferencia |
 | Almacenamiento S3-compatible (alternativa) | 2+ | variable | Cloudflare R2 / Backblaze B2 suelen ser más baratos para video |
-| FFmpeg | 2 | 0 USD | Código abierto; consume CPU del VPS (puede requerir 4 GB RAM) |
 | IA (OpenAI / Anthropic) | 3 | por uso | Textos cortos (títulos, descripciones): céntimos por publicación con modelos económicos. Se registrará cada llamada en `ai_generations` con presupuesto mensual y alertas |
 | YouTube Data API | 4 | 0 USD | Gratuita con cuota diaria |
 | Meta / TikTok APIs | 4+ | 0 USD | Gratuitas; requieren revisiones |

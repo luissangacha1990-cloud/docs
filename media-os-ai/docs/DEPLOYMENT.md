@@ -14,6 +14,10 @@
    ```
    (o pega `supabase/migrations/*.sql`, en orden, en el SQL Editor).
 5. **Project Settings → API Keys:** copia la URL, la clave publicable y la clave secreta.
+6. **Storage:** la migración crea el bucket privado `media`. Comprueba en *Storage → Settings* el límite global
+   de tamaño de archivo (50 MB en el plan Free) y ajusta `MEDIA_MAX_UPLOAD_MB` para que no lo supere.
+7. **Connect → Session pooler** (o *Direct connection*): copia la cadena de conexión de PostgreSQL para el
+   worker (`DATABASE_URL`). Es un secreto.
 
 ## 2. Cuenta del propietario
 
@@ -39,9 +43,22 @@ Requisitos: VPS Linux con 1–2 GB de RAM, Docker y Docker Compose, un dominio a
 
 ```bash
 git clone <repo> && cd media-os-ai
-cp .env.example .env.production && chmod 600 .env.production   # sólo las variables de Supabase en la Fase 1
+cp .env.example .env.production && chmod 600 .env.production   # NEXT_PUBLIC_SUPABASE_*, MEDIA_MAX_UPLOAD_MB
+nano .env.worker && chmod 600 .env.worker                       # DATABASE_URL, SUPABASE_URL, SUPABASE_SECRET_KEY
 docker compose build
 docker compose up -d
+docker compose logs -f worker    # debe mostrar {"msg":"worker.start",...}
+```
+
+El servicio `worker` (FFmpeg incluido en la imagen) no expone puertos: sólo habla con Supabase. Procesa un
+trabajo a la vez por defecto (`WORKER_CONCURRENCY`); al detenerlo termina el trabajo en curso (hasta 5 min).
+
+### Worker sin Docker (desarrollo)
+
+```bash
+sudo apt install ffmpeg fonts-dejavu-core      # o brew install ffmpeg
+pnpm worker:build
+DATABASE_URL=... SUPABASE_URL=... SUPABASE_SECRET_KEY=... pnpm worker:start
 ```
 
 El contenedor escucha en `127.0.0.1:3000`. Pon delante un proxy inverso con HTTPS, por ejemplo Caddy:
@@ -52,7 +69,7 @@ panel.tudominio.com {
 }
 ```
 
-> ⚠️ El `Dockerfile` se escribió pero **no se ha podido construir en el entorno de desarrollo actual**
+> ⚠️ Los `Dockerfile` (web y worker) se escribieron pero **no se han podido construir en el entorno de desarrollo actual**
 > (sin demonio Docker). Sí se verificó que la compilación `standalone` arranca con `node apps/web/server.js`
 > y lee la configuración en tiempo de ejecución. Haz un `docker compose build` de prueba antes del primer despliegue.
 
@@ -70,6 +87,10 @@ npx supabase db push   # si hay migraciones nuevas
 | `NEXT_PUBLIC_SUPABASE_URL` | 1 | web | URL del proyecto |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | 1 | web | Clave publicable (o `NEXT_PUBLIC_SUPABASE_ANON_KEY` en proyectos antiguos) |
 | `SUPABASE_URL`, `SUPABASE_SECRET_KEY` | 1 | scripts / worker | Clave secreta. Nunca en la web |
+| `MEDIA_MAX_UPLOAD_MB` | 2 | web | Tamaño máximo por archivo (defecto 50) |
+| `DATABASE_URL` | 2 | worker | Conexión directa a PostgreSQL (secreta) |
+| `WORKER_CONCURRENCY`, `WORKER_POLL_MS`, `WORKER_TMP_DIR` | 2 | worker | Ajustes opcionales del worker |
+| `STORAGE_DRIVER=local`, `LOCAL_STORAGE_DIR` | 2 | worker | Sólo desarrollo/pruebas sin Supabase Storage |
 | `TOKEN_ENCRYPTION_KEY` | 4 | worker / API | Cifrado de tokens OAuth |
 | `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` | 3 | servidor | Proveedores de IA (requiere aprobación de costos) |
 | `GOOGLE_OAUTH_*` | 4 | servidor | YouTube |
@@ -85,7 +106,10 @@ npx supabase db push   # si hay migraciones nuevas
   Guarda los volcados fuera del servidor (almacenamiento S3-compatible cifrado) y conserva al menos 7 diarios + 4 semanales.
 - **Supabase Pro:** copias diarias automáticas (y PITR opcional de pago). Mantén igualmente un volcado propio semanal.
 - Prueba la restauración una vez al mes en un proyecto de pruebas.
-- Los archivos multimedia (Fase 2) necesitarán su propia política de copia del bucket.
+- **Archivos multimedia:** los volcados de base de datos no incluyen Storage. Copia el bucket `media`
+  periódicamente con una herramienta compatible con S3 (Supabase ofrece acceso S3 a Storage; actívalo y crea
+  claves en *Storage → Settings*) hacia otro proveedor, p. ej. `rclone sync`. Las versiones generadas se pueden
+  regenerar; los originales no.
 
 ## Solución de problemas
 
@@ -96,4 +120,6 @@ npx supabase db push   # si hay migraciones nuevas
 | Tras iniciar sesión vuelve a `/login` | Cookies bloqueadas o `Site URL` distinto del dominio real |
 | "Tu rol no tiene permiso…" | La acción está restringida por RLS para tu rol (ver [SECURITY.md](SECURITY.md)) |
 | Error al crear la organización: "Ya perteneces a una organización" | Etapa privada: una organización por usuario |
+| Un archivo queda en "Procesando" | El worker no está en marcha o no llega a la base de datos: `docker compose logs worker` |
+| La subida falla con 413 | El archivo supera el límite global de Storage del proyecto |
 | `pnpm test:db` no encuentra `initdb` | Instala PostgreSQL 15+ o usa `TEST_DATABASE_URL` con un servidor desechable |

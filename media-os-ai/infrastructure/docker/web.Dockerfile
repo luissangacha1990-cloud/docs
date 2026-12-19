@@ -14,6 +14,8 @@ WORKDIR /repo
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
 COPY apps/web/package.json apps/web/
 COPY packages/core/package.json packages/core/
+COPY packages/media-processing/package.json packages/media-processing/
+COPY apps/worker/package.json apps/worker/
 COPY tests/package.json tests/
 RUN pnpm install --frozen-lockfile --filter @media-os/web...
 

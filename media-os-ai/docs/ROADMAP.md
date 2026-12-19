@@ -22,13 +22,39 @@
 - Sin gestión de miembros en la interfaz (sólo propietario).
 - Recuperación de contraseña por email: pendiente (de momento se gestiona desde el panel de Supabase).
 
-## Fase 2 — Biblioteca multimedia y Video Studio
-- Bucket privado en Supabase Storage + adaptador S3; subida con URL firmada y validación (firma MIME, extensión, tamaño).
-- Detección de duplicados (SHA-256), metadatos con FFprobe (duración, resolución), previsualización, búsqueda y filtros.
-- Worker de procesamiento con FFmpeg: variantes 16:9, 9:16, 1:1, 4:5 sin deformar (relleno o recorte centrado), miniaturas, extracción de audio, subtítulos.
-- Control de almacenamiento. MFA para el propietario, CSP con nonces.
+## ✅ Fase 2 — Biblioteca multimedia y Video Studio (completada, v0.2)
+
+- Bucket privado `media` en Supabase Storage con lista blanca de tipos MIME; rutas `<org>/<marca>/<archivo>/…`
+  y políticas que impiden subir a rutas no registradas o de otra organización.
+- Subida directa del navegador a Storage con URL firmada y barra de progreso; validación en tres capas:
+  extensión + tamaño (navegador y servidor) → firma binaria real (servidor) → análisis con FFprobe (worker).
+- Cuota de almacenamiento por organización (1 GB por defecto) aplicada al registrar y al generar archivos.
+- Biblioteca: cuadrícula con vista previa, búsqueda, filtros por marca, formato, estado y fechas; detalle con
+  reproductor, información técnica (duración, resolución, códecs, SHA-256), metadatos editables, descarga
+  autorizada, archivar/restaurar y eliminación definitiva (propietario/administrador, con confirmación).
+- Detección de duplicados por SHA-256 con aviso y notificación.
+- `packages/media-processing` (FFmpeg/FFprobe sin shell) y `apps/worker` (cola `media_jobs` en PostgreSQL con
+  `SKIP LOCKED`, reintentos con espera, recuperación de trabajos huérfanos, limpieza de subidas abandonadas).
+- Video Studio: versiones 16:9, 9:16, 1:1 y 4:5 sin deformar (ajustar con fondo desenfocado o rellenar con
+  recorte centrado), miniatura 1280×720, extracción de audio (MP3/M4A), recorte de clips (Shorts/Reels),
+  compresión sin ampliar, conversión (MP4/WebM/MOV) y subtítulos incrustados (SRT/VTT).
+- Pruebas: 34 unitarias + 23 de FFmpeg real, 45 de base de datos + 12 del worker (PostgreSQL + FFmpeg reales),
+  e2e del panel.
+
+**Limitaciones conocidas de la Fase 2**
+- Verificado contra PostgreSQL y FFmpeg reales y, para la interfaz, contra un backend simulado. **Falta la
+  prueba contra tu proyecto Supabase real** (Storage incluido): no hay credenciales en el entorno de desarrollo.
+- Subida estándar (una sola petición): Supabase recomienda la subida reanudable (TUS) para archivos de más de
+  6 MB; se añadirá cuando se necesiten archivos grandes. El plan Free limita cada archivo a 50 MB.
+- El recorte es centrado: **no hay recorte inteligente** (seguimiento de rostros/sujetos), porque no hay una
+  herramienta adecuada integrada. La propuesta automática de fragmentos para Shorts llega con la IA (Fase 3)
+  y siempre requerirá aprobación.
+- Las imágenes `[EJEMPLO]` de las capturas son datos simulados, no del sistema real.
+- Pasan a fases siguientes: MFA del propietario y CSP con nonces (antes previstos aquí), adaptador S3 alternativo.
 
 ## Fase 3 — IA editorial
+- Propuesta de fragmentos para Shorts a partir de videos largos (con aprobación humana).
+- MFA (TOTP) para el propietario y Content-Security-Policy con nonces.
 - Capa de proveedores (OpenAI, Anthropic, adaptadores) con el perfil editorial de cada marca.
 - Títulos, descripciones por red, hashtags, SEO, hooks, CTA, traducción ES↔EN; todo editable antes de publicar.
 - Registro de tokens y costos, presupuestos y alertas.

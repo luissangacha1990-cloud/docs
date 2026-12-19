@@ -30,8 +30,6 @@ export const NAV_ITEMS: NavItem[] = [
     href: "/library",
     label: "Biblioteca multimedia",
     icon: Film,
-    phase: "Fase 2",
-    summary: "Carga segura de videos, imágenes, miniaturas y audio; metadatos, duplicados y previsualización.",
   },
   {
     href: "/publish",
