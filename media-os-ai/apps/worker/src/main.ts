@@ -1,7 +1,9 @@
 import { hostname } from "node:os";
 import { setTimeout as sleep } from "node:timers/promises";
 import pg from "pg";
+import { TokenCipher, googleOAuthFromEnv } from "@media-os/publishing";
 import { processNextJob, type WorkerContext } from "./process";
+import { processNextPublication, recoverStalePublications, type PublishContext } from "./publish";
 import { cleanupAbandonedUploads, requeueStaleJobs } from "./queue";
 import { LocalStorage, SupabaseStorage, type StorageAdapter } from "./storage";
 
@@ -15,6 +17,9 @@ import { LocalStorage, SupabaseStorage, type StorageAdapter } from "./storage";
  *   WORKER_CONCURRENCY   trabajos simultáneos (defecto 1)
  *   WORKER_POLL_MS       espera con la cola vacía (defecto 3000)
  *   WORKER_TMP_DIR       carpeta temporal para FFmpeg
+ *   PUBLISH_MODE         simulate (defecto: no publica nada real) | live
+ *   TOKEN_ENCRYPTION_KEY clave AES-256 (base64, 32 bytes) de los tokens OAuth (obligatoria con live)
+ *   GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET  para renovar el acceso a YouTube (live)
  */
 function required(name: string): string {
   const value = process.env[name];
@@ -77,9 +82,55 @@ async function main() {
     }
   };
 
-  log("worker.start", { concurrency, storage: process.env.STORAGE_DRIVER ?? "supabase" });
+  const publishMode = process.env.PUBLISH_MODE === "live" ? "live" : "simulate";
+  let cipher: TokenCipher | null = null;
+  try {
+    cipher = process.env.TOKEN_ENCRYPTION_KEY ? TokenCipher.fromEnv() : null;
+  } catch (e) {
+    log("publish.cipher_error", { error: (e as Error).message });
+  }
+  if (publishMode === "live" && !cipher) log("publish.warning", { error: "PUBLISH_MODE=live sin TOKEN_ENCRYPTION_KEY válida" });
+  const google = googleOAuthFromEnv({ ...process.env, APP_URL: process.env.APP_URL ?? "http://localhost" });
+
+  // Un solo bucle de publicación: las subidas son pocas y así se respeta mejor la cuota de las APIs.
+  const publishLoop = async () => {
+    const ctx: PublishContext = {
+      db,
+      storage,
+      workerId: `${baseId}-publish`,
+      mode: publishMode,
+      cipher,
+      google,
+      tmpRoot: process.env.WORKER_TMP_DIR,
+      log,
+    };
+    while (!stopping) {
+      try {
+        const id = await processNextPublication(ctx);
+        if (!id) await sleep(pollMs);
+      } catch (e) {
+        log("publish.error", { error: (e as Error).message });
+        await sleep(pollMs * 2);
+      }
+    }
+  };
+
+  const publishJanitor = async () => {
+    while (!stopping) {
+      try {
+        const n = await recoverStalePublications(db, 60);
+        if (n > 0) log("publications.recovered", { count: n });
+      } catch (e) {
+        log("publish.janitor_error", { error: (e as Error).message });
+      }
+      await sleep(60_000);
+    }
+  };
+
+  log("worker.start", { concurrency, storage: process.env.STORAGE_DRIVER ?? "supabase", publishMode });
   void janitor();
-  await Promise.all(Array.from({ length: concurrency }, (_, i) => loop(i)));
+  void publishJanitor();
+  await Promise.all([...Array.from({ length: concurrency }, (_, i) => loop(i)), publishLoop()]);
   await db.end();
   log("worker.stopped");
   process.exit(0);

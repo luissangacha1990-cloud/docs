@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Worker de procesamiento multimedia (FFmpeg) de MEDIA OS AI: consume la cola media_jobs.",
+  "description": "Worker de MEDIA OS AI: procesamiento multimedia (FFmpeg, cola media_jobs) y publicación (cola publication_jobs).",
   "exports": {
     ".": "./src/index.ts"
   },
@@ -15,6 +15,7 @@
   "dependencies": {
     "@media-os/core": "workspace:*",
     "@media-os/media-processing": "workspace:*",
+    "@media-os/publishing": "workspace:*",
     "@supabase/supabase-js": "2.120.1",
     "pg": "^8.23.1",
     "zod": "4.6.7"

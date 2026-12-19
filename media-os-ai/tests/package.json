@@ -18,6 +18,7 @@
   "dependencies": {
     "@media-os/core": "workspace:*",
     "@media-os/media-processing": "workspace:*",
+    "@media-os/publishing": "workspace:*",
     "@media-os/worker": "workspace:*"
   }
 }

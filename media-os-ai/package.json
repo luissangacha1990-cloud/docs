@@ -13,7 +13,7 @@
     "build": "pnpm --filter @media-os/web build",
     "lint": "pnpm --filter @media-os/web lint",
     "typecheck": "pnpm -r --if-present typecheck",
-    "test": "pnpm --filter @media-os/core --filter @media-os/media-processing --filter @media-os/ai test",
+    "test": "pnpm --filter @media-os/core --filter @media-os/media-processing --filter @media-os/ai --filter @media-os/publishing test",
     "worker:build": "pnpm --filter @media-os/worker build",
     "worker:start": "pnpm --filter @media-os/worker start",
     "test:db": "bash scripts/test-db.sh",
