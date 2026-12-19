@@ -203,6 +203,7 @@ model Contact {
   waId               String        // número en formato WhatsApp (E.164 sin +)
   name               String?
   source             String        @default("whatsapp")
+  isSandbox          Boolean       @default(false) // cliente ficticio del simulador del panel
   stage              PipelineStage @default(NEW)
   tags               String[]
   interests          String[]
@@ -246,7 +247,8 @@ model Conversation {
   id                 String             @id @default(cuid())
   tenantId           String
   contactId          String
-  whatsappAccountId  String
+  whatsappAccountId  String?            // nulo solo en conversaciones del simulador
+  isSandbox          Boolean            @default(false)
   status             ConversationStatus @default(OPEN)
   aiPaused           Boolean            @default(false)
   assignedUserId     String?
@@ -257,7 +259,7 @@ model Conversation {
   createdAt          DateTime           @default(now())
   tenant             Tenant             @relation(fields: [tenantId], references: [id], onDelete: Cascade)
   contact            Contact            @relation(fields: [contactId], references: [id], onDelete: Cascade)
-  whatsappAccount    WhatsAppAccount    @relation(fields: [whatsappAccountId], references: [id])
+  whatsappAccount    WhatsAppAccount?   @relation(fields: [whatsappAccountId], references: [id], onDelete: Restrict)
   messages           Message[]
 
   @@index([tenantId, status, lastMessageAt])

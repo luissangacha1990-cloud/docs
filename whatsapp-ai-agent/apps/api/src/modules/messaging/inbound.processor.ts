@@ -1,9 +1,9 @@
 import { Logger } from '@nestjs/common';
 import { InjectQueue, OnWorkerEvent, Processor, WorkerHost } from '@nestjs/bullmq';
 import { Job, Queue, UnrecoverableError } from 'bullmq';
-import { loadEnv } from '../../config/env';
 import { PrismaService } from '../../common/prisma/prisma.service';
-import { AgentJob, DeadLetterJob, InboundJob, QUEUES } from '../queues/queues';
+import { DeadLetterJob, InboundJob, QUEUES } from '../queues/queues';
+import { AgentScheduler } from '../ai/agent.scheduler';
 import { WhatsAppAccountsService } from '../whatsapp/whatsapp-accounts.service';
 import { WhatsAppGateway } from '../whatsapp/whatsapp.gateway';
 import { NormalizedEvent } from '../whatsapp/whatsapp.types';
@@ -24,7 +24,7 @@ export class InboundProcessor extends WorkerHost {
     private readonly conversations: ConversationsService,
     private readonly transcription: TranscriptionProvider,
     private readonly automations: AutomationsService,
-    @InjectQueue(QUEUES.agent) private readonly agentQueue: Queue<AgentJob>,
+    private readonly scheduler: AgentScheduler,
     @InjectQueue(QUEUES.deadLetter) private readonly dlq: Queue<DeadLetterJob>,
   ) {
     super();
@@ -86,19 +86,7 @@ export class InboundProcessor extends WorkerHost {
     pausedByAutomation ||= (await this.automations.fire('message.inbound', ctx)).pausedAi;
 
     if (conversation.aiPaused || conversation.status === 'HANDOFF' || pausedByAutomation) return;
-    await this.scheduleAgent(account.tenantId, conversation.id);
-  }
-
-  /**
-   * Agrupa ráfagas de mensajes: un solo job retrasado por conversación. El agente lee todos
-   * los mensajes pendientes al ejecutarse, y se re-encola si llegan más mientras trabaja.
-   */
-  async scheduleAgent(tenantId: string, conversationId: string) {
-    await this.agentQueue.add(
-      'run',
-      { tenantId, conversationId },
-      { jobId: `agent-${conversationId}`, delay: loadEnv().AI_DEBOUNCE_MS, removeOnComplete: true, removeOnFail: 1000, attempts: 3, backoff: { type: 'exponential', delay: 5000 } },
-    );
+    await this.scheduler.schedule(account.tenantId, conversation.id);
   }
 
   @OnWorkerEvent('failed')

@@ -22,6 +22,7 @@
 | Ventana de 24 h respetada (fuera solo plantillas) | `outbound.service.ts` | `pipeline.spec` |
 | Contenedores sin root, imágenes slim | Dockerfiles | build verificado |
 | Archivos entregables: formatos permitidos, límite de tamaño, nombres saneados, claves sin `..` ni rutas absolutas, aislados por tenant; solo OWNER/ADMIN/SUPERVISOR suben o entregan | `order-delivery.service.ts`, `file-storage.ts` | `delivery.spec` |
+| Simulador: nunca envía a WhatsApp (corte en el procesador de salida), datos de prueba aislados por usuario y tenant, excluidos de listas, métricas y cuota de conversaciones; límite 30 mensajes/min | `sandbox.service.ts`, `outbound.processor.ts` | `sandbox.spec` |
 | Un mensaje que Meta ya aceptó no se reenvía aunque falle su registro en BD (evita duplicados al cliente) | `outbound.processor.ts` | `pipeline.spec` |
 
 ## Privacidad (LOPDP Ecuador / buenas prácticas)

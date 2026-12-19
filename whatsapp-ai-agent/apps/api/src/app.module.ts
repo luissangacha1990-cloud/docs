@@ -13,6 +13,7 @@ import { KnowledgeController } from './modules/knowledge/knowledge.controller';
 import { AutomationsController } from './modules/automations/automations.controller';
 import { AnalyticsController } from './modules/analytics/analytics.controller';
 import { HealthController } from './modules/health/health.controller';
+import { SandboxController } from './modules/sandbox/sandbox.controller';
 
 function prettyAvailable(): boolean {
   try {
@@ -44,6 +45,7 @@ export function loggerModule() {
   imports: [loggerModule(), ThrottlerModule.forRoot([{ ttl: 60_000, limit: 300 }]), DomainModule, AuthModule],
   controllers: [
     WebhookController,
+    SandboxController,
     TenantsController,
     CrmController,
     InboxController,

@@ -23,18 +23,20 @@ export class AnalyticsController {
     const { start, end } = range(from, to);
     const t = auth.tenantId;
     const inRange = { gte: start, lte: end };
+    // Las pruebas del simulador no cuentan como actividad de clientes. El uso de IA sí (es gasto real).
+    const real = { isSandbox: false };
 
     const [inbound, outboundAi, outboundHuman, convStarted, convClosed, handoffs, newContacts, opportunities, ordersByStatus, aiUsage, toolErrors, toolTotal, automationRuns] =
       await Promise.all([
-        this.prisma.message.count({ where: { tenantId: t, direction: 'INBOUND', createdAt: inRange } }),
-        this.prisma.message.count({ where: { tenantId: t, direction: 'OUTBOUND', senderType: 'AI', createdAt: inRange } }),
-        this.prisma.message.count({ where: { tenantId: t, direction: 'OUTBOUND', senderType: 'HUMAN', createdAt: inRange } }),
-        this.prisma.conversation.count({ where: { tenantId: t, createdAt: inRange } }),
-        this.prisma.conversation.count({ where: { tenantId: t, createdAt: inRange, status: 'CLOSED' } }),
-        this.prisma.auditLog.count({ where: { tenantId: t, action: 'conversation.handoff', createdAt: inRange } }),
-        this.prisma.contact.count({ where: { tenantId: t, firstContactAt: inRange } }),
-        this.prisma.opportunity.count({ where: { tenantId: t, createdAt: inRange } }),
-        this.prisma.order.groupBy({ by: ['status'], where: { tenantId: t, createdAt: inRange }, _count: { _all: true }, _sum: { amountCents: true } }),
+        this.prisma.message.count({ where: { tenantId: t, direction: 'INBOUND', createdAt: inRange, conversation: real } }),
+        this.prisma.message.count({ where: { tenantId: t, direction: 'OUTBOUND', senderType: 'AI', createdAt: inRange, conversation: real } }),
+        this.prisma.message.count({ where: { tenantId: t, direction: 'OUTBOUND', senderType: 'HUMAN', createdAt: inRange, conversation: real } }),
+        this.prisma.conversation.count({ where: { tenantId: t, createdAt: inRange, isSandbox: false } }),
+        this.prisma.conversation.count({ where: { tenantId: t, createdAt: inRange, status: 'CLOSED', isSandbox: false } }),
+        this.prisma.auditLog.count({ where: { tenantId: t, action: 'conversation.handoff', createdAt: inRange, NOT: { metadata: { path: ['sandbox'], equals: true } } } }),
+        this.prisma.contact.count({ where: { tenantId: t, firstContactAt: inRange, isSandbox: false } }),
+        this.prisma.opportunity.count({ where: { tenantId: t, createdAt: inRange, contact: real } }),
+        this.prisma.order.groupBy({ by: ['status'], where: { tenantId: t, createdAt: inRange, contact: real }, _count: { _all: true }, _sum: { amountCents: true } }),
         this.prisma.aiUsage.aggregate({ where: { tenantId: t, createdAt: inRange }, _sum: { inputTokens: true, outputTokens: true, cacheReadTokens: true, cacheWriteTokens: true, costMicroUsd: true }, _count: { _all: true } }),
         this.prisma.toolExecution.count({ where: { tenantId: t, createdAt: inRange, status: 'error' } }),
         this.prisma.toolExecution.count({ where: { tenantId: t, createdAt: inRange } }),
@@ -50,6 +52,7 @@ export class AnalyticsController {
         WHERE m."conversationId" = i."conversationId" AND m."direction" = 'OUTBOUND' AND m."createdAt" > i."createdAt"
         ORDER BY m."createdAt" ASC LIMIT 1
       ) o ON TRUE
+      JOIN "Conversation" c ON c."id" = i."conversationId" AND c."isSandbox" = false
       WHERE i."tenantId" = ${t} AND i."direction" = 'INBOUND' AND i."createdAt" BETWEEN ${start} AND ${end}
         AND NOT EXISTS (
           SELECT 1 FROM "Message" p WHERE p."conversationId" = i."conversationId" AND p."direction" = 'INBOUND'

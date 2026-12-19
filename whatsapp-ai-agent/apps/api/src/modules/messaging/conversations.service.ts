@@ -115,12 +115,13 @@ export class ConversationsService {
 
   /** Transferencia a humano: pausa la IA y deja motivo + resumen visibles para el asesor. */
   async handoff(tenantId: string, conversationId: string, reason: string, summary: string | null, actor: { type: 'ai' | 'user'; id?: string }) {
-    await this.getForTenant(tenantId, conversationId);
+    const current = await this.getForTenant(tenantId, conversationId);
     const updated = await this.prisma.conversation.update({
       where: { id: conversationId },
       data: { status: 'HANDOFF', aiPaused: true, handoffReason: reason, ...(summary ? { summary } : {}) },
     });
-    await this.audit.record({ tenantId, actorType: actor.type, actorId: actor.id, action: 'conversation.handoff', entity: 'conversation', entityId: conversationId, metadata: { reason } });
+    // `sandbox` permite excluir las pruebas del simulador de la analítica.
+    await this.audit.record({ tenantId, actorType: actor.type, actorId: actor.id, action: 'conversation.handoff', entity: 'conversation', entityId: conversationId, metadata: { reason, ...(current.isSandbox ? { sandbox: true } : {}) } });
     return updated;
   }
 

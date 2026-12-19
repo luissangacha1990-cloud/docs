@@ -2,6 +2,11 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [0.3.0] — 2026-12-19
+### Añadido
+- Simulador **Probar agente** en el panel (`/sandbox`): conversación con el agente real sin WhatsApp, con las herramientas usadas y los pedidos de prueba a la vista. Los datos de prueba se excluyen de listas, métricas y cuota de conversaciones y se borran al reiniciar; el consumo de IA se contabiliza.
+- `AgentScheduler` compartido para programar el agente (WhatsApp y simulador).
+
 ## [0.2.0] — 2026-12-19
 ### Añadido
 - Entrega de la canción por WhatsApp: subida del archivo final al pedido (`POST /orders/:id/deliverable`), envío como audio o documento (`POST /orders/:id/deliver`) con subida multipart a Meta y reutilización del media id en reintentos; pedido a `DELIVERED`.

@@ -71,6 +71,7 @@ export class CrmController {
     return this.prisma.contact.findMany({
       where: {
         tenantId: auth.tenantId,
+        isSandbox: false,
         ...(stage ? { stage } : {}),
         ...(q ? { OR: [{ name: { contains: q, mode: 'insensitive' } }, { waId: { contains: q } }] } : {}),
       },
@@ -122,7 +123,7 @@ export class CrmController {
 
   @Get('pipeline')
   async pipeline(@Auth() auth: AuthContext) {
-    const groups = await this.prisma.contact.groupBy({ by: ['stage'], where: { tenantId: auth.tenantId }, _count: { _all: true } });
+    const groups = await this.prisma.contact.groupBy({ by: ['stage'], where: { tenantId: auth.tenantId, isSandbox: false }, _count: { _all: true } });
     return Object.values(PipelineStage).map((stage) => ({ stage, count: groups.find((g) => g.stage === stage)?._count._all ?? 0 }));
   }
 
@@ -130,7 +131,7 @@ export class CrmController {
   @Get('orders')
   orders(@Auth() auth: AuthContext, @Query('status') status?: OrderStatus) {
     return this.prisma.order.findMany({
-      where: { tenantId: auth.tenantId, ...(status ? { status } : {}) },
+      where: { tenantId: auth.tenantId, contact: { isSandbox: false }, ...(status ? { status } : {}) },
       include: { product: { select: { name: true, sku: true } }, contact: { select: { id: true, name: true, waId: true } } },
       orderBy: { createdAt: 'desc' },
       take: 200,
@@ -169,12 +170,12 @@ export class CrmController {
   // ---------- Tickets y tareas ----------
   @Get('tickets')
   tickets(@Auth() auth: AuthContext) {
-    return this.prisma.ticket.findMany({ where: { tenantId: auth.tenantId }, include: { contact: { select: { name: true, waId: true } } }, orderBy: { createdAt: 'desc' }, take: 200 });
+    return this.prisma.ticket.findMany({ where: { tenantId: auth.tenantId, contact: { isSandbox: false } }, include: { contact: { select: { name: true, waId: true } } }, orderBy: { createdAt: 'desc' }, take: 200 });
   }
 
   @Get('tasks')
   tasks(@Auth() auth: AuthContext) {
-    return this.prisma.task.findMany({ where: { tenantId: auth.tenantId, status: 'PENDING' }, include: { contact: { select: { name: true, waId: true } } }, orderBy: [{ dueAt: 'asc' }], take: 200 });
+    return this.prisma.task.findMany({ where: { tenantId: auth.tenantId, status: 'PENDING', NOT: { contact: { isSandbox: true } } }, include: { contact: { select: { name: true, waId: true } } }, orderBy: [{ dueAt: 'asc' }], take: 200 });
   }
 
   @Patch('tasks/:id/done')

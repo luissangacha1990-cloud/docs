@@ -23,7 +23,7 @@ export class QuotaService {
     const tenant = await this.prisma.tenant.findUniqueOrThrow({ where: { id: tenantId }, include: { plan: true } });
     const since = monthStart();
     const [conversations, ai, numbers, users] = await Promise.all([
-      this.prisma.conversation.count({ where: { tenantId, createdAt: { gte: since } } }),
+      this.prisma.conversation.count({ where: { tenantId, createdAt: { gte: since }, isSandbox: false } }),
       this.prisma.aiUsage.aggregate({ where: { tenantId, createdAt: { gte: since } }, _sum: { inputTokens: true, outputTokens: true, cacheReadTokens: true, cacheWriteTokens: true, costMicroUsd: true } }),
       this.prisma.whatsAppAccount.count({ where: { tenantId } }),
       this.prisma.membership.count({ where: { tenantId } }),

@@ -17,6 +17,8 @@ import { ToolRegistry } from './tools/tool.registry';
 import { MemoryService } from './memory/memory.service';
 import { AnthropicLlmClient, LlmClient } from './ai/llm.client';
 import { AgentOrchestrator } from './ai/agent.orchestrator';
+import { AgentScheduler } from './ai/agent.scheduler';
+import { SandboxService } from './sandbox/sandbox.service';
 import { QuotaService } from './billing/quota.service';
 import { FileStorage, LocalDiskStorage } from './storage/file-storage';
 import { OrderDeliveryService } from './crm/order-delivery.service';
@@ -39,6 +41,8 @@ const providers = [
   MemoryService,
   { provide: LlmClient, useClass: AnthropicLlmClient },
   AgentOrchestrator,
+  AgentScheduler,
+  SandboxService,
   QuotaService,
   { provide: FileStorage, useClass: LocalDiskStorage },
   OrderDeliveryService,

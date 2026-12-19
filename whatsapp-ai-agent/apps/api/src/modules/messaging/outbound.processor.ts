@@ -34,6 +34,11 @@ export class OutboundProcessor extends WorkerHost {
     if (message.waMessageId || message.status === 'sent') return;
 
     const { contact, whatsappAccount } = message.conversation;
+    if (message.conversation.isSandbox || !whatsappAccount) {
+      // Simulador del panel: el mensaje se muestra en el panel y NUNCA se envía a WhatsApp.
+      await this.prisma.message.update({ where: { id: message.id }, data: { status: 'sent', error: null } });
+      return;
+    }
     const creds = this.accounts.credentials(whatsappAccount);
     let waId: string;
     try {

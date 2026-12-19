@@ -32,7 +32,7 @@ export class InboxController {
   @Get()
   list(@Auth() auth: AuthContext, @Query('status') status?: ConversationStatus, @Query('mine') mine?: string) {
     return this.prisma.conversation.findMany({
-      where: { tenantId: auth.tenantId, ...(status ? { status } : {}), ...(mine === 'true' ? { assignedUserId: auth.userId } : {}) },
+      where: { tenantId: auth.tenantId, isSandbox: false, ...(status ? { status } : {}), ...(mine === 'true' ? { assignedUserId: auth.userId } : {}) },
       include: {
         contact: { select: { id: true, name: true, waId: true, stage: true, tags: true } },
         messages: { orderBy: { createdAt: 'desc' }, take: 1, select: { text: true, type: true, direction: true, createdAt: true } },

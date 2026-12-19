@@ -59,7 +59,8 @@ export class AgentOrchestrator {
       return { status: 'skipped', toolCalls, iterations: 0 };
     }
 
-    const creds = this.accounts.credentials(conversation.whatsappAccount);
+    // El simulador no tiene número de WhatsApp: sin credenciales (solo texto).
+    const creds = conversation.whatsappAccount ? this.accounts.credentials(conversation.whatsappAccount) : null;
     const mem = await this.memory.load(conversationId, this.env.AI_HISTORY_MESSAGES, creds);
     if (mem.pending.length === 0) return { status: 'skipped', toolCalls, iterations: 0 };
 

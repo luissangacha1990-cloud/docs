@@ -7,6 +7,7 @@ import { api, hasSession, logout } from '@/lib/api';
 const NAV = [
   { href: '/', label: 'Dashboard' },
   { href: '/inbox', label: 'Conversaciones' },
+  { href: '/simulator', label: 'Probar agente' },
   { href: '/contacts', label: 'Contactos y CRM' },
   { href: '/orders', label: 'Pedidos' },
   { href: '/products', label: 'Productos' },

@@ -55,6 +55,14 @@ Errores: JSON `{ statusCode, message, issues? }`. Validación con Zod → `400` 
 | GET | `/tickets` · `/tasks` · PATCH `/tasks/:id/done` | — |
 | GET | `/audit-logs` | OWNER, ADMIN |
 
+## Simulador (`/sandbox`) — OWNER, ADMIN, SUPERVISOR
+Probar el agente real desde el panel sin WhatsApp. Cada usuario tiene su cliente ficticio.
+| Método | Ruta | Notas |
+|---|---|---|
+| GET | `/sandbox` | `{aiConfigured, conversation, waiting, messages, toolCalls, orders}` |
+| POST | `/sandbox/messages` | `{text}` → `{conversationId, aiWillReply}`. 30/min. Consume IA real |
+| POST | `/sandbox/reset` | Borra el cliente ficticio y todo lo que generó (el uso de IA se conserva) |
+
 ## Conocimiento (`/knowledge`)
 | Método | Ruta | Notas |
 |---|---|---|

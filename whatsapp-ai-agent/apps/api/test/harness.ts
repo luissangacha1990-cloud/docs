@@ -12,6 +12,8 @@ import { WebhookController } from '../src/modules/whatsapp/webhook.controller';
 import { InboxController } from '../src/modules/inbox/inbox.controller';
 import { CrmController } from '../src/modules/crm/crm.controller';
 import { KnowledgeController } from '../src/modules/knowledge/knowledge.controller';
+import { SandboxController } from '../src/modules/sandbox/sandbox.controller';
+import { AnalyticsController } from '../src/modules/analytics/analytics.controller';
 import { InboundProcessor } from '../src/modules/messaging/inbound.processor';
 import { OutboundProcessor } from '../src/modules/messaging/outbound.processor';
 import { AgentProcessor } from '../src/modules/ai/agent.processor';
@@ -111,7 +113,7 @@ export async function createHarness(): Promise<Harness> {
   const wa = new FakeWhatsAppGateway();
   const moduleRef = await Test.createTestingModule({
     imports: [DomainModule, AuthModule],
-    controllers: [WebhookController, InboxController, CrmController, KnowledgeController],
+    controllers: [WebhookController, InboxController, CrmController, KnowledgeController, SandboxController, AnalyticsController],
     providers: [InboundProcessor, OutboundProcessor, AgentProcessor],
   })
     .overrideProvider(LlmClient)

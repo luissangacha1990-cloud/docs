@@ -39,6 +39,9 @@ Después, en el panel:
 2. **Conocimiento**: sube tus políticas (formas de pago, revisiones, tiempos, qué incluye cada paquete).
 3. **Configuración → Agente**: ajusta las instrucciones (tono, proceso, datos de pago a comunicar).
 
+## 2.1 Probar el agente sin WhatsApp
+Con `ANTHROPIC_API_KEY` configurada, entra en **Probar agente** y escribe como un cliente. Es el agente real (Claude, tus productos y tu base de conocimiento), pero nada se envía por WhatsApp. Usa esto para ajustar las instrucciones del agente antes de conectar tu número. Cada mensaje consume IA real.
+
 ## 3. Conectar WhatsApp (Meta)
 1. En [developers.facebook.com](https://developers.facebook.com) crea una app tipo **Business** y añade el producto **WhatsApp**.
 2. En **WhatsApp → API Setup**, añade y verifica tu número de empresa. Anota el **Phone number ID** y el **WhatsApp Business Account ID**.
