@@ -15,12 +15,14 @@ COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
 COPY apps/web/package.json apps/web/
 COPY packages/core/package.json packages/core/
 COPY packages/media-processing/package.json packages/media-processing/
+COPY packages/ai/package.json packages/ai/
 COPY apps/worker/package.json apps/worker/
 COPY tests/package.json tests/
 RUN pnpm install --frozen-lockfile --filter @media-os/web...
 
 FROM deps AS build
 COPY packages/core packages/core
+COPY packages/ai packages/ai
 COPY apps/web apps/web
 RUN pnpm --filter @media-os/web build
 

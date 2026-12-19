@@ -7,7 +7,7 @@ test.describe("acceso y protección de rutas", () => {
     await expect(page.getByRole("heading", { name: "Iniciar sesión" })).toBeVisible();
   });
 
-  for (const path of ["/dashboard", "/brands", "/settings", "/library"]) {
+  for (const path of ["/dashboard", "/brands", "/settings", "/library", "/ai"]) {
     test(`${path} exige sesión y conserva el destino`, async ({ page }) => {
       await page.goto(path);
       await expect(page).toHaveURL(new RegExp(`/login\\?next=${path.replace("/", "%2F")}`));
