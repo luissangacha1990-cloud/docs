@@ -49,6 +49,23 @@
 | El worker usa la clave secreta y una conexión directa a PostgreSQL; nunca la web | `apps/worker`, `.env.worker` |
 | Contenedor del worker sin root, raíz de sólo lectura, sin puertos | `worker.Dockerfile`, `docker-compose.yml` |
 
+## Implementado en la Fase 3
+
+- **MFA (TOTP)**: se activa en Configuración → Verificación en dos pasos (QR para Google Authenticator,
+  1Password, Authy…). Con un factor verificado:
+  - el proxy envía a `/mfa` toda sesión que aún no lo haya superado (`aal1`);
+  - y, sobre todo, `app.mfa_satisfied()` (dentro de `app.is_member` / `app.has_role`, que usan todas las
+    políticas RLS y las de Storage) niega los datos a cualquier JWT sin `aal = aal2`. Una contraseña robada
+    no basta. Probado en `tests/database/mfa.test.ts`.
+  - Si pierdes el dispositivo: Supabase → Authentication → Users → tu usuario → eliminar el factor.
+- **Content-Security-Policy** en `next.config.ts`: `default-src 'self'`, sin orígenes externos de scripts,
+  `object-src 'none'`, `frame-ancestors 'none'`, `form-action 'self'`, `base-uri 'self'`; el origen de
+  Supabase sólo en `img-src`, `media-src` y `connect-src` (URLs firmadas). Sin nonces porque Next.js los
+  declara incompatibles con Partial Prerendering; por eso `script-src` mantiene `'unsafe-inline'`.
+- **IA**: la clave `ANTHROPIC_API_KEY` sólo existe en el servidor (`server-only`); el navegador nunca la ve.
+  Las generaciones se registran con `created_by = auth.uid()` forzado por RLS y no se pueden editar ni borrar.
+  El presupuesto se comprueba antes de cada llamada.
+
 ## Pendiente por fase
 
 | Control | Fase |
@@ -57,8 +74,6 @@
 | Revocación de conexiones sociales (borrado de credenciales + revocación en la plataforma) | 4 |
 | Límite de solicitudes en login y acciones sensibles (Supabase Auth ya limita el login; añadir límite propio en el proxy/API) | 2–4 |
 | Webhooks: verificación de firma (HMAC) y protección contra repetición | 4–5 |
-| Content-Security-Policy con nonces | 3 |
-| MFA (TOTP) para el propietario — Supabase Auth lo soporta | 3 |
 | Análisis antivirus de archivos subidos (p. ej. ClamAV en el worker) si se reciben archivos de terceros | cuando se necesite |
 | Gestión de miembros e invitaciones | 7 (estructura ya preparada) |
 

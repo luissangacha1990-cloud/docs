@@ -52,12 +52,32 @@
 - Las imágenes `[EJEMPLO]` de las capturas son datos simulados, no del sistema real.
 - Pasan a fases siguientes: MFA del propietario y CSP con nonces (antes previstos aquí), adaptador S3 alternativo.
 
-## Fase 3 — IA editorial
-- Propuesta de fragmentos para Shorts a partir de videos largos (con aprobación humana).
-- MFA (TOTP) para el propietario y Content-Security-Policy con nonces.
-- Capa de proveedores (OpenAI, Anthropic, adaptadores) con el perfil editorial de cada marca.
-- Títulos, descripciones por red, hashtags, SEO, hooks, CTA, traducción ES↔EN; todo editable antes de publicar.
-- Registro de tokens y costos, presupuestos y alertas.
+## Fase 3 — IA editorial ✅
+- Paquete `@media-os/ai`: proveedor Anthropic (Claude, API oficial, salida estructurada validada con Zod)
+  y un **modo demostración** sin costo que se usa mientras no haya `ANTHROPIC_API_KEY`. Todo lo que genera
+  el modo demo va marcado `[DEMO]`.
+- Pack editorial por marca y red (YouTube, Instagram, Facebook, TikTok): títulos, descripción, hashtags,
+  hook, CTA, palabras clave SEO y notas, usando el perfil editorial de la marca y los límites de cada red.
+  Todo es editable y copiable; nada se publica solo.
+- Traducción ES↔EN conservando el tono de la marca.
+- Propuesta de fragmentos para Shorts a partir de los subtítulos (SRT/VTT) de un video largo. Cada fragmento
+  se aprueba a mano y entonces se encola como recorte en el Video Studio.
+- Reglas de contenido infantil (TUKI STUDIO AI) añadidas al prompt cuando la audiencia de la marca es `kids`.
+- Costos: cada llamada (también las fallidas) se registra en `ai_generations` con tokens y costo en USD.
+  Presupuesto mensual por organización (por defecto 20 USD), avisos al 80 % y al 100 % y bloqueo al agotarse.
+- Seguridad: MFA (TOTP) — si lo activas, la base de datos no entrega datos a una sesión sin segundo factor —
+  y Content-Security-Policy.
+- Pruebas: 72 de base de datos, 12 del paquete de IA, 30 e2e.
+
+**Limitaciones conocidas de la Fase 3**
+- **La IA real no está activada**: hace falta tu clave de Anthropic (servicio de pago). Hasta entonces funciona
+  en modo demostración. La integración con Anthropic está probada con respuestas simuladas, no con la API real.
+- CSP **sin nonces**: los nonces son incompatibles con Partial Prerendering (Next.js lo documenta), así que los
+  scripts en línea del propio Next.js necesitan `'unsafe-inline'`. No se permite ningún origen de scripts externo.
+- La propuesta de Shorts necesita un archivo de subtítulos en la biblioteca; no hay transcripción automática.
+- No hay códigos de recuperación de MFA en la interfaz: si pierdes el móvil, el factor se elimina desde
+  Supabase → Authentication → Users.
+- Presupuesto por organización, no por marca. Los gastos de IA aún no se copian a `expense_records` (Fase 6).
 
 ## Fase 4 — Distribución (MVP completo)
 - OAuth y conector de YouTube (subida, programación, miniatura, made-for-kids).
@@ -80,5 +100,5 @@
 ## Decisiones pendientes del propietario
 1. Nombres e identidad de las marcas 4, 5 y 6.
 2. Proyecto de Supabase (región y plan) y dominio del panel.
-3. Proveedor de IA preferido y presupuesto mensual (Fase 3).
+3. Activar la IA real: crear tu clave de Anthropic y fijar el presupuesto mensual (Fase 3, de pago por uso).
 4. Crear el proyecto de Google Cloud y solicitar la auditoría de YouTube API (los plazos son largos: conviene iniciarlo pronto).

@@ -59,7 +59,7 @@
 | Configuración, autonomía, interruptor de emergencia | ✅ Fase 1 (se guarda; el motor lo aplicará en la Fase 4) |
 | Esquema de datos de todos los módulos | ✅ Fase 1 (tablas creadas, sin interfaz aún) |
 | Biblioteca multimedia, Video Studio | ✅ Fase 2 |
-| IA editorial y control de costos | Fase 3 |
+| IA editorial, control de costos, MFA, CSP | ✅ Fase 3 (IA real pendiente de tu clave) |
 | OAuth, YouTube, motor de publicación, calendario | Fase 4 |
 | n8n, alertas, reportes | Fase 5 |
 | Analytics, Revenue Center | Fase 6 |

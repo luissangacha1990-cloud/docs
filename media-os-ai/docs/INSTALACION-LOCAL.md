@@ -94,7 +94,20 @@ DOSSIER MAGNATE, TUKI STUDIO AI, SOUND LEGACY y tres más por configurar.
 - **Procesamiento de vídeo** (vista previa, recortes, formatos): lo hace el *worker*,
   que necesita FFmpeg y dos claves secretas. Se configurará más adelante; hasta
   entonces puedes subir y organizar archivos, y los trabajos quedarán en cola.
-- **Publicar en redes, IA y analíticas**: son fases siguientes del proyecto (ver `ROADMAP.md`).
+- **IA real**: sin clave, la sección «IA editorial» funciona en **modo demostración** (textos marcados
+  `[DEMO]`, costo 0). Para activar Claude (servicio de pago por uso):
+  1. Crea una clave en https://platform.claude.com/settings/keys (necesitas una cuenta de Claude Console
+     con saldo).
+  2. Abre `apps/web/.env.local` con un editor de texto y añade una línea `ANTHROPIC_API_KEY=` seguida de tu
+     clave. No la compartas ni la pegues en ningún chat.
+  3. Cierra la app (`Ctrl + C`) y vuelve a abrirla con `pnpm dev`.
+  4. En «IA editorial» fija el presupuesto mensual (por defecto 20 USD); al agotarse se bloquea.
+- **Publicar en redes y analíticas**: son fases siguientes del proyecto (ver `ROADMAP.md`).
+
+## Recomendado: verificación en dos pasos
+
+En **Configuración → Verificación en dos pasos** pulsa «Activar», escanea el QR con tu app de autenticación
+y escribe el código. Desde entonces, al entrar te pedirá también el código de 6 dígitos.
 
 ## Más adelante: Vercel
 

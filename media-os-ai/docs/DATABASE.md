@@ -8,6 +8,9 @@ PostgreSQL (Supabase, versión 17 en la configuración local). Migraciones en `s
 | `20261219000200_security.sql` | Privilegios explícitos, RLS y políticas, reglas de negocio en triggers |
 | `20261219000300_functions.sql` | Perfil automático de usuario, auditoría, `create_organization`, `create_brand`, `dashboard_metrics` |
 | `20261220000100_media_library.sql` | Fase 2: cola `media_jobs`, cuota de almacenamiento, protección de `media_assets`, bucket privado `media` y políticas de Storage, RPC de la biblioteca |
+| `20261221000100_signup_allowlist.sql` | Registro cerrado: sólo los emails de `app.signup_allowlist` pueden crear cuenta |
+| `20261222000100_ai_editorial.sql` | Fase 3: presupuesto de IA por organización, tareas `pack`/`shorts`, inserción con RLS, `ai_usage` y avisos al 80 %/100 % |
+| `20261223000100_mfa.sql` | MFA: `app.mfa_satisfied()` exige `aal2` a quien tiene un factor verificado, dentro de `is_member`/`has_role` |
 
 ## Tablas
 
@@ -75,6 +78,7 @@ Todas tienen clave primaria, `created_at` y (si son editables) `updated_at` mant
 | `dashboard_metrics(p_org)` | Indicadores del dashboard (respeta RLS: devuelve ceros si no eres miembro). "Videos disponibles" cuenta sólo los listos |
 | `register_media_upload(p_org, p_brand, p_kind, p_filename, p_mime, p_size, p_safe_name)` | Registra una subida pendiente (comprueba rol y cuota) y devuelve `asset_id` y `storage_path` |
 | `reject_media_upload(p_asset, p_reason)` | Marca como fallida una subida pendiente que no superó la verificación del servidor |
+| `ai_usage(p_org)` | Gasto de IA del mes en curso (zona horaria de la organización): presupuesto, gastado, nº de generaciones |
 | `storage_usage(p_org)` | Uso de almacenamiento: cuota, bytes de originales y de versiones, por tipo y número de archivos |
 
 ## Marcas precargadas

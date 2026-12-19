@@ -27,6 +27,13 @@ habría que proteger por separado.
 | `setArchived` | `app/(app)/library/actions.ts` | owner, administrator, editor | (ligada a `assetId` y `archived`) |
 | `deleteAsset` | `app/(app)/library/actions.ts` | owner, administrator | `confirm=on` |
 | `enqueueJob` | `app/(app)/library/actions.ts` | owner, administrator, editor | parámetros según el tipo (`mediaJobParamsSchemas`) |
+| `generatePackAction` | `app/(app)/ai/actions.ts` | owner, administrator, editor | `brand_id`, `platform`, `language`, `context` |
+| `translateAction` | `app/(app)/ai/actions.ts` | owner, administrator, editor | `brand_id`, `target` (`es`/`en`), `text` |
+| `updateAiBudget` | `app/(app)/ai/actions.ts` | owner, administrator | `ai_monthly_budget_usd` (USD/mes) |
+| `proposeShortsAction` | `app/(app)/ai/actions.ts` | owner, administrator, editor | (ligada a `assetId`) `subtitle_asset_id`, `max_segments` (1–10) |
+| `verifyMfa` | `app/mfa/actions.ts` | usuario con factor TOTP | `code`, `next?` |
+| `startTotpEnroll` / `confirmTotpEnroll` | `app/(app)/settings/security-actions.ts` | usuario autenticado | — / `factorId`, `code` |
+| `removeTotpFactor` | `app/(app)/settings/security-actions.ts` | usuario con sesión `aal2` | (ligada a `factorId`) |
 
 Todas devuelven `FormState`:
 

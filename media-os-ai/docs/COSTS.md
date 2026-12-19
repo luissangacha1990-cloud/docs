@@ -24,21 +24,25 @@ Sin servicios nuevos de pago. El worker con FFmpeg corre en el mismo VPS.
 | CPU del VPS | Codificar video es intensivo: con 1–2 GB de RAM, usa `WORKER_CONCURRENCY=1`. Para videos largos en 1080p, conviene un VPS de 4 GB / 2 vCPU (≈ 8–25 USD/mes) |
 | Disco del VPS | El worker necesita espacio temporal de ~3× el tamaño del video que procesa (volumen `worker-tmp`) |
 
+## Fase 3 (lo construido)
+
+| Concepto | Costo | Notas |
+| --- | --- | --- |
+| Modo demostración | 0 USD | Activo mientras no añadas `ANTHROPIC_API_KEY` |
+| Claude Opus 5.5 (modelo por defecto) | 4 USD / millón de tokens de entrada, 20 USD / millón de salida | Un pack editorial típico (~3 000 de entrada, ~2 000 de salida incluido el razonamiento) ronda los **0,05 USD**. Una propuesta de Shorts con la transcripción de un video de 20 min, ~0,10–0,20 USD |
+| Claude Sonnet 5.5 / Haiku 5.5 (opcional, `AI_MODEL`) | 2/10 USD y 0,10/0,50 USD por millón | Más baratos; elígelos sólo si la calidad te basta |
+
+Control aplicado: presupuesto mensual por organización (por defecto **20 USD**), aviso al 80 %, bloqueo al
+100 % y registro de cada llamada (también las fallidas) con su costo. Verifica la tarifa vigente en
+https://www.anthropic.com/pricing antes de activar la clave.
+
 ## Fases siguientes (estimación)
 
 | Concepto | Fase | Costo | Notas |
 | --- | --- | --- | --- |
 | Supabase Pro | cuando 1 GB / 50 MB por archivo se quede corto | ~25 USD/mes | Más almacenamiento y copias diarias. Los videos ocupan mucho: vigilar el uso de Storage y la transferencia |
 | Almacenamiento S3-compatible (alternativa) | 2+ | variable | Cloudflare R2 / Backblaze B2 suelen ser más baratos para video |
-| IA (OpenAI / Anthropic) | 3 | por uso | Textos cortos (títulos, descripciones): céntimos por publicación con modelos económicos. Se registrará cada llamada en `ai_generations` con presupuesto mensual y alertas |
 | YouTube Data API | 4 | 0 USD | Gratuita con cuota diaria |
 | Meta / TikTok APIs | 4+ | 0 USD | Gratuitas; requieren revisiones |
 | Redis | 4 (si se justifica) | 0 USD | Autoalojado en el mismo VPS |
 | n8n | 5 | 0 USD | Autoalojado (licencia Sustainable Use); n8n Cloud es de pago |
-
-## Control de costos previsto (Fase 3)
-
-- Presupuesto mensual por organización (y opcionalmente por marca) para IA.
-- Alertas al 50 %, 80 % y 100 %; al 100 % la generación con IA se bloquea hasta que lo autorices.
-- Panel con consumo de tokens, costo por proveedor/modelo/marca, almacenamiento y trabajos de video.
-- Los gastos registrados alimentan `expense_records` (categoría `ai`, `storage`, `processing`…).
