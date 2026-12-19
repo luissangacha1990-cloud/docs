@@ -8,7 +8,7 @@
 ## Verificado (con evidencia)
 | Qué | Cómo |
 |---|---|
-| Typecheck API y pruebas | `tsc --noEmit` limpio; `npm test`: **11 suites, 56 pruebas pasando**; el mismo flujo de CI ejecutado sobre una copia limpia (`npm ci`) |
+| Typecheck API y pruebas | `tsc --noEmit` limpio; `npm test`: **11 suites, 56 pruebas pasando**; CI de GitHub Actions en verde (API: 56 pruebas con PostgreSQL+pgvector y Redis; panel: build) |
 | Escenarios exigidos | Información y precio desde catálogo · compra con confirmación real (y rechazo de confirmación inventada) · traspaso a humano y pausa de IA · respuesta manual y devolución a IA · ráfaga de mensajes → una respuesta · instrucciones maliciosas → herramienta denegada · cliente que vuelve tras 5 días · nota de voz · imagen · STOP/consentimiento · estados sin regresión · ventana de 24 h · error reintentable de Meta · sin clave de IA → traspaso · aislamiento entre empresas (3) · webhook duplicado y concurrente · lock por conversación · reutilización de refresh token · automatización `order.created` · entrega de canción (audio/documento, sin pago → rechazo, ventana cerrada, reintento sin re-subir, aislamiento, reemplazo y supresión de archivos, fallo de BD sin huérfanos) · avisos de estado · sin reenvío si Meta ya aceptó |
 | Flujo real con workers | API + worker contra un servidor Graph simulado local: webhook firmado aceptado, firma mala 401, challenge de verificación, `markRead` y envío con el payload y token correctos |
 | Panel | `next build` OK (10 rutas); recorrido Playwright de todas las páginas, respuesta en bandeja y modo oscuro sin errores de consola |
