@@ -1,9 +1,38 @@
 # Integraciones sociales
 
-> Estado: **ninguna integración está implementada todavía** (Fase 4). Este documento recoge los
-> requisitos verificados en la documentación oficial (consulta del 19-12-2026) para planificar
-> credenciales, revisiones y tiempos. Antes de programar cada conector se volverá a comprobar la
-> documentación vigente: las plataformas cambian límites y permisos con frecuencia.
+> Estado (Fase 4): **YouTube implementado** (OAuth + subida con `videos.insert`), probado con respuestas
+> simuladas: **todavía no se ha probado contra Google real** porque necesita tu proyecto de Google Cloud.
+> Instagram, Facebook y TikTok funcionan en **publicación asistida**. Requisitos verificados en la
+> documentación oficial (consulta del 19-12-2026); se volverán a comprobar antes de cada conector.
+
+## Activar YouTube (pasos para el propietario)
+
+1. En https://console.cloud.google.com crea un proyecto (p. ej. «MEDIA OS AI»).
+2. «APIs y servicios» → «Biblioteca» → activa **YouTube Data API v3**.
+3. «Pantalla de consentimiento de OAuth»: tipo *Externo*, añade tu email como **usuario de prueba**
+   (mientras la app esté en modo prueba, sólo los usuarios de prueba pueden conectar y el refresh token
+   caduca a los 7 días: habrá que reconectar; para evitarlo, publica la app y solicita la verificación).
+4. «Credenciales» → «Crear credenciales» → «ID de cliente de OAuth» → *Aplicación web*. En
+   «URI de redireccionamiento autorizados» pon `APP_URL/api/integrations/youtube/callback`
+   (en local: `http://localhost:3000/api/integrations/youtube/callback`).
+5. En el archivo de entorno **del servidor** (nunca en el chat ni en Git) añade `APP_URL`,
+   `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` y `TOKEN_ENCRYPTION_KEY` (`openssl rand -base64 32`).
+   El worker necesita las mismas `GOOGLE_*` y `TOKEN_ENCRYPTION_KEY`.
+6. En la app: **Distribución** → «Conectar un canal de YouTube» → elige la marca y autoriza.
+7. Prueba primero con `PUBLISH_MODE=simulate` (por defecto). Cuando quieras subir de verdad, pon
+   `PUBLISH_MODE=live` en el worker y empieza con visibilidad **Privado**.
+
+Detalles de la implementación:
+- Scopes mínimos: `youtube.upload` y `youtube.readonly` (leer el canal). OAuth con PKCE y `state` en cookie
+  `httpOnly`; `access_type=offline` para obtener el refresh token.
+- Tokens cifrados con AES-256-GCM antes de llegar a la base de datos; la tabla de credenciales no es
+  legible por ningún usuario. Al desconectar se borran y se revoca el acceso en Google.
+- Subida reanudable en dos pasos (`uploadType=resumable`). Si el worker se interrumpe a mitad de una subida,
+  **no la repite solo** (podría duplicar el video): queda en «Requiere acción manual» para que compruebes
+  YouTube Studio y reintentes.
+- La programación la hace el propio worker a la hora indicada (no se usa `status.publishAt`).
+- Pendiente: miniatura personalizada (`thumbnails.set`), listas de reproducción y elegir canal cuando una
+  cuenta de Google tiene varios (hoy se conecta el primero que devuelve la API).
 
 Reglas: sólo APIs oficiales, OAuth, nada que evada restricciones o suplante usuarios. Si una plataforma
 exige revisión/auditoría que aún no se tiene, el sistema usará **publicación asistida**: prepara el
@@ -20,9 +49,9 @@ archivo y los textos, y el propietario publica manualmente (estado `manual_actio
 - **Proyectos no verificados:** los videos subidos con proyectos creados después del 28-07-2020 que no
   han pasado la auditoría de cumplimiento quedan **restringidos a privado**. Para publicar públicamente
   hay que solicitar la auditoría (formulario *YouTube API Services – Audit and Quota Extension*).
-- Programación: subir como `private` con `status.publishAt`.
+- Programación: la API permite subir como `private` con `status.publishAt`; MEDIA OS AI programa desde el worker.
 - Contenido infantil: `status.selfDeclaredMadeForKids` (obligatorio declararlo para TUKI STUDIO AI).
-- Credenciales necesarias: `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, URI de redirección; pantalla
+- Credenciales necesarias: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `APP_URL` (de la que sale la URI de redirección); pantalla
   de consentimiento OAuth (los scopes sensibles requieren verificación de Google).
 
 Fuentes: [calculadora de cuota](https://developers.google.com/youtube/v3/determine_quota_cost) ·

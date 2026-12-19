@@ -66,12 +66,24 @@
   Las generaciones se registran con `created_by = auth.uid()` forzado por RLS y no se pueden editar ni borrar.
   El presupuesto se comprueba antes de cada llamada.
 
+## Implementado en la Fase 4
+
+- **Tokens OAuth cifrados** con AES-256-GCM (`@media-os/publishing`, `TokenCipher`) en el servidor antes de
+  guardarlos; la base de datos sólo ve texto cifrado (`connect_social_account` rechaza tokens en claro) y
+  `social_account_credentials` no tiene privilegios para ningún usuario. Rotación con versión de clave.
+- **OAuth de Google** con `state` aleatorio comparado en tiempo constante, PKCE (S256), cookie `httpOnly`
+  limitada a `/api/integrations/youtube` y 10 minutos de vida; sólo owner/administrator conectan cuentas.
+- **Desconexión**: borra las credenciales y revoca el token en Google.
+- **Aprobación obligatoria en la base de datos**: grafo de transiciones en SQL; un editor no aprueba ni
+  programa; los estados `publishing`/`published` y los campos `external_*` sólo los escribe el worker;
+  un destino programado no se edita sin cancelarlo.
+- **Sin publicaciones accidentales**: el worker simula por defecto (`PUBLISH_MODE=simulate`) y respeta el
+  interruptor de emergencia.
+
 ## Pendiente por fase
 
 | Control | Fase |
 | --- | --- |
-| Cifrado AES-256-GCM de tokens OAuth con `TOKEN_ENCRYPTION_KEY` (rotación por `key_version`) | 4 |
-| Revocación de conexiones sociales (borrado de credenciales + revocación en la plataforma) | 4 |
 | Límite de solicitudes en login y acciones sensibles (Supabase Auth ya limita el login; añadir límite propio en el proxy/API) | 2–4 |
 | Webhooks: verificación de firma (HMAC) y protección contra repetición | 4–5 |
 | Análisis antivirus de archivos subidos (p. ej. ClamAV en el worker) si se reciben archivos de terceros | cuando se necesite |

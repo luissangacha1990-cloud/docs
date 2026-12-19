@@ -60,7 +60,7 @@
 | Esquema de datos de todos los módulos | ✅ Fase 1 (tablas creadas, sin interfaz aún) |
 | Biblioteca multimedia, Video Studio | ✅ Fase 2 |
 | IA editorial, control de costos, MFA, CSP | ✅ Fase 3 (IA real pendiente de tu clave) |
-| OAuth, YouTube, motor de publicación, calendario | Fase 4 |
+| OAuth, YouTube, motor de publicación, calendario | ✅ Fase 4 (YouTube real pendiente de tu proyecto de Google) |
 | n8n, alertas, reportes | Fase 5 |
 | Analytics, Revenue Center | Fase 6 |
 | SaaS multiempresa | Fase 7 |
@@ -90,7 +90,13 @@ apps/worker ──▶ reclama media_jobs (FOR UPDATE SKIP LOCKED) → descarga a
 - **Por qué PostgreSQL y no Redis/BullMQ:** con el volumen de una operación privada la cola en PostgreSQL es
   suficiente, transaccional y no añade servicios.
 
-## Motor de publicación (diseño previsto, Fase 4)
+## Motor de publicación (Fase 4)
+
+Flujo: **Crear publicación** (borrador con un destino por red) → enviar a revisión → aprobar (owner,
+administrator o approver; un editor no puede autoaprobarse) → programar (`schedule_publication` crea un
+trabajo por destino) → el worker publica a la hora indicada → estado agregado y notificación.
+Instagram, Facebook y TikTok pasan a «Requiere acción manual» con archivo y textos listos; el usuario
+publica desde la app oficial y lo marca como publicado con el enlace.
 
 - Cada `publication_target` (una plataforma/cuenta) tiene su estado independiente.
 - El worker reclama trabajos con `SELECT … FOR UPDATE SKIP LOCKED` sobre `publication_jobs`
@@ -99,5 +105,8 @@ apps/worker ──▶ reclama media_jobs (FOR UPDATE SKIP LOCKED) → descarga a
   activos para el mismo destino + `(platform, external_id)` único. Un destino `published` nunca se reintenta.
 - Reintentos con espera progresiva (`retryDelayMs`), máximo `max_attempts`. Tokens caducados → estado
   `manual_action_required` y alerta.
-- Recuperación tras reinicio: trabajos `running` con `locked_at` antiguo vuelven a `queued`.
+- Recuperación tras reinicio: un trabajo `running` abandonado **no** vuelve a la cola (la subida pudo
+  completarse): pasa a «Requiere acción manual». Lo mismo si el registro muestra una subida empezada y no
+  terminada.
+- `PUBLISH_MODE=simulate` (defecto) usa un adaptador que no contacta con ninguna red.
 - Redis/BullMQ sólo si el volumen lo justifica; PostgreSQL basta para el uso privado inicial.

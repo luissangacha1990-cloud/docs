@@ -7,12 +7,17 @@ test.describe("acceso y protección de rutas", () => {
     await expect(page.getByRole("heading", { name: "Iniciar sesión" })).toBeVisible();
   });
 
-  for (const path of ["/dashboard", "/brands", "/settings", "/library", "/ai", "/mfa"]) {
+  for (const path of ["/dashboard", "/brands", "/settings", "/library", "/ai", "/mfa", "/publish", "/calendar", "/distribution"]) {
     test(`${path} exige sesión y conserva el destino`, async ({ page }) => {
       await page.goto(path);
       await expect(page).toHaveURL(new RegExp(`/login\\?next=${path.replace("/", "%2F")}`));
     });
   }
+
+  test("el OAuth de YouTube exige sesión", async ({ page }) => {
+    await page.goto("/api/integrations/youtube/connect?brand=00000000-0000-4000-8000-000000000000");
+    await expect(page).toHaveURL(/\/login/);
+  });
 
   test("las descargas exigen sesión", async ({ page }) => {
     await page.goto("/library/00000000-0000-4000-8000-000000000000/download");

@@ -79,12 +79,29 @@
   Supabase → Authentication → Users.
 - Presupuesto por organización, no por marca. Los gastos de IA aún no se copian a `expense_records` (Fase 6).
 
-## Fase 4 — Distribución (MVP completo)
-- OAuth y conector de YouTube (subida, programación, miniatura, made-for-kids).
-- Smart Publisher de principio a fin, revisión y aprobación.
-- Calendario editorial (día/semana/mes, conflictos, reprogramar, duplicar).
-- Worker de publicación: cola en PostgreSQL, idempotencia, reintentos, recuperación tras reinicio, logs.
-- Cifrado de tokens; arquitectura lista para Meta y TikTok (modo asistido hasta tener las revisiones).
+## Fase 4 — Distribución ✅
+- Conector de YouTube: OAuth 2.0 (PKCE), subida reanudable con `videos.insert`, visibilidad, categoría y
+  «creado para niños» (forzado en marcas infantiles). Tokens cifrados con AES-256-GCM, renovación automática,
+  desconexión con revocación en Google.
+- Crear publicación: un video de la biblioteca, varias redes con textos propios, borrador → revisión →
+  aprobación → programación; cancelar, reprogramar, reintentar; registro por destino.
+- Instagram, Facebook y TikTok en **publicación asistida** (archivo y textos listos, se marca a mano con el enlace).
+- Worker de publicación: cola en PostgreSQL, idempotencia, reintentos con espera, interruptor de emergencia,
+  protección contra subidas duplicadas, recuperación tras reinicio, notificaciones. **Simula por defecto**.
+- Calendario editorial: vista mensual en la zona de la organización, agenda, conflictos (misma marca y red el
+  mismo día) y notas de planificación.
+- Página de distribución: estado de configuración, cuentas, destinos recientes con enlaces y errores.
+- Pruebas: 97 de base de datos y worker, 12 del paquete de publicación, 38 e2e.
+
+**Limitaciones conocidas de la Fase 4**
+- **YouTube no se ha probado contra Google real**: necesita tu proyecto de Google Cloud (pasos en
+  `INTEGRATIONS.md`). Sin auditoría de Google, YouTube deja los videos subidos por API en privado.
+- Sin miniatura personalizada ni listas de reproducción; con varias cuentas de canal se conecta el primero.
+- Calendario: vista mensual y agenda; **faltan las vistas día y semana y arrastrar para reprogramar**
+  (se reprograma desde la publicación). Duplicar publicaciones: pendiente.
+- La IA no rellena aún los textos del formulario automáticamente (se generan en «Inteligencia artificial»
+  y se copian).
+- Meta y TikTok: sin publicación automática hasta tener las revisiones de app.
 
 ## Fase 5 — Automatización
 - n8n autoalojado y los 12 workflows exportables; webhooks firmados; alertas y reporte semanal.
@@ -101,4 +118,4 @@
 1. Nombres e identidad de las marcas 4, 5 y 6.
 2. Proyecto de Supabase (región y plan) y dominio del panel.
 3. Activar la IA real: crear tu clave de Anthropic y fijar el presupuesto mensual (Fase 3, de pago por uso).
-4. Crear el proyecto de Google Cloud y solicitar la auditoría de YouTube API (los plazos son largos: conviene iniciarlo pronto).
+4. Crear el proyecto de Google Cloud, conectar YouTube (guía en `INTEGRATIONS.md`) y solicitar la auditoría de YouTube API (los plazos son largos: conviene iniciarlo pronto).

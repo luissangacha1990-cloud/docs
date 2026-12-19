@@ -91,9 +91,10 @@ npx supabase db push   # si hay migraciones nuevas
 | `DATABASE_URL` | 2 | worker | Conexión directa a PostgreSQL (secreta) |
 | `WORKER_CONCURRENCY`, `WORKER_POLL_MS`, `WORKER_TMP_DIR` | 2 | worker | Ajustes opcionales del worker |
 | `STORAGE_DRIVER=local`, `LOCAL_STORAGE_DIR` | 2 | worker | Sólo desarrollo/pruebas sin Supabase Storage |
-| `TOKEN_ENCRYPTION_KEY` | 4 | worker / API | Cifrado de tokens OAuth |
-| `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` | 3 | servidor | Proveedores de IA (requiere aprobación de costos) |
-| `GOOGLE_OAUTH_*` | 4 | servidor | YouTube |
+| `TOKEN_ENCRYPTION_KEY` (+ `_VERSION`, `_KEYS_OLD`) | 4 | web y worker (la misma) | Cifrado AES-256-GCM de tokens OAuth |
+| `ANTHROPIC_API_KEY`, `AI_MODEL` | 3 | web (servidor) | IA editorial (sin clave: modo demostración) |
+| `APP_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | 4 | web y worker | OAuth de YouTube y renovación de tokens |
+| `PUBLISH_MODE` | 4 | worker | `simulate` (defecto) o `live` |
 | `META_*`, `TIKTOK_*` | 4+ | servidor | Meta y TikTok |
 
 ## Copias de seguridad

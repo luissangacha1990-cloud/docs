@@ -14,10 +14,12 @@ COPY apps/web/package.json apps/web/
 COPY apps/worker/package.json apps/worker/
 COPY packages/core/package.json packages/core/
 COPY packages/media-processing/package.json packages/media-processing/
+COPY packages/publishing/package.json packages/publishing/
 COPY tests/package.json tests/
 RUN pnpm install --frozen-lockfile --filter @media-os/worker...
 COPY packages/core packages/core
 COPY packages/media-processing packages/media-processing
+COPY packages/publishing packages/publishing
 COPY apps/worker apps/worker
 RUN pnpm --filter @media-os/worker build
 

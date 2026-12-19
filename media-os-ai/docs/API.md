@@ -11,6 +11,13 @@ habría que proteger por separado.
 | `POST` | `/auth/signout` | Cierra la sesión y redirige a `/login` (303) |
 | `GET` | `/library/<id>/download[?variant=<id>]` | Comprueba sesión y permisos (RLS) y redirige (303) a una URL firmada de 5 min con nombre de descarga |
 
+## Rutas de integración (Fase 4)
+
+| Ruta | Rol | Descripción |
+| --- | --- | --- |
+| `GET /api/integrations/youtube/connect?brand=<uuid>` | owner, administrator | Inicia el OAuth de Google (PKCE + state) |
+| `GET /api/integrations/youtube/callback` | sesión iniciada | Canjea el código, cifra tokens, `connect_social_account`; vuelve a `/distribution?yt=<resultado>` |
+
 ## Server Actions
 
 | Acción | Archivo | Rol requerido | Entrada (FormData) |
@@ -33,6 +40,12 @@ habría que proteger por separado.
 | `proposeShortsAction` | `app/(app)/ai/actions.ts` | owner, administrator, editor | (ligada a `assetId`) `subtitle_asset_id`, `max_segments` (1–10) |
 | `verifyMfa` | `app/mfa/actions.ts` | usuario con factor TOTP | `code`, `next?` |
 | `startTotpEnroll` / `confirmTotpEnroll` | `app/(app)/settings/security-actions.ts` | usuario autenticado | — / `factorId`, `code` |
+| `createPublicationAction` | `app/(app)/publish/actions.ts` | owner, administrator, editor | `brand_id`, `source_asset_id`, `title`, `notes?`, `scheduled_local?`, `platforms[]`, `<red>_title/_description/_hashtags`, `youtube_account/_privacy/_category_id/_made_for_kids` |
+| `setPublicationStatus` | `app/(app)/publish/actions.ts` | editor (revisión/borrador), approver (aprobar) | (ligada a `id`, `status`) |
+| `schedulePublicationAction` | `app/(app)/publish/actions.ts` | owner, administrator, approver | `scheduled_local` o `when=now` |
+| `cancelPublicationAction` / `retryTargetAction` / `markPublishedAction` | `app/(app)/publish/actions.ts` | según RPC | — / — / `url` |
+| `disconnectAccountAction` | `app/(app)/distribution/actions.ts` | owner, administrator | (ligada a la cuenta) |
+| `addCalendarEntry` / `deleteCalendarEntry` | `app/(app)/calendar/actions.ts` | owner, administrator, editor | `title`, `date`, `time?`, `kind`, `brand_id?` |
 | `removeTotpFactor` | `app/(app)/settings/security-actions.ts` | usuario con sesión `aal2` | (ligada a `factorId`) |
 
 Todas devuelven `FormState`:
@@ -57,8 +70,6 @@ const { data } = await supabase.rpc("dashboard_metrics", { p_org: organizationId
 
 | Fase | Endpoint | Propósito |
 | --- | --- | --- |
-| 4 | `GET /api/integrations/youtube/connect` · `/callback` | OAuth 2.0 de Google |
-| 4 | Worker (proceso aparte) | Ejecución de `publication_jobs` |
 | 5 | `POST /api/webhooks/n8n` | Entrada de n8n con firma HMAC |
 
 Se documentarán con su contrato exacto cuando se implementen.

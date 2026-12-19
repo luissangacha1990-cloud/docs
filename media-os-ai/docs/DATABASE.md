@@ -10,6 +10,7 @@ PostgreSQL (Supabase, versión 17 en la configuración local). Migraciones en `s
 | `20261220000100_media_library.sql` | Fase 2: cola `media_jobs`, cuota de almacenamiento, protección de `media_assets`, bucket privado `media` y políticas de Storage, RPC de la biblioteca |
 | `20261221000100_signup_allowlist.sql` | Registro cerrado: sólo los emails de `app.signup_allowlist` pueden crear cuenta |
 | `20261222000100_ai_editorial.sql` | Fase 3: presupuesto de IA por organización, tareas `pack`/`shorts`, inserción con RLS, `ai_usage` y avisos al 80 %/100 % |
+| `20261224000100_distribution.sql` | Fase 4: transiciones en SQL, estado agregado, RPC de cuentas sociales y de publicación |
 | `20261223000100_mfa.sql` | MFA: `app.mfa_satisfied()` exige `aal2` a quien tiene un factor verificado, dentro de `is_member`/`has_role` |
 
 ## Tablas
@@ -78,6 +79,10 @@ Todas tienen clave primaria, `created_at` y (si son editables) `updated_at` mant
 | `dashboard_metrics(p_org)` | Indicadores del dashboard (respeta RLS: devuelve ceros si no eres miembro). "Videos disponibles" cuenta sólo los listos |
 | `register_media_upload(p_org, p_brand, p_kind, p_filename, p_mime, p_size, p_safe_name)` | Registra una subida pendiente (comprueba rol y cuota) y devuelve `asset_id` y `storage_path` |
 | `reject_media_upload(p_asset, p_reason)` | Marca como fallida una subida pendiente que no superó la verificación del servidor |
+| `connect_social_account(...)` / `disconnect_social_account(p_account)` | Alta (tokens ya cifrados) y baja de cuentas; sólo owner/administrator |
+| `create_publication(p_org, p_brand, p_title, p_notes, p_source_asset, p_scheduled_at, p_targets)` | Publicación + destinos en una transacción (RLS) |
+| `schedule_publication(p_publication, p_at)` | Programa o reprograma una publicación aprobada y crea los trabajos |
+| `cancel_publication` · `retry_publication_target` · `mark_target_published` | Cancelar, reintentar un destino, registrar una publicación asistida |
 | `ai_usage(p_org)` | Gasto de IA del mes en curso (zona horaria de la organización): presupuesto, gastado, nº de generaciones |
 | `storage_usage(p_org)` | Uso de almacenamiento: cuota, bytes de originales y de versiones, por tipo y número de archivos |
 

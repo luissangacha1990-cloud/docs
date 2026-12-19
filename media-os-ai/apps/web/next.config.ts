@@ -53,7 +53,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   output: "standalone",
   poweredByHeader: false,
-  transpilePackages: ["@media-os/core", "@media-os/ai"],
+  transpilePackages: ["@media-os/core", "@media-os/ai", "@media-os/publishing"],
   turbopack: {
     rules: {
       "*.css": {

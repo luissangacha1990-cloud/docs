@@ -35,21 +35,18 @@ export const NAV_ITEMS: NavItem[] = [
     href: "/publish",
     label: "Crear publicación",
     icon: SquarePlus,
-    phase: "Fases 2–4",
     summary: "Smart Publisher: sube una vez, elige marca y redes, genera textos con IA, revisa y programa.",
   },
   {
     href: "/calendar",
     label: "Calendario editorial",
     icon: CalendarDays,
-    phase: "Fase 4",
-    summary: "Vistas día, semana y mes; reprogramación, conflictos y zonas horarias.",
+    summary: "Vista mensual y agenda, conflictos y zona horaria de la organización.",
   },
   {
     href: "/distribution",
     label: "Distribución",
     icon: Send,
-    phase: "Fase 4",
     summary: "Estado por plataforma, reintentos controlados, enlaces publicados y errores.",
   },
   {

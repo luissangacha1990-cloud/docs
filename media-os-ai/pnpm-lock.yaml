@@ -20,6 +20,9 @@ importers:
       '@media-os/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@media-os/publishing':
+        specifier: workspace:*
+        version: link:../../packages/publishing
       '@supabase/ssr':
         specifier: 0.12.7
         version: 0.12.7(@supabase/supabase-js@2.120.1(@opentelemetry/api@1.10.0))

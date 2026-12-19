@@ -102,7 +102,10 @@ DOSSIER MAGNATE, TUKI STUDIO AI, SOUND LEGACY y tres más por configurar.
      clave. No la compartas ni la pegues en ningún chat.
   3. Cierra la app (`Ctrl + C`) y vuelve a abrirla con `pnpm dev`.
   4. En «IA editorial» fija el presupuesto mensual (por defecto 20 USD); al agotarse se bloquea.
-- **Publicar en redes y analíticas**: son fases siguientes del proyecto (ver `ROADMAP.md`).
+- **Publicar en redes**: puedes crear, revisar, aprobar y programar publicaciones, pero sin el *worker*
+  en marcha nada se ejecuta (quedan «Programadas»). Para YouTube además hace falta tu proyecto de
+  Google Cloud: pasos en `docs/INTEGRATIONS.md`. Instagram, Facebook y TikTok son asistidas.
+- **Analíticas e ingresos**: fases siguientes (ver `ROADMAP.md`).
 
 ## Recomendado: verificación en dos pasos
 
