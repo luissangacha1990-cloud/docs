@@ -10,4 +10,4 @@ coverage/
 .DS_Store
 dump.rdb
 *.tsbuildinfo
-storage/
+/apps/api/storage/
