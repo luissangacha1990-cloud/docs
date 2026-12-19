@@ -1,0 +1,78 @@
+# Arquitectura
+
+## Visión general
+
+```
+                         ┌───────────────────────────────┐
+ Navegador (móvil/PC) ──▶│  apps/web — Next.js 16        │
+                         │  · proxy.ts: refresca sesión  │
+                         │  · Server Components / Actions│
+                         │  · @media-os/core (dominio)   │
+                         └──────────────┬────────────────┘
+                                        │ sesión del usuario (JWT)
+                                        ▼
+                         ┌───────────────────────────────┐
+                         │  Supabase                     │
+                         │  · Auth (registro desactivado)│
+                         │  · PostgreSQL + RLS  ◀── autoridad de permisos
+                         │  · Storage (Fase 2)           │
+                         └──────────────┬────────────────┘
+                                        │ service_role (sólo backend)
+             ┌──────────────────────────┼──────────────────────────┐
+             ▼                          ▼                          ▼
+   apps/worker (Fase 4)        FFmpeg jobs (Fase 2)        n8n (Fase 5)
+   motor de publicación        procesamiento de video      workflows auxiliares
+   + Redis/BullMQ si se        en segundo plano            (el estado crítico vive
+   justifica                                               en PostgreSQL)
+```
+
+## Decisiones (y por qué)
+
+| Decisión | Motivo |
+| --- | --- |
+| **Monorepo pnpm** con `apps/*` y `packages/*` | Un único lugar para tipos y reglas compartidas entre web, worker y pruebas. |
+| **Sin `apps/api` separado en la Fase 1** | Las Server Actions y Route Handlers de Next.js cubren el CRUD con la sesión del usuario. Separar una API ahora duplicaría autenticación y despliegue sin beneficio. El worker (Fase 4) será un proceso independiente porque ejecuta trabajos largos. *Adaptación consciente de la estructura propuesta.* |
+| **RLS como autoridad** | Aunque haya un error en la interfaz o en una acción, PostgreSQL impide leer o escribir datos de otra organización o sin el rol necesario. Las pruebas `tests/database` lo verifican. |
+| **FK compuestas `(id, organization_id)`** | Hacen imposible enlazar filas de organizaciones distintas a nivel de base de datos (multiempresa desde el diseño). |
+| **Estados como `text + CHECK`** | Más fáciles de evolucionar que los ENUM de PostgreSQL. La lista coincide con `@media-os/core`. |
+| **Supabase CLI (`supabase/migrations`)** en lugar de `database/migrations` | Es la convención que entienden `supabase db push` y `supabase db reset`. |
+| **Next.js 16 con Cache Components** | Configuración por defecto de la versión actual. El marco del panel se prerenderiza y lo que depende de la sesión se transmite tras `<Suspense>` (carga percibida más rápida). |
+| **Variables públicas leídas en ejecución** | `src/lib/env.ts` usa acceso dinámico, así la misma imagen Docker sirve para cualquier entorno. |
+| **Sin ORM** | supabase-js + SQL explícito: menos dependencias, y las reglas críticas están en la propia base de datos. |
+
+## Flujo de una petición autenticada
+
+1. `src/proxy.ts` valida el JWT con `auth.getClaims()` y refresca cookies. Sin sesión → `/login?next=…`.
+2. La página renderiza el marco estático y, dentro de `<Suspense>`, llama a `requireSession()`
+   (`src/lib/auth.ts`): usuario + membresía activa + organización + rol. Sin organización → `/onboarding`.
+3. Las consultas usan el cliente de servidor con la sesión del usuario → RLS filtra.
+4. Las mutaciones son Server Actions: validación Zod → comprobación de rol (UX) → escritura (RLS decide) →
+   `revalidatePath`.
+
+## Módulos y estado
+
+| Módulo | Estado |
+| --- | --- |
+| Autenticación, roles, organizaciones | ✅ Fase 1 |
+| Dashboard (indicadores reales + actividad) | ✅ Fase 1 |
+| Marcas y perfil editorial | ✅ Fase 1 |
+| Configuración, autonomía, interruptor de emergencia | ✅ Fase 1 (se guarda; el motor lo aplicará en la Fase 4) |
+| Esquema de datos de todos los módulos | ✅ Fase 1 (tablas creadas, sin interfaz aún) |
+| Biblioteca multimedia, Video Studio | Fase 2 |
+| IA editorial y control de costos | Fase 3 |
+| OAuth, YouTube, motor de publicación, calendario | Fase 4 |
+| n8n, alertas, reportes | Fase 5 |
+| Analytics, Revenue Center | Fase 6 |
+| SaaS multiempresa | Fase 7 |
+
+## Motor de publicación (diseño previsto, Fase 4)
+
+- Cada `publication_target` (una plataforma/cuenta) tiene su estado independiente.
+- El worker reclama trabajos con `SELECT … FOR UPDATE SKIP LOCKED` sobre `publication_jobs`
+  (`status = 'queued' AND run_at <= now()`), respetando `organizations.automations_paused`.
+- Idempotencia: `publication_targets.idempotency_key` único + índice que impide dos trabajos de publicación
+  activos para el mismo destino + `(platform, external_id)` único. Un destino `published` nunca se reintenta.
+- Reintentos con espera progresiva (`retryDelayMs`), máximo `max_attempts`. Tokens caducados → estado
+  `manual_action_required` y alerta.
+- Recuperación tras reinicio: trabajos `running` con `locked_at` antiguo vuelven a `queued`.
+- Redis/BullMQ sólo si el volumen lo justifica; PostgreSQL basta para el uso privado inicial.

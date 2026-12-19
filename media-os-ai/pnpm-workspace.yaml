@@ -1,0 +1,7 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+  - "tests"
+ignoredBuiltDependencies:
+  - sharp
+  - unrs-resolver

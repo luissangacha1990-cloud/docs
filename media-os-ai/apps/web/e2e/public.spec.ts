@@ -1,0 +1,58 @@
+import { expect, test } from "@playwright/test";
+
+test.describe("acceso y protección de rutas", () => {
+  test("la raíz redirige al login si no hay sesión", async ({ page }) => {
+    await page.goto("/");
+    await expect(page).toHaveURL(/\/login/);
+    await expect(page.getByRole("heading", { name: "Iniciar sesión" })).toBeVisible();
+  });
+
+  for (const path of ["/dashboard", "/brands", "/settings", "/library"]) {
+    test(`${path} exige sesión y conserva el destino`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page).toHaveURL(new RegExp(`/login\\?next=${path.replace("/", "%2F")}`));
+    });
+  }
+
+  test("el login muestra la identidad del producto y no ofrece registro", async ({ page }) => {
+    await page.goto("/login");
+    await expect(page.getByText("MEDIA OS AI").first()).toBeVisible();
+    await expect(page.getByText("Broadcast Control Center").first()).toBeVisible();
+    await expect(page.getByText("El registro público está desactivado")).toBeVisible();
+    await expect(page.getByRole("link", { name: /registr/i })).toHaveCount(0);
+  });
+
+  test("credenciales rechazadas muestran un error genérico", async ({ page }) => {
+    await page.goto("/login");
+    await page.getByLabel("Email").fill("nadie@example.com");
+    await page.getByLabel("Contraseña").fill("incorrecta-123");
+    await page.getByRole("button", { name: "Iniciar sesión" }).click();
+    await expect(page.locator("form").getByRole("alert")).toHaveText("Email o contraseña incorrectos.");
+  });
+
+  test("valida el email antes de llamar a la autenticación", async ({ page }) => {
+    await page.goto("/login");
+    await page.getByLabel("Email").fill("no-es-un-email");
+    await page.getByLabel("Contraseña").fill("x");
+    await page.getByRole("button", { name: "Iniciar sesión" }).click();
+    await expect(page.locator("form").getByRole("alert")).toHaveText("Introduce un email válido");
+  });
+
+  test("la página de configuración inicial está disponible", async ({ page }) => {
+    await page.goto("/setup");
+    await expect(page.getByRole("heading", { name: "Falta conectar Supabase" })).toBeVisible();
+  });
+
+  test("envía cabeceras de seguridad", async ({ request }) => {
+    const res = await request.get("/login");
+    expect(res.headers()["x-frame-options"]).toBe("DENY");
+    expect(res.headers()["x-content-type-options"]).toBe("nosniff");
+    expect(res.headers()["x-powered-by"]).toBeUndefined();
+  });
+
+  test("el login no desborda en pantallas pequeñas", async ({ page }) => {
+    await page.goto("/login");
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+});

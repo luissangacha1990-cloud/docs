@@ -1,0 +1,21 @@
+# MEDIA OS AI — despliegue mínimo en un VPS.
+# Base de datos y autenticación: Supabase (gestionado). Ver docs/DEPLOYMENT.md.
+# Servicios futuros (se añadirán en sus fases): worker de publicación + Redis
+# (Fase 4), n8n (Fase 5).
+services:
+  web:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/web.Dockerfile
+    image: media-os-web:latest
+    restart: unless-stopped
+    env_file:
+      - .env.production
+    ports:
+      - "127.0.0.1:3000:3000" # detrás de un proxy inverso con HTTPS (Caddy/Nginx)
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/apps/web/.next/cache:uid=1001,gid=1001
+    security_opt:
+      - no-new-privileges:true
