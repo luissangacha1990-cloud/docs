@@ -4,7 +4,9 @@
   "version": "0.1.0",
   "description": "MEDIA OS AI — Broadcast Control Center",
   "packageManager": "pnpm@10.28.0",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "pnpm --filter @media-os/web dev",
     "build": "pnpm --filter @media-os/web build",
@@ -16,5 +18,8 @@
     "test:db": "bash scripts/test-db.sh",
     "test:e2e": "pnpm --filter @media-os/web test:e2e",
     "create-owner": "node scripts/create-owner.mjs"
+  },
+  "devDependencies": {
+    "supabase": "^3.7.0"
   }
 }
