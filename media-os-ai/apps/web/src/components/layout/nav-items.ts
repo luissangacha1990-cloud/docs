@@ -56,7 +56,6 @@ export const NAV_ITEMS: NavItem[] = [
     href: "/ai",
     label: "Inteligencia artificial",
     icon: Sparkles,
-    phase: "Fase 3",
     summary: "Títulos, descripciones, hashtags, SEO, hooks, CTA y traducción según la identidad de cada marca, con control de costos.",
   },
   {

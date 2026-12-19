@@ -23,6 +23,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { MediaAsset, MediaJobRow, MediaVariant } from "@/lib/types";
 import { KindIcon, statusTone } from "../media-ui";
 import { ArchiveButton, DeleteForm, MetadataForm, StudioPanel } from "./asset-forms";
+import { ShortsPanel } from "./shorts-panel";
 
 export const metadata: Metadata = { title: "Archivo multimedia" };
 
@@ -166,6 +167,9 @@ async function AssetDetail({ params }: { params: Promise<{ id: string }> }) {
           </Card>
           {canEdit && asset.kind === "video" && asset.status === "ready" ? (
             <StudioPanel assetId={asset.id} durationSeconds={asset.duration_seconds ? Number(asset.duration_seconds) : null} subtitles={subtitles} />
+          ) : null}
+          {can(ctx.role, "ai.generate") && asset.kind === "video" && asset.status === "ready" ? (
+            <ShortsPanel assetId={asset.id} subtitles={subtitles} />
           ) : null}
           {variants.length ? (
             <Card className="space-y-3">

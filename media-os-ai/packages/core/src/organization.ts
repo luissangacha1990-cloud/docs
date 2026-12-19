@@ -43,3 +43,12 @@ export const updateOrganizationSchema = z.object({
   timezone: timezoneSchema,
   autonomy_level: z.enum(AUTONOMY_LEVELS),
 });
+
+/** Presupuesto mensual de IA (USD). 0 desactiva la IA para la organización. */
+export const updateAiBudgetSchema = z.object({
+  ai_monthly_budget_usd: z.coerce
+    .number({ error: "Introduce un número" })
+    .min(0, "No puede ser negativo")
+    .max(100000, "Máximo 100 000 USD")
+    .transform((v) => Math.round(v * 100) / 100),
+});

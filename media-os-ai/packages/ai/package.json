@@ -1,0 +1,24 @@
+{
+  "name": "@media-os/ai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "IA editorial de MEDIA OS AI: proveedores, prompts por marca y control de costos. Sólo servidor.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.23.0",
+    "@media-os/core": "workspace:*",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

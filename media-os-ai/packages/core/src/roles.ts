@@ -28,7 +28,8 @@ export type Action =
   | "finance.view"
   | "finance.edit"
   | "audit.view"
-  | "analytics.view";
+  | "analytics.view"
+  | "ai.generate";
 
 const MATRIX: Record<Action, readonly Role[]> = {
   "organization.update": ["owner", "administrator"],
@@ -44,6 +45,7 @@ const MATRIX: Record<Action, readonly Role[]> = {
   "finance.edit": ["owner", "administrator"],
   "audit.view": ["owner", "administrator"],
   "analytics.view": ["owner", "administrator", "editor", "approver", "analyst"],
+  "ai.generate": ["owner", "administrator", "editor"],
 };
 
 export function can(role: Role | null | undefined, action: Action): boolean {

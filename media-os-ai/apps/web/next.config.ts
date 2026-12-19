@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   output: "standalone",
   poweredByHeader: false,
-  transpilePackages: ["@media-os/core"],
+  transpilePackages: ["@media-os/core", "@media-os/ai"],
   turbopack: {
     rules: {
       "*.css": {

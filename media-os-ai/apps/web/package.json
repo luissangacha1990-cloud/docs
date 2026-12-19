@@ -11,6 +11,7 @@
     "test:e2e": "playwright test --trace off"
   },
   "dependencies": {
+    "@media-os/ai": "workspace:*",
     "@media-os/core": "workspace:*",
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.120.1",
