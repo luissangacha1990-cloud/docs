@@ -16,6 +16,7 @@
     "worker:build": "pnpm --filter @media-os/worker build",
     "worker:start": "pnpm --filter @media-os/worker start",
     "test:db": "bash scripts/test-db.sh",
+    "db:bundle": "node scripts/bundle-migrations.mjs",
     "test:e2e": "pnpm --filter @media-os/web test:e2e",
     "create-owner": "node scripts/create-owner.mjs"
   },

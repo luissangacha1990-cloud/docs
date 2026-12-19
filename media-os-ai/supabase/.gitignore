@@ -6,3 +6,6 @@
 .env.keys
 .env.local
 .env.*.local
+
+# Paquete SQL generado (pnpm db:bundle)
+.bundle
