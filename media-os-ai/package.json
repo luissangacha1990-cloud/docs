@@ -8,6 +8,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "setup:local": "node scripts/setup-local.mjs",
     "dev": "pnpm --filter @media-os/web dev",
     "build": "pnpm --filter @media-os/web build",
     "lint": "pnpm --filter @media-os/web lint",

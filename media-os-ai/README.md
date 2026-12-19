@@ -51,6 +51,9 @@ mantener código vacío. Ver [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Puesta en marcha (desarrollo)
 
+> ¿Sin experiencia técnica? Sigue la guía paso a paso [`docs/INSTALACION-LOCAL.md`](docs/INSTALACION-LOCAL.md).
+> Atajo: `pnpm install && pnpm setup:local && pnpm dev`.
+
 Requisitos: Node.js 22+, pnpm 10, un proyecto de Supabase (gratuito sirve) y
 FFmpeg para el worker.
 
