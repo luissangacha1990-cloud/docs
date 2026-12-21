@@ -20,7 +20,8 @@ DOSSIER_CRIMINAL/
 ├── 11_PUBLICACIONES/
 ├── 12_ANALITICA/
 ├── 13_DERECHOS_Y_LICENCIAS/
-└── 14_CLAUDE_SKILLS/
+├── 14_CLAUDE_SKILLS/
+└── 15_PRODUCTO_DIGITAL/
 ```
 
 | Carpeta | Contenido |
@@ -42,6 +43,7 @@ DOSSIER_CRIMINAL/
 | `12_ANALITICA` | Métricas de cada vídeo: CTR, retención, vistas y aprendizajes. |
 | `13_DERECHOS_Y_LICENCIAS` | Licencias de música, imágenes y material de archivo; permisos y avisos legales. |
 | `14_CLAUDE_SKILLS` | Skills y prompts reutilizables de Claude para el flujo del canal. |
+| `15_PRODUCTO_DIGITAL` | Kit Creador True Crime: validación, oferta y lanzamiento del primer producto digital. |
 
 ## Flujo de trabajo
 
