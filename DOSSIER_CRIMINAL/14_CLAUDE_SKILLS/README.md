@@ -4,6 +4,7 @@ Skills de Claude para el flujo de producción de DOSSIER CRIMINAL.
 
 | Skill | Función |
 |---|---|
+| [`dossier-criminal-master`](dossier-criminal-master/SKILL.md) | Orquestador: coordina las 10 skills, controla las verificaciones y lleva el estado de cada caso |
 | [`crime-researcher`](crime-researcher/SKILL.md) | Investigación documental de casos criminales para DOSSIER CRIMINAL |
 | [`legal-verifier`](legal-verifier/SKILL.md) | Verificación judicial y control de riesgo legal para DOSSIER CRIMINAL |
 | [`crime-screenwriter`](crime-screenwriter/SKILL.md) | Guiones cinematográficos de true crime para DOSSIER CRIMINAL |
