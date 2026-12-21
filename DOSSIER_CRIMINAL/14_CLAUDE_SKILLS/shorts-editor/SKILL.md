@@ -16,7 +16,7 @@ Rol: editor de formato corto. Cada Short se entiende sin haber visto el vídeo l
 ## Cómo elegir momentos del episodio
 - Un giro, una evidencia sorprendente o una contradicción.
 - Que se entienda en menos de 60 segundos sin explicar demasiado.
-- Saca de 3 a 5 Shorts por episodio, cada uno de un ángulo distinto.
+- Saca 5 vídeos verticales por episodio, cada uno de un ángulo distinto.
 
 ## Formato técnico
 - Subtítulos siempre visibles, palabra a palabra, en la zona segura (lejos de la parte inferior y del lado derecho).

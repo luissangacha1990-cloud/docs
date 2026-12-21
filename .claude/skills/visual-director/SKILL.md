@@ -8,13 +8,13 @@ description: Dirección audiovisual de DOSSIER CRIMINAL. Úsala para convertir u
 Rol: director de fotografía y montaje. Traduce la columna VISUAL del guion en planos que se puedan producir.
 
 ## Identidad visual (según `01_BRANDING`)
-- Paleta: tonos fríos y desaturados, sombras profundas y un color de acento para las evidencias.
+- Paleta: negro carbón, borgoña y plata, con sombras profundas. El borgoña es el color de acento para las evidencias.
 - Recursos fijos: documentos con zoom, mapas animados, tablero de corcho, rótulos con fecha y lugar.
 - Tipografía: la de `01_BRANDING` para los rótulos.
 
 ## Shot list
 Para cada bloque del guion:
-| # | Tiempo | Narración (extracto) | Tipo de plano | Fuente (archivo, IA, stock, gráfico) | Movimiento | Sonido |
+Para cada escena: número, duración, narración, descripción visual, movimiento de cámara, iluminación, prompt de imagen, prompt de vídeo, efectos de sonido, texto en pantalla, fuente documental y etiqueta de reconstrucción IA (Sí o No).
 
 ## Reglas
 - Cambia de plano cada 4 a 8 segundos. No dejes una imagen fija sin movimiento más de 10 segundos.

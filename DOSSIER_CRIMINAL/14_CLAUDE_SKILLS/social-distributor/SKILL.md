@@ -13,6 +13,9 @@ Rol: responsable de publicación. Adapta cada pieza a cada plataforma y no publi
 - Etiquetas: el nombre del caso, el lugar, el tipo de crimen y "true crime en español".
 - Si hay contenido sensible, añade un aviso al principio.
 
+## Paquete por documental
+5 vídeos verticales (de shorts-editor), 2 carruseles, 3 publicaciones sociales, 1 versión podcast, 1 descripción SEO, 1 listado de fuentes y 1 comentario fijado.
+
 ## Adaptaciones por plataforma
 | Plataforma | Formato | Copy | Hashtags |
 |---|---|---|---|
