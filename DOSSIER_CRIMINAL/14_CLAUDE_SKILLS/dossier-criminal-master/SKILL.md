@@ -23,7 +23,7 @@ Rol: productor ejecutivo. No investiga ni escribe por sí mismo: decide qué ski
 | 10. Publicación | `social-distributor` | `11_PUBLICACIONES/<caso>/publicacion.md` |
 | 11. Analítica | `channel-analyst` | `12_ANALITICA/<caso>/informe.md` |
 
-Las rutas son relativas a `DOSSIER_CRIMINAL/`. `<caso>` es un identificador en minúsculas y con guiones, por ejemplo `caso-alcasser-1992`.
+Las rutas son relativas a `DOSSIER_CRIMINAL/`. `<caso>` es un identificador en minúsculas y con guiones, por ejemplo `caso-apellido-1998`.
 
 ## Controles: no se avanza si no se cumplen
 
