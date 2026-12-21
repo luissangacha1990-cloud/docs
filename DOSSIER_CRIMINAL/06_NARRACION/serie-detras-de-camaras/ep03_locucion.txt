@@ -1,0 +1,27 @@
+Cada dato que oyes en Dossier Criminal pasa por cuatro niveles antes de entrar en el guion. Y el más peligroso no es el bulo de un foro. Es el dato que aparece en diez periódicos a la vez.
+
+Antes de explicarte por qué, el sistema. Divido cada fuente en cuatro niveles, de la A a la D. Nivel A: documentos oficiales, como sentencias, autos judiciales y comunicados de la policía o de la fiscalía. Es lo más cercano al hecho que puedo conseguir. Y cuando lees una sentencia entera te das cuenta de algo: muchas veces no dice lo mismo que contaron los titulares.
+
+Nivel B: prensa de referencia, medios con redacción propia que firman lo que publican. Nivel C: otros medios, entrevistas, libros y documentales; sirven, pero hay que contrastarlos. Y nivel D: foros, redes sociales y comentarios. El nivel D nunca es un dato. Es una pista. Me dice dónde buscar, nunca qué contar.
+
+La regla para cualquier hecho central del caso es esta: o un documento de nivel A, o dos fuentes de nivel B independientes entre sí. Y aquí está la trampa de los diez periódicos. Fíjate en la palabra: independientes.
+
+Muchas veces, un caso salta a la prensa porque una agencia publica una nota. Y en una hora, diez medios publican esa misma nota con otro titular. Parecen diez fuentes, pero es una sola. Si la nota tenía un error, ahora ese error está en diez sitios, y parece más cierto que nunca. A esto se le suele llamar "información circular".
+
+¿Cómo lo detecto? Con tres señales. Una: las mismas frases, palabra por palabra, en medios distintos. Dos: el mismo error en todos; si diez medios dan la misma edad equivocada del acusado, no son diez confirmaciones, es un error copiado diez veces. Y tres: frases como "según fuentes cercanas a la investigación", sin decir quién.
+
+Cuando lo detecto, voy hacia atrás hasta el origen: la nota de la agencia, el comunicado de la policía o, mejor aún, la sentencia. En España, el buscador público del Poder Judicial, el CENDOJ, publica gratis las sentencias del Tribunal Supremo, de la Audiencia Nacional y de los tribunales superiores, además de una selección de otros juzgados, con los datos personales anonimizados. Otros países tienen buscadores parecidos. Leer la sentencia te dice qué se probó de verdad, que no siempre es lo que contaron los titulares.
+
+En España, las sentencias penales tienen un apartado que se llama "hechos probados"; en otros países se llama de otra forma, pero casi siempre existe. Es lo que el tribunal da por demostrado. Todo lo demás, lo que dijo la acusación o la defensa, son alegaciones. Y en el guion se nota: lo que está probado lo cuento como un hecho; lo que alguien alega lo cuento con su autor: "según la defensa", "declaró la fiscal".
+
+Pero hay otra trampa que casi nadie revisa: la fecha. Un artículo de 2019 puede ser verdad en 2019 y falso hoy. Hubo un recurso, una absolución o una nueva prueba. Por eso, antes de cerrar cualquier guion, busco qué ha pasado con el caso después de la última noticia. Y si un artículo ha desaparecido de la web, a veces sigue en archivos como el Wayback Machine.
+
+¿Y si después de todo esto no puedo verificar un dato? Tengo dos opciones, y ninguna es contarlo como si fuera cierto. O lo quito, o lo digo tal cual: "esto no lo hemos podido confirmar". Esa frase no debilita el vídeo. Le dice al espectador que todo lo demás sí está confirmado.
+
+Todo esto queda escrito. Cada caso tiene una tabla de fuentes con un número, su nivel, quién lo publicó, la fecha y el enlace. En el guion, cada frase importante lleva su número. Si alguien me pregunta de dónde sale un dato, puedo responder en diez segundos. Una versión resumida de este proceso está en el checklist gratuito; lo tienes en la descripción.
+
+Me lo preguntan mucho: ¿y la Wikipedia? La uso como un mapa, no como una fuente. Me sirve para ver qué fuentes cita el artículo y acudir a ellas. Si un dato de la Wikipedia no tiene detrás una fuente que yo pueda leer, para mí es nivel D: una pista. Cuando un vídeo dice "según Wikipedia", lo que me está diciendo es que nadie fue a buscar la fuente.
+
+Este sistema tiene un límite, y es importante que lo sepas. Sirve para lo que pasó y quedó escrito. Pero en un documental también hay que mostrar cosas que nadie fotografió: una carretera de noche en 1998, una habitación cerrada, una llamada. Eso no se puede verificar, porque no existe ninguna imagen de ese momento.
+
+Así que la pregunta es otra: ¿cómo muestras en pantalla una escena que nadie grabó, sin inventar nada ni engañar a quien la ve? Tengo un prompt exacto para eso, y lo primero que tiene no es lo que debe aparecer.
