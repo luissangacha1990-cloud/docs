@@ -2,9 +2,13 @@
 
 | Ep | Texto | Audio | Voz | Modelo | Duración | Coste | Fecha |
 |---|---|---|---|---|---|---|---|
+| 01 | `ep01_locucion.txt` | `ep01_locucion_damian.mp3` | Damián – Deep, Rich & Resonant (`BPwS5yO6aXvwg8auqNwS`), español neutro | ElevenLabs eleven_v4 | 5:45 | 2.715 créditos (~0,54 USD) | 2026-12-21 |
 | 02 | `ep02_locucion.txt` | `ep02_locucion_damian.mp3` | Damián – Deep, Rich & Resonant (`BPwS5yO6aXvwg8auqNwS`), español neutro | ElevenLabs eleven_v4 | 5:22 | 2.473 créditos (~0,49 USD) | 2026-12-21 |
+| 03 | `ep03_locucion.txt` | `ep03_locucion_damian.mp3` | Damián – Deep, Rich & Resonant (`BPwS5yO6aXvwg8auqNwS`), español neutro | ElevenLabs eleven_v4 | 4:54 | 2.293 créditos (~0,46 USD) | 2026-12-21 |
 
-Flujo en ElevenLabs: `t0IoyiLJKn2lxysJXsUr` (generación `BNr6MoMPO40luhZiwURc`).
+Flujo en ElevenLabs: `t0IoyiLJKn2lxysJXsUr` (generaciones: EP01 `sue3hzyNlYTRuZteHdZc`, EP02 `BNr6MoMPO40luhZiwURc`, EP03 `uauEYqQEnjmjr3BqwcGh`).
+
+**Total gastado en locuciones: 7.481 créditos (~1,49 USD).**
 
 ## Dirección de locución (para regrabar o ajustar)
 - Tono: narrador documental sobrio, sin dramatizar. Las pruebas generan la tensión, no la voz.
@@ -13,4 +17,4 @@ Flujo en ElevenLabs: `t0IoyiLJKn2lxysJXsUr` (generación `BNr6MoMPO40luhZiwURc`)
 - El guion está en primera persona: Damián es la voz del canal. Si prefieres que lo cuentes tú en primera persona, sustituye la locución por la tuya.
 
 ## Montaje
-Los tiempos de los bloques del guion (`03_GUIONES/.../ep02_palabra_prohibida.md`) están calculados a 150 palabras/min. La locución real dura 5:22: ajusta los cortes al audio, no a los tiempos estimados.
+Los tiempos de los bloques de cada guion están calculados a 150 palabras/min. Las locuciones reales duran algo distinto (EP01 5:45, EP02 5:22, EP03 4:54): ajusta los cortes al audio, no a los tiempos estimados.
