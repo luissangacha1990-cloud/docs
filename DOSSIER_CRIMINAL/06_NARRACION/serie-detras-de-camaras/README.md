@@ -5,6 +5,7 @@
 | 01 | `ep01_locucion.txt` | `ep01_locucion_damian.mp3` | Damián – Deep, Rich & Resonant (`BPwS5yO6aXvwg8auqNwS`), español neutro | ElevenLabs eleven_v4 | 5:45 | 2.715 créditos (~0,54 USD) | 2026-12-21 |
 | 02 | `ep02_locucion.txt` | `ep02_locucion_damian.mp3` | Damián – Deep, Rich & Resonant (`BPwS5yO6aXvwg8auqNwS`), español neutro | ElevenLabs eleven_v4 | 5:22 | 2.473 créditos (~0,49 USD) | 2026-12-21 |
 | 03 | `ep03_locucion.txt` | `ep03_locucion_damian.mp3` | Damián – Deep, Rich & Resonant (`BPwS5yO6aXvwg8auqNwS`), español neutro | ElevenLabs eleven_v4 | 4:54 | 2.293 créditos (~0,46 USD) | 2026-12-21 |
+| 04 | `ep04_locucion.txt` | ⏳ pendiente | Damián (`BPwS5yO6aXvwg8auqNwS`) | ElevenLabs eleven_v4 | ~5:00 | ~2.200 créditos estimados | Bloqueado: sin créditos (22-12-2026) |
 
 Flujo en ElevenLabs: `t0IoyiLJKn2lxysJXsUr` (generaciones: EP01 `sue3hzyNlYTRuZteHdZc`, EP02 `BNr6MoMPO40luhZiwURc`, EP03 `uauEYqQEnjmjr3BqwcGh`).
 

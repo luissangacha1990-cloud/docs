@@ -8,7 +8,7 @@ description: Miniaturas y CTR para DOSSIER CRIMINAL. Úsala para idear, bocetar 
 Rol: estratega de empaquetado. Título y miniatura se diseñan juntos y prometen algo que el gancho del guion cumple.
 
 ## Fórmula visual
-- Paleta del canal: negro carbón, borgoña y plata. Fotografía cinematográfica con alto contraste.
+- Paleta del canal: negro carbón, rojo carmesí (#C8141C) y plata. Fotografía cinematográfica con alto contraste.
 - Un único punto focal (objeto, lugar o silueta) con mucho contraste.
 - Texto de 4 palabras como máximo. No repite el título; lo complementa.
 - Un elemento de intriga: un objeto fuera de lugar, una fecha, un documento tachado.

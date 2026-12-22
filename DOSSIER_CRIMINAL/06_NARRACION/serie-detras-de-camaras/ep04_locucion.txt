@@ -1,0 +1,27 @@
+Este es el prompt exacto que uso para las escenas de Dossier Criminal. Y lo primero que tiene no es lo que debe aparecer. Es lo que nunca puede aparecer.
+
+Tres cosas que nunca le pido a la IA. Una: rostros reconocibles de personas reales. Ni víctimas, ni acusados, ni policías, ni testigos. Dos: sangre, cadáveres o violencia explícita. Y tres, la menos obvia: documentos, fotos policiales o portadas de periódico falsas que parezcan auténticas.
+
+¿Por qué los documentos? Porque un vídeo se recorta, se descarga y se comparte sin contexto. Una "ficha policial" generada con IA puede acabar circulando como si fuera real. Y ese daño ya no lo controlas tú. Basta con que alguien haga una captura sin el rótulo de "Recreación" para que esa imagen empiece a circular como una prueba. Por eso, en este canal, ningún documento se genera con IA: los documentos que salen en pantalla son reales y llevan su fuente. Entonces, ¿qué sí puedo mostrar?
+
+Lugares genéricos, o inspirados en el lugar real: una carretera secundaria de noche o una comisaría de los años noventa. Siluetas de espaldas, manos y objetos: un teléfono, unas llaves, una puerta entreabierta. Y la ambientación de la época. Con eso se puede contar casi todo. La tensión no necesita una cara.
+
+Ahora, el prompt. Tiene siempre la misma estructura, en este orden: tipo de plano; sujeto genérico; lugar o época; una acción breve; la luz; la paleta del canal; el estilo; el movimiento de cámara. Y al final, dos cosas obligatorias: "sin texto" y "sin rostros reconocibles".
+
+Vamos con un ejemplo: tengo que mostrar una cabina telefónica en una carretera, de noche, en 1998. La versión uno de mi prompt fue: "cabina telefónica de noche en una carretera, estilo crimen". Fíjate en lo que le falta: no dice qué plano, ni qué luz, ni qué época, ni qué no puede aparecer. Todo eso lo decide la IA con su idea de "crimen", y esa idea suele traer justo lo que no quieres.
+
+Versión dos, con la estructura: "Plano general de una cabina telefónica en el arcén de una carretera secundaria, España rural, 1998. La puerta de la cabina está entreabierta. Luz de una única farola amarilla, niebla baja. Paleta: negro carbón, rojo carmesí y plata. Estilo cinematográfico documental, grano de película. Cámara: acercamiento lento."
+
+La v2 es mucho más precisa. Pero fíjate en lo que todavía no dice: no habla de personas. Y si no lo dices, la IA puede añadir una figura junto a la cabina, con la cara visible. Por eso existe la v3: añado al final "sin personas visibles, sin texto, sin rostros reconocibles". Lo que no escribes, la IA lo decide por ti.
+
+¿Y si la escena necesita a una persona? Entonces escribo "silueta de espaldas", "figura a contraluz" o "manos en primer plano". Nunca escribo "un hombre de unos cuarenta años con bigote", porque eso empieza a parecerse a alguien real. Y si se parece a alguien real, aunque sea por casualidad, ese plano no se publica.
+
+Para convertirlo en vídeo, uso la imagen v3 como primer fotograma y le pido muy poco movimiento: un acercamiento lento, la niebla moviéndose, el parpadeo de la farola. Cuanto más movimiento pides, más se inventa la IA, y más probable es que aparezca algo que no quieres. Herramientas como Kling permiten usar una imagen como primer fotograma; el nombre exacto de la opción cambia según la herramienta.
+
+Y la última pieza no está en el prompt, sino en el montaje: cada plano recreado lleva un rótulo que dice "Recreación". Además, al subir el vídeo, marco la casilla de contenido alterado o sintético cuando hay escenas realistas. Ya te conté en otro vídeo por qué eso no perjudica la monetización. Esta plantilla de prompt también está resumida en el checklist gratuito de la descripción.
+
+Todo queda registrado. Por cada imagen o clip apunto el prompt, la herramienta, la fecha y en qué plano del episodio se usa. Si un día alguien pregunta si una escena es real, tengo la respuesta y la prueba. Y hay otra razón: si una escena genera dudas después de publicar, el registro me dice qué prompt la produjo y puedo corregirla en vez de adivinar.
+
+Lo que no te he contado es cuántas veces tuve que generar esta escena hasta que salió bien. Cada intento con IA cuesta créditos. Y cuando multiplicas eso por todos los planos de un documental de 18 minutos, el número que sale no es el que imaginaba.
+
+¿Cuánto cuesta de verdad producir un documental así, contando cada herramienta, cada crédito y cada hora? Lo he apuntado todo.

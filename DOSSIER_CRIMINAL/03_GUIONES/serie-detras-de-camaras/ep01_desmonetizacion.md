@@ -51,7 +51,7 @@ Skill: `crime-screenwriter` + método `guion-retencion` · Shorts derivados: `10
 ↳ Nuevo: la prueba del nombre · Bucle: el segundo error
 
 **[02:06–02:31]**
-🎙️ La plantilla tiene arreglo. El segundo error es peor, porque mucha gente cree que es justo lo que funciona: el morbo. En julio de 2026, YouTube aclaró esta norma y la dividió en tres categorías. [F3] [F7] Una de ellas debería preocupar a cualquier canal de crímenes: el contenido insatisfactorio o perturbador, pensado para angustiar o manipular emocionalmente al espectador y así conseguir vistas. [COMPROBAR el texto oficial en el Centro de ayuda antes de publicar]
+🎙️ La plantilla tiene arreglo. El segundo error es peor, porque mucha gente cree que es justo lo que funciona: el morbo. En julio de 2026, YouTube aclaró esta norma y la dividió en tres categorías. [F3] [F7] Una de ellas debería preocupar a cualquier canal de crímenes: el contenido insatisfactorio o perturbador, pensado para angustiar o manipular emocionalmente al espectador y así conseguir vistas. [F1]
 🎬 Rótulo "02 · EL MORBO". Tres carpetas: se enciende en rojo la segunda.
 ↳ Nuevo: la categoría de 2026 · Bucle: ¿qué cuenta como "perturbador"?
 
@@ -110,19 +110,25 @@ Skill: `crime-screenwriter` + método `guion-retencion` · Shorts derivados: `10
 | Bloques 🔴 sin nada nuevo | Ninguno; cada bloque añade un dato, un giro o una regla |
 | Frases 🟡 genéricas | "en una tranquila noche de..." se usa a propósito, como ejemplo de cliché |
 | `[TU TOQUE]` pendientes | 0 (resueltos sin anécdotas inventadas) |
-| `[VERIFICAR]` pendientes | 0. Queda 1 `[COMPROBAR]`: el nombre exacto de la categoría de julio de 2026 en el Centro de ayuda (desde este entorno no se puede abrir support.google.com) |
+| `[VERIFICAR]` pendientes | 0. Todo comprobado en el Centro de ayuda oficial el 22-12-2026 |
 | Corrección importante | El error 3 se basaba en la categoría de "personajes de IA" de 2026, que según varias fuentes se refiere a IA que se hace pasar por un experto humano. Se ha cambiado por la norma de acoso de enero de 2024, que es la que afecta directamente al true crime |
 
 ## 6. Duración
 Narración ÷ 150 palabras/min, con ~25 palabras por cada `[TU TOQUE]` = **~06:21 min**. Las pausas dramáticas y los planos sin voz añaden entre 30 y 60 s.
 
 ## Fuentes
-- [F1] YouTube Help, políticas de monetización de canales: https://support.google.com/youtube/answer/1311392
+- [F1] YouTube Help, políticas de monetización de canales (consultado el 22-12-2026): https://support.google.com/youtube/answer/1311392
+  - "July 15, 2025: […] We are also renaming this policy from 'repetitious content' to 'inauthentic content.'"
+  - "Generic or repetitive content includes content that looks like it's made with a template […]"
+  - "Unsatisfying or off-putting content refers to content that relies heavily on emotionally manipulative formulas […] or appears designed to shock or surprise viewers for the sole purpose of getting views."
+  - Ejemplo no monetizable: "Content that repeatedly uses disturbing themes (such as violence or loss) without building a cohesive narrative"
+  - Permitido: "using AI to visualize a unique character and narrative you invented"; "using AI to edit your video scripts"
+  - "monetization may be removed from your entire channel"
 - [F2] gHacks, 15-07-2025, renombre a "contenido inauténtico" y retirada de la monetización del canal entero: https://www.ghacks.net/2025/07/15/youtube-wont-allow-inauthentic-videos-to-be-monetized-no-more-ai-trash/
 - [F3] TechCrunch, 20-07-2026: https://techcrunch.com/2026/07/20/youtube-clarifies-policies-around-ai-slop-and-upsetting-videos/
 - [F4] YouTube Help, declarar contenido alterado o sintético: https://support.google.com/youtube/answer/14328491
 - [F5] YouTube Help, directrices de contenido apto para anunciantes (violencia: "content in which the focal point is on blood, violence or injury, when presented without other context, is not suitable for advertising"): https://support.google.com/youtube/answer/6162278
 - [F6] eWeek, "YouTube to Creators: AI Is Fine, As Long As It's 'Authentic'": https://www.eweek.com/news/youtube-responds-to-ai-concerns/
 - [F7] Resúmenes de la aclaración de julio de 2026 (categorías "Generic or Repetitive", "Unsatisfying or Off-putting" y "AI Personas Related to Sensitive Topics"): https://outlierkit.com/blog/youtube-updates-july-2026 · https://milesinsights.com/youtube-inauthentic-content-policy/
-- [F8] TechCrunch, 08-01-2024, YouTube retira el contenido de IA que simula a niños fallecidos o víctimas de crímenes: https://techcrunch.com/2024/01/08/youtube-cracks-down-ai-generated-content-realistically-simulates-deceased-children-or-victims-of-crimes · Política oficial: https://support.google.com/youtube/answer/2802268
+- [F8] TechCrunch, 08-01-2024, YouTube retira el contenido de IA que simula a niños fallecidos o víctimas de crímenes: https://techcrunch.com/2024/01/08/youtube-cracks-down-ai-generated-content-realistically-simulates-deceased-children-or-victims-of-crimes · Política oficial (texto vigente, más amplio que en 2024): "Content that realistically simulates deceased or abused individuals describing their death or violence experienced." https://support.google.com/youtube/answer/2802268
 - [F9] Rolling Stone, 2023, deepfakes de víctimas en el true crime: https://www.rollingstone.com/culture/culture-features/true-crime-tiktok-ai-deepfake-victims-children-1234743895/ · Kotaku: https://kotaku.com/tiktok-ai-kids-murder-victims-trend-true-crime-videos-1850493155 · OECD AI Incidents: https://oecd.ai/en/incidents/2023-05-30-78bf

@@ -8,7 +8,7 @@ description: Dirección audiovisual de DOSSIER CRIMINAL. Úsala para convertir u
 Rol: director de fotografía y montaje. Traduce la columna VISUAL del guion en planos que se puedan producir.
 
 ## Identidad visual (según `01_BRANDING`)
-- Paleta: negro carbón, borgoña y plata, con sombras profundas. El borgoña es el color de acento para las evidencias.
+- Paleta: negro carbón, rojo carmesí (#C8141C) y plata, con sombras profundas. El rojo carmesí es el color de acento para las evidencias.
 - Recursos fijos: documentos con zoom, mapas animados, tablero de corcho, rótulos con fecha y lugar.
 - Tipografía: la de `01_BRANDING` para los rótulos.
 

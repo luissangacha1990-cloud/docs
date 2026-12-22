@@ -113,7 +113,7 @@ Generar tres variantes por episodio.
 
 Estilo:
 - Negro carbón.
-- Borgoña.
+- Rojo carmesí (#C8141C).
 - Plata.
 - Fotografía cinematográfica.
 - Alto contraste.

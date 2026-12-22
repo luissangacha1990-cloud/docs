@@ -16,11 +16,11 @@ La plantilla de prompt está en mi checklist gratuito. Comenta CHECKLIST.
 ## S04B: "De v1 a v3" (~55 s)
 **Texto en pantalla (0 s):** V1 → V3
 **Origen:** EP04 [01:36–02:08] + [02:08–02:29] + [02:29–02:59]
-⛔ Necesita tus generaciones reales de v1, v2 y v3 (coste pendiente de aprobar).
+⛔ Necesita las generaciones reales de v1, v2 y v3 (prompts listos en `04_IMAGENES_IA/serie-detras-de-camaras/ep04_prompts.md`; bloqueado por falta de créditos en ElevenLabs).
 
 🎙️ Tengo que mostrar una cabina telefónica en una carretera, de noche, en 1998.
 Versión uno: "cabina de noche, estilo crimen". La IA rellena los huecos con su idea de "crimen".
-Versión dos: tipo de plano, lugar, época, luz, paleta, estilo y movimiento. Mucho mejor. Pero a veces aparecía una persona con la cara visible.
+Versión dos: tipo de plano, lugar, época, luz, paleta, estilo y movimiento. Mucho más precisa. Pero no dice nada de personas, y la IA puede añadir una con la cara visible.
 Versión tres: añado "sin personas visibles, sin texto, sin rostros reconocibles". Lo que no escribes, la IA lo decide por ti.
 El prompt completo, en el vídeo del canal.
 

@@ -113,4 +113,4 @@ Narración ÷ 150 palabras/min, con ~25 palabras por cada `[TU TOQUE]` = **~05:3
 ## Fuentes
 - [F1] CENDOJ, jurisprudencia del Poder Judicial (acceso libre, datos disociados): https://www.poderjudicial.es/cgpj/es/Temas/Centro-de-Documentacion-Judicial--CENDOJ-/Jurisprudencia/ · Portal e-Justicia de la UE: https://e-justice.europa.eu/topics/legislation-and-case-law/national-case-law/es_es
 - [F2] Internet Archive, Wayback Machine: https://web.archive.org/
-- [F3] Ley de Enjuiciamiento Criminal, art. 142 (las sentencias consignan los hechos que se declaran probados): https://www.boe.es/buscar/act.php?id=BOE-A-1882-6036 [COMPROBAR el artículo exacto si se cita en pantalla]
+- [F3] LECrim, art. 142, regla 2.ª: "declaración expresa y terminante de los [hechos] que se estimen probados": https://www.conceptosjuridicos.com/articulos/ley-enjuiciamiento-criminal-articulo-142/ · Diccionario panhispánico del español jurídico, "hechos probados": https://dpej.rae.es/lema/hechos-probados

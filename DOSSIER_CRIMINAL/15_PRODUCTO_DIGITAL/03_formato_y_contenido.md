@@ -29,4 +29,4 @@ Más adelante, si la beta funciona: añadir una masterclass grabada de 60 minuto
 - [ ] Redactar el módulo 1 (criterios para elegir un caso)
 - [ ] Convertir cada skill en un capítulo explicado para personas (no solo instrucciones para Claude)
 - [ ] Ejemplo resuelto de principio a fin con un caso real verificado
-- [ ] Maquetar el PDF con la paleta negro carbón, borgoña y plata
+- [x] Maquetar el PDF con la paleta negro carbón, rojo carmesí y plata
