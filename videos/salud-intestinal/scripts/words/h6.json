@@ -1,0 +1,742 @@
+[
+  {
+    "text": "Hábito",
+    "start": 0,
+    "end": 0.4
+  },
+  {
+    "text": "número",
+    "start": 0.56,
+    "end": 0.8
+  },
+  {
+    "text": "seis:",
+    "start": 0.96,
+    "end": 1.76
+  },
+  {
+    "text": "moverte",
+    "start": 1.84,
+    "end": 2.4
+  },
+  {
+    "text": "cada",
+    "start": 2.56,
+    "end": 2.8
+  },
+  {
+    "text": "día.",
+    "start": 2.88,
+    "end": 3.52
+  },
+  {
+    "text": "El",
+    "start": 3.84,
+    "end": 3.92
+  },
+  {
+    "text": "movimiento",
+    "start": 4,
+    "end": 4.48
+  },
+  {
+    "text": "del",
+    "start": 4.56,
+    "end": 4.64
+  },
+  {
+    "text": "cuerpo",
+    "start": 4.72,
+    "end": 5.2
+  },
+  {
+    "text": "ayuda",
+    "start": 5.32,
+    "end": 5.6
+  },
+  {
+    "text": "al",
+    "start": 5.68,
+    "end": 5.76
+  },
+  {
+    "text": "movimiento",
+    "start": 5.84,
+    "end": 6.32
+  },
+  {
+    "text": "del",
+    "start": 6.4,
+    "end": 6.48
+  },
+  {
+    "text": "intestino.",
+    "start": 6.56,
+    "end": 7.6
+  },
+  {
+    "text": "La",
+    "start": 7.64,
+    "end": 7.68
+  },
+  {
+    "text": "actividad",
+    "start": 7.8,
+    "end": 8.16
+  },
+  {
+    "text": "física",
+    "start": 8.24,
+    "end": 8.64
+  },
+  {
+    "text": "regular",
+    "start": 8.88,
+    "end": 9.12
+  },
+  {
+    "text": "se",
+    "start": 9.28,
+    "end": 9.36
+  },
+  {
+    "text": "asocia",
+    "start": 9.44,
+    "end": 9.76
+  },
+  {
+    "text": "con",
+    "start": 9.84,
+    "end": 9.92
+  },
+  {
+    "text": "un",
+    "start": 9.96,
+    "end": 10
+  },
+  {
+    "text": "tránsito",
+    "start": 10.08,
+    "end": 10.48
+  },
+  {
+    "text": "intestinal",
+    "start": 10.76,
+    "end": 11.04
+  },
+  {
+    "text": "más",
+    "start": 11.2,
+    "end": 11.44
+  },
+  {
+    "text": "ágil",
+    "start": 11.56,
+    "end": 11.92
+  },
+  {
+    "text": "y",
+    "start": 12,
+    "end": 12.08
+  },
+  {
+    "text": "con",
+    "start": 12.2,
+    "end": 12.32
+  },
+  {
+    "text": "menos",
+    "start": 12.4,
+    "end": 12.56
+  },
+  {
+    "text": "estreñimiento.",
+    "start": 12.64,
+    "end": 13.92
+  },
+  {
+    "text": "No",
+    "start": 14,
+    "end": 14.08
+  },
+  {
+    "text": "hace",
+    "start": 14.133,
+    "end": 14.24
+  },
+  {
+    "text": "falta",
+    "start": 14.32,
+    "end": 14.48
+  },
+  {
+    "text": "correr",
+    "start": 14.56,
+    "end": 14.8
+  },
+  {
+    "text": "una",
+    "start": 14.88,
+    "end": 14.96
+  },
+  {
+    "text": "maratón.",
+    "start": 15.04,
+    "end": 16
+  },
+  {
+    "text": "Las",
+    "start": 16.08,
+    "end": 16.16
+  },
+  {
+    "text": "recomendaciones",
+    "start": 16.24,
+    "end": 16.88
+  },
+  {
+    "text": "generales",
+    "start": 17,
+    "end": 17.52
+  },
+  {
+    "text": "hablan",
+    "start": 17.6,
+    "end": 17.84
+  },
+  {
+    "text": "de",
+    "start": 17.92,
+    "end": 17.96
+  },
+  {
+    "text": "unos",
+    "start": 18,
+    "end": 18.32
+  },
+  {
+    "text": "ciento",
+    "start": 18.4,
+    "end": 18.64
+  },
+  {
+    "text": "cincuenta",
+    "start": 18.72,
+    "end": 19.12
+  },
+  {
+    "text": "minutos",
+    "start": 19.2,
+    "end": 19.6
+  },
+  {
+    "text": "de",
+    "start": 19.627,
+    "end": 19.653
+  },
+  {
+    "text": "actividad",
+    "start": 19.68,
+    "end": 20.16
+  },
+  {
+    "text": "moderada",
+    "start": 20.24,
+    "end": 20.72
+  },
+  {
+    "text": "a",
+    "start": 20.76,
+    "end": 20.8
+  },
+  {
+    "text": "la",
+    "start": 20.84,
+    "end": 20.88
+  },
+  {
+    "text": "semana,",
+    "start": 20.96,
+    "end": 21.68
+  },
+  {
+    "text": "como",
+    "start": 21.76,
+    "end": 22
+  },
+  {
+    "text": "caminar",
+    "start": 22.16,
+    "end": 22.48
+  },
+  {
+    "text": "a",
+    "start": 22.52,
+    "end": 22.56
+  },
+  {
+    "text": "paso",
+    "start": 22.64,
+    "end": 22.8
+  },
+  {
+    "text": "ligero.",
+    "start": 22.88,
+    "end": 23.92
+  },
+  {
+    "text": "Un",
+    "start": 23.96,
+    "end": 24
+  },
+  {
+    "text": "hábito",
+    "start": 24.08,
+    "end": 24.48
+  },
+  {
+    "text": "muy",
+    "start": 24.52,
+    "end": 24.64
+  },
+  {
+    "text": "sencillo",
+    "start": 24.72,
+    "end": 25.36
+  },
+  {
+    "text": "es",
+    "start": 25.44,
+    "end": 25.52
+  },
+  {
+    "text": "dar",
+    "start": 25.6,
+    "end": 25.68
+  },
+  {
+    "text": "un",
+    "start": 25.72,
+    "end": 25.76
+  },
+  {
+    "text": "paseo",
+    "start": 25.84,
+    "end": 26.16
+  },
+  {
+    "text": "corto",
+    "start": 26.2,
+    "end": 26.56
+  },
+  {
+    "text": "de",
+    "start": 26.64,
+    "end": 26.72
+  },
+  {
+    "text": "diez",
+    "start": 26.84,
+    "end": 27.04
+  },
+  {
+    "text": "o",
+    "start": 27.2,
+    "end": 27.36
+  },
+  {
+    "text": "quince",
+    "start": 27.4,
+    "end": 27.6
+  },
+  {
+    "text": "minutos",
+    "start": 27.68,
+    "end": 28.08
+  },
+  {
+    "text": "después",
+    "start": 28.16,
+    "end": 28.48
+  },
+  {
+    "text": "de",
+    "start": 28.52,
+    "end": 28.56
+  },
+  {
+    "text": "comer:",
+    "start": 28.64,
+    "end": 29.44
+  },
+  {
+    "text": "puede",
+    "start": 29.493,
+    "end": 29.6
+  },
+  {
+    "text": "ayudar",
+    "start": 29.68,
+    "end": 29.92
+  },
+  {
+    "text": "a",
+    "start": 30,
+    "end": 30.04
+  },
+  {
+    "text": "reducir",
+    "start": 30.08,
+    "end": 30.48
+  },
+  {
+    "text": "la",
+    "start": 30.52,
+    "end": 30.56
+  },
+  {
+    "text": "sensación",
+    "start": 30.64,
+    "end": 31.04
+  },
+  {
+    "text": "de",
+    "start": 31.12,
+    "end": 31.16
+  },
+  {
+    "text": "pesadez.",
+    "start": 31.2,
+    "end": 32.32
+  },
+  {
+    "text": "Y",
+    "start": 32.44,
+    "end": 32.56
+  },
+  {
+    "text": "si",
+    "start": 32.64,
+    "end": 32.72
+  },
+  {
+    "text": "pasas",
+    "start": 32.8,
+    "end": 33.12
+  },
+  {
+    "text": "muchas",
+    "start": 33.2,
+    "end": 33.52
+  },
+  {
+    "text": "horas",
+    "start": 33.6,
+    "end": 33.76
+  },
+  {
+    "text": "sentado,",
+    "start": 33.88,
+    "end": 34.56
+  },
+  {
+    "text": "levántate",
+    "start": 34.68,
+    "end": 35.2
+  },
+  {
+    "text": "cada",
+    "start": 35.28,
+    "end": 35.52
+  },
+  {
+    "text": "hora,",
+    "start": 35.6,
+    "end": 36.08
+  },
+  {
+    "text": "estírate",
+    "start": 36.2,
+    "end": 36.72
+  },
+  {
+    "text": "y",
+    "start": 36.88,
+    "end": 36.96
+  },
+  {
+    "text": "camina",
+    "start": 37.04,
+    "end": 37.36
+  },
+  {
+    "text": "un",
+    "start": 37.44,
+    "end": 37.52
+  },
+  {
+    "text": "poco.",
+    "start": 37.56,
+    "end": 38.56
+  },
+  {
+    "text": "Más",
+    "start": 38.613,
+    "end": 38.72
+  },
+  {
+    "text": "ideas:",
+    "start": 38.8,
+    "end": 39.76
+  },
+  {
+    "text": "sube",
+    "start": 39.84,
+    "end": 40
+  },
+  {
+    "text": "por",
+    "start": 40.08,
+    "end": 40.16
+  },
+  {
+    "text": "las",
+    "start": 40.24,
+    "end": 40.32
+  },
+  {
+    "text": "escaleras",
+    "start": 40.4,
+    "end": 40.88
+  },
+  {
+    "text": "en",
+    "start": 40.96,
+    "end": 41.04
+  },
+  {
+    "text": "lugar",
+    "start": 41.12,
+    "end": 41.28
+  },
+  {
+    "text": "de",
+    "start": 41.32,
+    "end": 41.36
+  },
+  {
+    "text": "usar",
+    "start": 41.44,
+    "end": 41.6
+  },
+  {
+    "text": "el",
+    "start": 41.68,
+    "end": 41.72
+  },
+  {
+    "text": "ascensor,",
+    "start": 41.76,
+    "end": 42.72
+  },
+  {
+    "text": "bájate",
+    "start": 42.8,
+    "end": 43.12
+  },
+  {
+    "text": "una",
+    "start": 43.2,
+    "end": 43.36
+  },
+  {
+    "text": "parada",
+    "start": 43.44,
+    "end": 43.76
+  },
+  {
+    "text": "antes",
+    "start": 43.92,
+    "end": 44.08
+  },
+  {
+    "text": "del",
+    "start": 44.12,
+    "end": 44.16
+  },
+  {
+    "text": "autobús",
+    "start": 44.24,
+    "end": 44.72
+  },
+  {
+    "text": "o",
+    "start": 44.88,
+    "end": 45.04
+  },
+  {
+    "text": "haz",
+    "start": 45.2,
+    "end": 45.36
+  },
+  {
+    "text": "una",
+    "start": 45.44,
+    "end": 45.52
+  },
+  {
+    "text": "pequeña",
+    "start": 45.6,
+    "end": 46
+  },
+  {
+    "text": "rutina",
+    "start": 46.08,
+    "end": 46.4
+  },
+  {
+    "text": "de",
+    "start": 46.44,
+    "end": 46.48
+  },
+  {
+    "text": "estiramientos",
+    "start": 46.56,
+    "end": 47.12
+  },
+  {
+    "text": "por",
+    "start": 47.2,
+    "end": 47.28
+  },
+  {
+    "text": "la",
+    "start": 47.36,
+    "end": 47.44
+  },
+  {
+    "text": "mañana.",
+    "start": 47.52,
+    "end": 47.92
+  },
+  {
+    "text": "El",
+    "start": 48.48,
+    "end": 48.56
+  },
+  {
+    "text": "yoga",
+    "start": 48.64,
+    "end": 49.04
+  },
+  {
+    "text": "o",
+    "start": 49.12,
+    "end": 49.2
+  },
+  {
+    "text": "los",
+    "start": 49.28,
+    "end": 49.36
+  },
+  {
+    "text": "estiramientos",
+    "start": 49.44,
+    "end": 50
+  },
+  {
+    "text": "suaves",
+    "start": 50.08,
+    "end": 50.48
+  },
+  {
+    "text": "también",
+    "start": 50.8,
+    "end": 51.2
+  },
+  {
+    "text": "pueden",
+    "start": 51.28,
+    "end": 51.52
+  },
+  {
+    "text": "ayudarte",
+    "start": 51.6,
+    "end": 52
+  },
+  {
+    "text": "a",
+    "start": 52.027,
+    "end": 52.053
+  },
+  {
+    "text": "relajarte,",
+    "start": 52.08,
+    "end": 53.04
+  },
+  {
+    "text": "y",
+    "start": 53.08,
+    "end": 53.12
+  },
+  {
+    "text": "eso,",
+    "start": 53.2,
+    "end": 53.68
+  },
+  {
+    "text": "como",
+    "start": 53.76,
+    "end": 53.84
+  },
+  {
+    "text": "verás",
+    "start": 53.92,
+    "end": 54.16
+  },
+  {
+    "text": "en",
+    "start": 54.2,
+    "end": 54.24
+  },
+  {
+    "text": "el",
+    "start": 54.28,
+    "end": 54.32
+  },
+  {
+    "text": "siguiente",
+    "start": 54.4,
+    "end": 54.72
+  },
+  {
+    "text": "hábito,",
+    "start": 54.8,
+    "end": 55.44
+  },
+  {
+    "text": "también",
+    "start": 55.48,
+    "end": 55.92
+  },
+  {
+    "text": "influye",
+    "start": 56,
+    "end": 56.32
+  },
+  {
+    "text": "en",
+    "start": 56.4,
+    "end": 56.44
+  },
+  {
+    "text": "tu",
+    "start": 56.48,
+    "end": 56.56
+  },
+  {
+    "text": "intestino.",
+    "start": 56.64,
+    "end": 57.44
+  }
+]

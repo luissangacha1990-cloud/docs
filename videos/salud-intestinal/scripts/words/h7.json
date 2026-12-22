@@ -1,0 +1,732 @@
+[
+  {
+    "text": "Hábito",
+    "start": 0,
+    "end": 0.4
+  },
+  {
+    "text": "número",
+    "start": 0.56,
+    "end": 0.88
+  },
+  {
+    "text": "siete,",
+    "start": 0.96,
+    "end": 1.6
+  },
+  {
+    "text": "el",
+    "start": 1.68,
+    "end": 1.76
+  },
+  {
+    "text": "que",
+    "start": 1.84,
+    "end": 1.92
+  },
+  {
+    "text": "más",
+    "start": 2.08,
+    "end": 2.32
+  },
+  {
+    "text": "gente",
+    "start": 2.4,
+    "end": 2.64
+  },
+  {
+    "text": "pasa",
+    "start": 2.8,
+    "end": 2.96
+  },
+  {
+    "text": "por",
+    "start": 3.04,
+    "end": 3.12
+  },
+  {
+    "text": "alto:",
+    "start": 3.2,
+    "end": 4
+  },
+  {
+    "text": "dormir",
+    "start": 4.08,
+    "end": 4.4
+  },
+  {
+    "text": "bien",
+    "start": 4.56,
+    "end": 4.8
+  },
+  {
+    "text": "y",
+    "start": 4.96,
+    "end": 5.04
+  },
+  {
+    "text": "mantener",
+    "start": 5.12,
+    "end": 5.6
+  },
+  {
+    "text": "rutinas.",
+    "start": 5.72,
+    "end": 6.52
+  },
+  {
+    "text": "Tu",
+    "start": 6.8,
+    "end": 6.88
+  },
+  {
+    "text": "intestino",
+    "start": 6.96,
+    "end": 7.44
+  },
+  {
+    "text": "también",
+    "start": 7.52,
+    "end": 8
+  },
+  {
+    "text": "tiene",
+    "start": 8.08,
+    "end": 8.24
+  },
+  {
+    "text": "un",
+    "start": 8.28,
+    "end": 8.32
+  },
+  {
+    "text": "reloj.",
+    "start": 8.4,
+    "end": 9.04
+  },
+  {
+    "text": "Las",
+    "start": 9.28,
+    "end": 9.36
+  },
+  {
+    "text": "bacterias",
+    "start": 9.44,
+    "end": 9.84
+  },
+  {
+    "text": "intestinales",
+    "start": 9.92,
+    "end": 10.64
+  },
+  {
+    "text": "y",
+    "start": 10.72,
+    "end": 10.76
+  },
+  {
+    "text": "el",
+    "start": 10.8,
+    "end": 10.88
+  },
+  {
+    "text": "propio",
+    "start": 10.96,
+    "end": 11.28
+  },
+  {
+    "text": "sistema",
+    "start": 11.32,
+    "end": 11.68
+  },
+  {
+    "text": "digestivo",
+    "start": 11.84,
+    "end": 12.24
+  },
+  {
+    "text": "siguen",
+    "start": 12.48,
+    "end": 12.8
+  },
+  {
+    "text": "ritmos",
+    "start": 12.88,
+    "end": 13.2
+  },
+  {
+    "text": "diarios,",
+    "start": 13.28,
+    "end": 14.16
+  },
+  {
+    "text": "que",
+    "start": 14.2,
+    "end": 14.24
+  },
+  {
+    "text": "se",
+    "start": 14.32,
+    "end": 14.4
+  },
+  {
+    "text": "alteran",
+    "start": 14.56,
+    "end": 14.8
+  },
+  {
+    "text": "cuando",
+    "start": 14.88,
+    "end": 15.12
+  },
+  {
+    "text": "dormimos",
+    "start": 15.16,
+    "end": 15.6
+  },
+  {
+    "text": "poco",
+    "start": 15.68,
+    "end": 16.08
+  },
+  {
+    "text": "o",
+    "start": 16.24,
+    "end": 16.32
+  },
+  {
+    "text": "con",
+    "start": 16.4,
+    "end": 16.56
+  },
+  {
+    "text": "horarios",
+    "start": 16.64,
+    "end": 17.04
+  },
+  {
+    "text": "muy",
+    "start": 17.2,
+    "end": 17.36
+  },
+  {
+    "text": "irregulares.",
+    "start": 17.44,
+    "end": 18.16
+  },
+  {
+    "text": "Dormir",
+    "start": 18.8,
+    "end": 19.04
+  },
+  {
+    "text": "poco",
+    "start": 19.2,
+    "end": 19.44
+  },
+  {
+    "text": "se",
+    "start": 19.52,
+    "end": 19.6
+  },
+  {
+    "text": "ha",
+    "start": 19.64,
+    "end": 19.68
+  },
+  {
+    "text": "relacionado",
+    "start": 19.76,
+    "end": 20.24
+  },
+  {
+    "text": "con",
+    "start": 20.32,
+    "end": 20.48
+  },
+  {
+    "text": "peores",
+    "start": 20.56,
+    "end": 20.96
+  },
+  {
+    "text": "elecciones",
+    "start": 21.04,
+    "end": 21.44
+  },
+  {
+    "text": "de",
+    "start": 21.48,
+    "end": 21.52
+  },
+  {
+    "text": "comida",
+    "start": 21.6,
+    "end": 22
+  },
+  {
+    "text": "y,",
+    "start": 22.32,
+    "end": 22.56
+  },
+  {
+    "text": "en",
+    "start": 22.6,
+    "end": 22.64
+  },
+  {
+    "text": "algunas",
+    "start": 22.72,
+    "end": 23.04
+  },
+  {
+    "text": "personas,",
+    "start": 23.12,
+    "end": 23.76
+  },
+  {
+    "text": "con",
+    "start": 23.84,
+    "end": 23.92
+  },
+  {
+    "text": "más",
+    "start": 24.08,
+    "end": 24.24
+  },
+  {
+    "text": "molestias",
+    "start": 24.32,
+    "end": 24.72
+  },
+  {
+    "text": "digestivas.",
+    "start": 24.8,
+    "end": 25.52
+  },
+  {
+    "text": "La",
+    "start": 26.16,
+    "end": 26.24
+  },
+  {
+    "text": "mayoría",
+    "start": 26.32,
+    "end": 26.56
+  },
+  {
+    "text": "de",
+    "start": 26.64,
+    "end": 26.68
+  },
+  {
+    "text": "los",
+    "start": 26.72,
+    "end": 26.8
+  },
+  {
+    "text": "adultos",
+    "start": 26.88,
+    "end": 27.28
+  },
+  {
+    "text": "necesita",
+    "start": 27.36,
+    "end": 27.84
+  },
+  {
+    "text": "entre",
+    "start": 28,
+    "end": 28.24
+  },
+  {
+    "text": "siete",
+    "start": 28.4,
+    "end": 28.8
+  },
+  {
+    "text": "y",
+    "start": 28.96,
+    "end": 29.04
+  },
+  {
+    "text": "nueve",
+    "start": 29.12,
+    "end": 29.36
+  },
+  {
+    "text": "horas",
+    "start": 29.44,
+    "end": 29.68
+  },
+  {
+    "text": "de",
+    "start": 29.72,
+    "end": 29.76
+  },
+  {
+    "text": "sueño.",
+    "start": 29.84,
+    "end": 30.24
+  },
+  {
+    "text": "Intenta",
+    "start": 30.8,
+    "end": 31.16
+  },
+  {
+    "text": "acostarte",
+    "start": 31.2,
+    "end": 31.84
+  },
+  {
+    "text": "y",
+    "start": 31.88,
+    "end": 31.92
+  },
+  {
+    "text": "levantarte",
+    "start": 32.08,
+    "end": 32.48
+  },
+  {
+    "text": "a",
+    "start": 32.56,
+    "end": 32.6
+  },
+  {
+    "text": "horas",
+    "start": 32.64,
+    "end": 32.8
+  },
+  {
+    "text": "parecidas,",
+    "start": 32.88,
+    "end": 33.84
+  },
+  {
+    "text": "y",
+    "start": 33.88,
+    "end": 33.92
+  },
+  {
+    "text": "deja",
+    "start": 34,
+    "end": 34.24
+  },
+  {
+    "text": "dos",
+    "start": 34.32,
+    "end": 34.56
+  },
+  {
+    "text": "o",
+    "start": 34.72,
+    "end": 34.8
+  },
+  {
+    "text": "tres",
+    "start": 34.88,
+    "end": 35.04
+  },
+  {
+    "text": "horas",
+    "start": 35.12,
+    "end": 35.36
+  },
+  {
+    "text": "entre",
+    "start": 35.44,
+    "end": 35.68
+  },
+  {
+    "text": "la",
+    "start": 35.76,
+    "end": 35.84
+  },
+  {
+    "text": "cena",
+    "start": 35.92,
+    "end": 36.24
+  },
+  {
+    "text": "y",
+    "start": 36.4,
+    "end": 36.44
+  },
+  {
+    "text": "la",
+    "start": 36.48,
+    "end": 36.56
+  },
+  {
+    "text": "cama,",
+    "start": 36.64,
+    "end": 37.28
+  },
+  {
+    "text": "sobre",
+    "start": 37.32,
+    "end": 37.52
+  },
+  {
+    "text": "todo",
+    "start": 37.68,
+    "end": 37.92
+  },
+  {
+    "text": "si",
+    "start": 38,
+    "end": 38.08
+  },
+  {
+    "text": "tienes",
+    "start": 38.12,
+    "end": 38.32
+  },
+  {
+    "text": "reflujo.",
+    "start": 38.4,
+    "end": 38.88
+  },
+  {
+    "text": "La",
+    "start": 39.44,
+    "end": 39.52
+  },
+  {
+    "text": "regularidad",
+    "start": 39.72,
+    "end": 40.24
+  },
+  {
+    "text": "también",
+    "start": 40.32,
+    "end": 40.64
+  },
+  {
+    "text": "vale",
+    "start": 40.72,
+    "end": 40.88
+  },
+  {
+    "text": "para",
+    "start": 40.96,
+    "end": 41.04
+  },
+  {
+    "text": "el",
+    "start": 41.12,
+    "end": 41.16
+  },
+  {
+    "text": "baño:",
+    "start": 41.2,
+    "end": 41.92
+  },
+  {
+    "text": "muchas",
+    "start": 42,
+    "end": 42.16
+  },
+  {
+    "text": "personas",
+    "start": 42.24,
+    "end": 42.72
+  },
+  {
+    "text": "tienen",
+    "start": 42.76,
+    "end": 43.04
+  },
+  {
+    "text": "más",
+    "start": 43.12,
+    "end": 43.28
+  },
+  {
+    "text": "facilidad",
+    "start": 43.36,
+    "end": 43.84
+  },
+  {
+    "text": "por",
+    "start": 43.92,
+    "end": 44
+  },
+  {
+    "text": "la",
+    "start": 44.04,
+    "end": 44.08
+  },
+  {
+    "text": "mañana,",
+    "start": 44.16,
+    "end": 44.64
+  },
+  {
+    "text": "después",
+    "start": 44.72,
+    "end": 44.96
+  },
+  {
+    "text": "del",
+    "start": 45,
+    "end": 45.04
+  },
+  {
+    "text": "desayuno.",
+    "start": 45.12,
+    "end": 45.68
+  },
+  {
+    "text": "No",
+    "start": 46.24,
+    "end": 46.4
+  },
+  {
+    "text": "ignores",
+    "start": 46.52,
+    "end": 46.88
+  },
+  {
+    "text": "las",
+    "start": 46.96,
+    "end": 47.04
+  },
+  {
+    "text": "ganas",
+    "start": 47.08,
+    "end": 47.28
+  },
+  {
+    "text": "de",
+    "start": 47.36,
+    "end": 47.4
+  },
+  {
+    "text": "ir,",
+    "start": 47.44,
+    "end": 47.84
+  },
+  {
+    "text": "y",
+    "start": 47.88,
+    "end": 47.92
+  },
+  {
+    "text": "date",
+    "start": 48.04,
+    "end": 48.16
+  },
+  {
+    "text": "tiempo,",
+    "start": 48.24,
+    "end": 48.88
+  },
+  {
+    "text": "sin",
+    "start": 48.96,
+    "end": 49.04
+  },
+  {
+    "text": "prisas.",
+    "start": 49.12,
+    "end": 49.84
+  },
+  {
+    "text": "Y",
+    "start": 50.08,
+    "end": 50.12
+  },
+  {
+    "text": "gestiona",
+    "start": 50.16,
+    "end": 50.72
+  },
+  {
+    "text": "el",
+    "start": 50.8,
+    "end": 50.88
+  },
+  {
+    "text": "estrés:",
+    "start": 51.04,
+    "end": 51.84
+  },
+  {
+    "text": "el",
+    "start": 51.88,
+    "end": 51.92
+  },
+  {
+    "text": "intestino",
+    "start": 52,
+    "end": 52.48
+  },
+  {
+    "text": "y",
+    "start": 52.56,
+    "end": 52.6
+  },
+  {
+    "text": "el",
+    "start": 52.64,
+    "end": 52.68
+  },
+  {
+    "text": "cerebro",
+    "start": 52.72,
+    "end": 53.12
+  },
+  {
+    "text": "están",
+    "start": 53.2,
+    "end": 53.52
+  },
+  {
+    "text": "conectados,",
+    "start": 53.6,
+    "end": 54.56
+  },
+  {
+    "text": "y",
+    "start": 54.6,
+    "end": 54.64
+  },
+  {
+    "text": "el",
+    "start": 54.72,
+    "end": 54.76
+  },
+  {
+    "text": "estrés",
+    "start": 54.8,
+    "end": 55.28
+  },
+  {
+    "text": "puede",
+    "start": 55.32,
+    "end": 55.44
+  },
+  {
+    "text": "empeorar",
+    "start": 55.52,
+    "end": 56
+  },
+  {
+    "text": "los",
+    "start": 56.08,
+    "end": 56.16
+  },
+  {
+    "text": "síntomas",
+    "start": 56.24,
+    "end": 56.56
+  },
+  {
+    "text": "digestivos.",
+    "start": 56.64,
+    "end": 57.6
+  }
+]
