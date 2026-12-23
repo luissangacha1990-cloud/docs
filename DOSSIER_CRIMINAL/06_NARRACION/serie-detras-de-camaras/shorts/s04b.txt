@@ -1,0 +1,5 @@
+Tengo que mostrar una cabina telefónica en una carretera, de noche, en 1998.
+Versión uno: "cabina de noche, estilo crimen". La IA rellena los huecos con su idea de "crimen".
+Versión dos: tipo de plano, lugar, época, luz, paleta, estilo y movimiento. Mucho más precisa. Pero no dice nada de personas, y la IA puede añadir una con la cara visible.
+Versión tres: añado "sin personas visibles, sin texto, sin rostros reconocibles". Lo que no escribes, la IA lo decide por ti.
+El prompt completo, en el vídeo del canal.

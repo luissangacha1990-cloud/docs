@@ -5,7 +5,7 @@
 | 01 | `ep01_locucion.txt` | `ep01_locucion_damian.mp3` | Damián – Deep, Rich & Resonant (`BPwS5yO6aXvwg8auqNwS`), español neutro | ElevenLabs eleven_v4 | 5:45 | 2.715 créditos (~0,54 USD) | 2026-12-21 |
 | 02 | `ep02_locucion.txt` | `ep02_locucion_damian.mp3` | Damián – Deep, Rich & Resonant (`BPwS5yO6aXvwg8auqNwS`), español neutro | ElevenLabs eleven_v4 | 5:22 | 2.473 créditos (~0,49 USD) | 2026-12-21 |
 | 03 | `ep03_locucion.txt` | `ep03_locucion_damian.mp3` | Damián – Deep, Rich & Resonant (`BPwS5yO6aXvwg8auqNwS`), español neutro | ElevenLabs eleven_v4 | 4:54 | 2.293 créditos (~0,46 USD) | 2026-12-21 |
-| 04 | `ep04_locucion.txt` | ⏳ pendiente | Damián (`BPwS5yO6aXvwg8auqNwS`) | ElevenLabs eleven_v4 | ~5:00 | ~2.200 créditos estimados | Bloqueado: sin créditos (22-12-2026) |
+| 04 | `ep04_locucion.txt` | `ep04_locucion_kokoro_alex.mp3` | Kokoro em_alex (local, gratis), espeak `es` | kokoro-onnx v1.0 int8 | 4:15 | 0 | 2026-12-23 |
 
 Flujo en ElevenLabs: `t0IoyiLJKn2lxysJXsUr` (generaciones: EP01 `sue3hzyNlYTRuZteHdZc`, EP02 `BNr6MoMPO40luhZiwURc`, EP03 `uauEYqQEnjmjr3BqwcGh`).
 
@@ -19,3 +19,24 @@ Flujo en ElevenLabs: `t0IoyiLJKn2lxysJXsUr` (generaciones: EP01 `sue3hzyNlYTRuZt
 
 ## Montaje
 Los tiempos de los bloques de cada guion están calculados a 150 palabras/min. Las locuciones reales duran algo distinto (EP01 5:45, EP02 5:22, EP03 4:54): ajusta los cortes al audio, no a los tiempos estimados.
+
+
+## Cambio de voz (23-12-2026)
+ElevenLabs no tiene créditos hasta el 11 de enero, así que el EP04 y los Shorts se generaron con **Kokoro ONNX, voz `em_alex`**, en local y gratis.
+- El EP04 y los Shorts **no suenan como Damián** (EP01 a EP03). Para una serie coherente, conviene regenerarlos con Damián cuando vuelvan los créditos, o rehacer todo con em_alex.
+- `lang='es'` usa la pronunciación de España (con "z" y "c" como θ). Damián es español latino neutro. Para acercarse, se puede regenerar con `lang='es-419'`.
+- Modelo: `kokoro-v1.0.int8.onnx` + `voices-v1.0.bin` (releases de thewh1teagle/kokoro-onnx).
+
+### Shorts (`shorts/`)
+| Short | Texto | Audio | Duración |
+|---|---|---|---|
+| S01A | `s01a.txt` | `s01a_kokoro_alex.mp3` | 0:43 |
+| S01B | `s01b.txt` | `s01b_kokoro_alex.mp3` | 0:22 |
+| S02A | `s02a.txt` | `s02a_kokoro_alex.mp3` | 0:30 |
+| S02B | `s02b.txt` | `s02b_kokoro_alex.mp3` | 0:43 |
+| S03A | `s03a.txt` | `s03a_kokoro_alex.mp3` | 0:31 |
+| S03B | `s03b.txt` | `s03b_kokoro_alex.mp3` | 0:20 |
+| S04A | `s04a.txt` | `s04a_kokoro_alex.mp3` | 0:31 |
+| S04B | `s04b.txt` | `s04b_kokoro_alex.mp3` | 0:33 |
+
+S05A y S05B no se generan hasta tener los `[DATO REAL]` del EP05.
