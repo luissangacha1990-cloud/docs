@@ -5,7 +5,7 @@
 | 01 | `ep01_locucion.txt` | `ep01_locucion_damian.mp3` | Damián – Deep, Rich & Resonant (`BPwS5yO6aXvwg8auqNwS`), español neutro | ElevenLabs eleven_v4 | 5:45 | 2.715 créditos (~0,54 USD) | 2026-12-21 |
 | 02 | `ep02_locucion.txt` | `ep02_locucion_damian.mp3` | Damián – Deep, Rich & Resonant (`BPwS5yO6aXvwg8auqNwS`), español neutro | ElevenLabs eleven_v4 | 5:22 | 2.473 créditos (~0,49 USD) | 2026-12-21 |
 | 03 | `ep03_locucion.txt` | `ep03_locucion_damian.mp3` | Damián – Deep, Rich & Resonant (`BPwS5yO6aXvwg8auqNwS`), español neutro | ElevenLabs eleven_v4 | 4:54 | 2.293 créditos (~0,46 USD) | 2026-12-21 |
-| 04 | `ep04_locucion.txt` | `ep04_locucion_kokoro_alex.mp3` | Kokoro em_alex (local, gratis), espeak `es` | kokoro-onnx v1.0 int8 | 4:15 | 0 | 2026-12-23 |
+| 04 | `ep04_locucion.txt` | `ep04_locucion_kokoro_alex.mp3` | Kokoro em_alex (local, gratis), `lang='es-419'` (latino neutro) | kokoro-onnx v1.0 int8 | 4:15 | 0 | 2026-12-23 |
 
 Flujo en ElevenLabs: `t0IoyiLJKn2lxysJXsUr` (generaciones: EP01 `sue3hzyNlYTRuZteHdZc`, EP02 `BNr6MoMPO40luhZiwURc`, EP03 `uauEYqQEnjmjr3BqwcGh`).
 
@@ -22,9 +22,10 @@ Los tiempos de los bloques de cada guion están calculados a 150 palabras/min. L
 
 
 ## Cambio de voz (23-12-2026)
-ElevenLabs no tiene créditos hasta el 11 de enero, así que el EP04 y los Shorts se generaron con **Kokoro ONNX, voz `em_alex`**, en local y gratis.
-- El EP04 y los Shorts **no suenan como Damián** (EP01 a EP03). Para una serie coherente, conviene regenerarlos con Damián cuando vuelvan los créditos, o rehacer todo con em_alex.
-- `lang='es'` usa la pronunciación de España (con "z" y "c" como θ). Damián es español latino neutro. Para acercarse, se puede regenerar con `lang='es-419'`.
+Norma de la serie: **voz en español latino neutro en todo**.
+- Voz definitiva: **Edge TTS `es-US-AlonsoNeural`**, en cuanto se permita `speech.platform.bing.com` en Network access del entorno.
+- Mientras tanto (ElevenLabs sin créditos hasta el 11 de enero): **Kokoro ONNX, voz `em_alex`, `lang='es-419'`**. Nunca `lang='es'`, que pronuncia con acento de España (θ). Comprobado: "cinco cerezas" sale como `sˈinko seɾˈesas`.
+- El EP04 y los Shorts no suenan como Damián (EP01 a EP03).
 - Modelo: `kokoro-v1.0.int8.onnx` + `voices-v1.0.bin` (releases de thewh1teagle/kokoro-onnx).
 
 ### Shorts (`shorts/`)
