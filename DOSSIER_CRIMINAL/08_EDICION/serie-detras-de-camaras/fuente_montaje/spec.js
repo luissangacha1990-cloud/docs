@@ -1,0 +1,67 @@
+// Planos por bloque. Cada bloque: lista de escenas [tipo, params, peso]
+const SRC_MON='support.google.com/youtube/answer/1311392';
+module.exports={
+1:[
+ [['stamp',{text:'DESMONETIZADO',sub:'NO ES LA IA'}]],
+ [['quote',{label:'Centro de ayuda de YouTube · consultado el 22-12-2026',text:'“If you have videos that violate our guidelines […], monetization may be removed from your entire channel.”',hl:['your entire channel'],sub:'Si tus vídeos incumplen las normas, pueden retirarte la monetización del canal entero.',src:SRC_MON,size:36},1.2],['pages',{caption:'NORMAS DE MONETIZACIÓN DE YOUTUBE'},1]],
+ [['rotulo',{num:'01',title:'LA PLANTILLA'},0.55],['image',{src:'assets/help_renombre.png',caption:'15 de julio de 2025: “contenido repetitivo” pasa a llamarse “contenido inauténtico”',origin:'30% 60%'},1.1],['typewriter',{title:'CONTENIDO INAUTÉNTICO',text:'Contenido producido en masa o repetitivo, que parece hecho con una plantilla, con poca o ninguna variación entre vídeos.',hl:['plantilla','poca o ninguna variación'],src:'YouTube Help · políticas de monetización de canales'},1.4]],
+ [['grid9',{names:['GARCÍA','LÓPEZ','RUIZ','MARTÍN','SANZ','VIDAL']}]],
+ [['redact',{name:'Apellido-1998'},1.1],['compare2',{a:'Una noche fría, alguien llamó a la puerta.',aTag:'Vale para mil casos',b:'A las 23:40, el teléfono de la víctima se conectó a una antena que no cuadra con la versión del acusado.',bTag:'Solo vale para uno'},1]],
+ [['rotulo',{num:'02',title:'EL MORBO'},0.45],['folders',{labels:['PLANTILLA','MORBO','VÍCTIMAS'],light:1},0.8],['quote',{label:'Julio de 2026 · nueva categoría',text:'Contenido insatisfactorio o perturbador',hl:['insatisfactorio o perturbador'],sub:'“…appears designed to shock or surprise viewers for the sole purpose of getting views.”',src:'YouTube Help · Unsatisfying or Off-putting Content',size:50},1.2]],
+ [['sketches',{items:['Recreación con sangre','Grito añadido','Cara de la víctima + cuchillo']},1.2],['quote',{label:'Directrices para anunciantes',text:'Contenido centrado en sangre, violencia o heridas, sin otro contexto:',sub:'no apto para anuncios.',hl:['sangre, violencia o heridas'],hl2:['no apto para anuncios.'],src:'support.google.com/youtube/answer/6162278'},1]],
+ [['split',{left:'La autopsia determinó tres heridas.',right:'NO SE MUESTRA'},1.3],['formula',{parts:[['SI UN PLANO NO APORTA',0],['INFORMACIÓN',1],['SOBRE EL CASO, SOBRA',0]],size:52,top:250},0.8]],
+ [['cards',{title:'EN DOSSIER CRIMINAL, NUNCA',items:['CADÁVERES','SANGRE','DETALLES GRÁFICOS'],mode:'strike'},1.2],['checklist',{},1]],
+ [['rotulo',{num:'03',title:'LAS VÍCTIMAS'},0.5],['silhouette',{},0.8],['quote',{label:'Normas de acoso de YouTube · desde enero de 2024',text:'Prohibido simular de forma realista a personas fallecidas o víctimas describiendo su muerte o la violencia que sufrieron.',hl:['describiendo su muerte'],sub:'No se quitan los anuncios: se retira el vídeo. Si reincides, strikes.',src:'support.google.com/youtube/answer/2802268',size:36},1.3]],
+ [['bigfact',{kicker:'2023',text:'Niños asesinados, recreados con IA, contando en primera persona cómo murieron.',sub:'Algunos vídeos superaron los dos millones de visualizaciones.',src:'Rolling Stone · Kotaku · OCDE (AI Incidents)'},1.2],['stamp',{text:'TESTIMONIO INVENTADO',strike:true,size:52,lines:['TESTIMONIO: ██████','DECLARANTE: ninguno','FUENTE: no existe']},1]],
+ [['checkbox',{},1.2],['quote',{label:'Ayuda de YouTube · contenido alterado o sintético',text:'Declararlo no limita la audiencia ni la posibilidad de monetizar el vídeo.',hl:['no limita'],src:'support.google.com/youtube/answer/14328491'},1]],
+ [['quote',{label:'Si no lo declaras',text:'YouTube puede añadir la etiqueta por su cuenta si cree que el contenido puede confundir.',hl:['por su cuenta'],src:'support.google.com/youtube/answer/14328491'},0.9],['scene',{kind:'booth',caption:'Todas nuestras recreaciones llevan el rótulo y no imitan el rostro de nadie real'},1.2]],
+ [['folders',{labels:['PLANTILLA','MORBO','VÍCTIMAS'],lightAll:true},1],['folders',{labels:['PLANTILLA','MORBO','VÍCTIMAS'],stack:true,motto:true},1]],
+ [['tape',{word:'ASESINO'}]]
+],
+2:[
+ [['headline',{word:'ASESINO'}]],
+ [['typewriter',{title:'DECLARACIÓN UNIVERSAL DE DERECHOS HUMANOS · ART. 11',text:'Toda persona acusada de delito tiene derecho a que se presuma su inocencia mientras no se pruebe su culpabilidad, conforme a la ley y en juicio público.',hl:['mientras no se pruebe'],src:'Naciones Unidas, 1948'}]],
+ [['formula',{parts:[['“MIENTRAS',0],['NO SE PRUEBE',1],['”',0]],size:64},0.6],['timeline',{steps:['DETENCIÓN','ACUSACIÓN','JUICIO','SENTENCIA','RECURSO'],stop:0,note:'Una detención no prueba nada. Ni siquiera una acusación.'},1.2]],
+ [['stairs',{title:'LA ESCALERA DE PALABRAS',steps:['INVESTIGADO','ACUSADO','CONDENADO EN 1ª INSTANCIA','CONDENADO'],notes:['antes "imputado" (LO 13/2015)','"encausado" en la ley española','cabe recurso','sentencia firme'],at:[0.08,0.3,0.55,0.66]},1.4],['compare2',{a:'El asesino.',aTag:'Una etiqueta para siempre',b:'Condenado por asesinato.',bTag:'Lo que decidió un tribunal'},0.7]],
+ [['fakethumb',{}]],
+ [['scene',{kind:'park',caption:'Atlanta, Juegos Olímpicos de 1996 · Centennial Olympic Park'},1.3],['bigfact',{kicker:'2 muertos',text:'y más de cien heridos.',sub:'Richard Jewell había encontrado la mochila y ayudó a alejar a la gente. Días después, la prensa publica que el FBI lo investiga.',src:'Fuente: History.com · caso Richard Jewell'},1]],
+ [['crumple',{src:'Recreación: sin cabeceras reales'},1.2],['bigfact',{kicker:'2005',text:'Eric Rudolph se declara culpable del atentado.',sub:'A Richard Jewell nunca lo acusaron formalmente.',src:'ABA Journal · 13 de abril de 2005'},1]],
+ [['search',{query:'Nombre Apellido Ficticio',title:'EL ASESINO DEL PARQUE: toda la verdad',date:'hace 5 años'}]],
+ [['typewriter',{title:'CÓDIGO PENAL · ARTÍCULO 205',text:'Es calumnia la imputación de un delito hecha con conocimiento de su falsedad o temerario desprecio hacia la verdad.',hl:['conocimiento de su falsedad','temerario desprecio hacia la verdad'],src:'Código Penal español (LO 10/1995)',badge:'NO ES ASESORÍA LEGAL'},1.3],['formula',{parts:[['CAMBIAR UNA PALABRA CUESTA',0],['CERO',1]],size:58},0.6]],
+ [['scan',{text:'El <b>asesino</b> salió de casa a las 22:10. Según la policía, era <b>culpable</b> desde el principio. Cuando lo interrogaron, <b>mintió</b> sobre la llamada y <b>encubrió</b> a su hermano.',words:[['<b>asesino</b>','acusado'],['<b>culpable</b>','sospechoso'],['<b>mintió</b>','declaró otra versión'],['<b>encubrió</b>','presuntamente ayudó']]},1.3],['checklist',{},0.7]],
+ [['map',{},1.1],['compare2',{a:'El asesino mintió a la policía.',aTag:'Acusa',b:'El acusado dijo que estuvo en casa; su teléfono dice otra cosa.',bTag:'No acusa a nadie, y engancha más'},1]],
+ [['columns',{}]],
+ [['stackheads',{text:'EL GUARDIA, BAJO SOSPECHA'}]]
+],
+3:[
+ [['clippings',{}]],
+ [['abcd',{open:[0],openAt:[0.45]}]],
+ [['abcd',{open:[0,1,2,3],openAt:[0,0.1,0.35,0.6],stamp:{i:3,text:'SOLO PISTA',at:0.75}}]],
+ [['formula',{parts:[['1 FUENTE A  ó  2 FUENTES B',0],['INDEPENDIENTES',1]],size:56,top:270}]],
+ [['tree',{}]],
+ [['textcompare',{}]],
+ [['sentence',{}]],
+ [['markers',{lines:[['El acusado fue condenado a 15 años.','HECHO'],['Según la defensa, estaba en casa.','ALEGACIÓN'],['El teléfono se conectó a las 23:40.','HECHO'],['La fiscal declaró que hubo premeditación.','ALEGACIÓN']]}]],
+ [['oldclip',{}]],
+ [['unverified',{text:'El acusado tenía antecedentes por violencia.',after:'Esto no lo hemos podido confirmar.'}]],
+ [['table',{file:'fuentes.md',cols:'70px 70px 1fr 140px 1fr',head:['ID','NIVEL','QUIÉN LO PUBLICÓ','FECHA','ENLACE'],rows:[['F1','A','Audiencia Provincial','2001-05-14','sentencia.pdf'],['F2','B','Diario nacional','1998-11-03','enlace'],['F3','A','Nota de la Guardia Civil','1998-10-30','comunicado.pdf'],['F4','C','Libro sobre el caso','2010','ISBN']],hl:2,link:'El teléfono se conectó a una antena a las 23:40.'},1.4],['checklist',{},0.6]],
+ [['encyclopedia',{}]],
+ [['emptyframe',{label:'SIN IMAGEN DE ARCHIVO',list:'Una carretera de noche en 1998 · una habitación cerrada · una llamada'}]],
+ [['cursor',{}]]
+],
+4:[
+ [['prompt',{title:'PROMPT · ESCENAS DOSSIER CRIMINAL',lines:[{t:'PROHIBIDO:',c:'#C8141C'}],fs:44,top:200,cps:8}]],
+ [['cards',{title:'LO QUE NUNCA LE PIDO A LA IA',items:['ROSTROS REALES','VIOLENCIA EXPLÍCITA','DOCUMENTOS FALSOS'],mode:'strike',w:340,fs:24}]],
+ [['phones',{},1.2],['formula',{parts:[['NINGÚN DOCUMENTO SE GENERA CON IA:',0],['SON REALES Y LLEVAN SU FUENTE',1]],size:44,top:270},1]],
+ [['tiles',{}]],
+ [['prompt',{title:'ESTRUCTURA DEL PROMPT',lines:[{k:'1',t:'Tipo de plano',c:'#c9cbd0'},{k:'2',t:'Sujeto genérico',c:'#e9e9ec'},{k:'3',t:'Lugar o época',c:'#c9cbd0'},{k:'4',t:'Acción breve',c:'#e9e9ec'},{k:'5',t:'Luz',c:'#c9cbd0'},{k:'6',t:'Paleta del canal',c:'#e9e9ec'},{k:'7',t:'Estilo',c:'#c9cbd0'},{k:'8',t:'Movimiento de cámara',c:'#e9e9ec'},{k:'+',t:'sin texto',c:'#C8141C'},{k:'+',t:'sin rostros reconocibles',c:'#C8141C'}],fs:23,top:60,cps:30}]],
+ [['prompt',{title:'V1',lines:[{t:'cabina telefónica de noche en una carretera, estilo crimen'}],fs:30,top:220,cps:22},0.8],['placeholder',{title:'RESULTADO V1',desc:'Imagen generada con el prompt v1, revisada antes de usarla. Pendiente: ElevenLabs sin créditos hasta el 11 de enero.',label:'V1'},1]],
+ [['prompt',{title:'V2',lines:[{t:'Plano general de una cabina telefónica en el arcén de una carretera secundaria, España rural, 1998.'},{t:'La puerta de la cabina está entreabierta.'},{t:'Luz de una única farola amarilla, niebla baja.'},{t:'Paleta: negro carbón, rojo carmesí y plata.'},{t:'Estilo cinematográfico documental, grano de película.'},{t:'Cámara: acercamiento lento.'}],fs:22,top:70,cps:32},1.5],['placeholder',{title:'RESULTADO V2',desc:'Imagen generada con el prompt v2. Pendiente de generar.',label:'V2'},0.7]],
+ [['placeholder',{title:'RESULTADO V2 REVISADO',desc:'Si aparece una figura junto a la cabina, se marca con un círculo rojo.',label:'V2'},0.8],['prompt',{title:'V3',lines:[{t:'…Cámara: acercamiento lento.',c:'#8d8f95'},{t:'Sin personas visibles, sin texto, sin rostros reconocibles.',c:'#C8141C'}],fs:28,top:200,cps:24},1],['placeholder',{title:'RESULTADO V3',desc:'Imagen limpia generada con el prompt v3. Pendiente de generar.',label:'V3'},0.7]],
+ [['prompt',{title:'¿Y SI HACE FALTA UNA PERSONA?',lines:[{t:'un hombre de unos cuarenta años con bigote'},{t:'silueta de espaldas a contraluz'}],strike:0,ok:1,fs:30,top:200,cps:24}]],
+ [['placeholder',{title:'IMAGEN V3 → CLIP DE 5 s',desc:'Acercamiento lento, la niebla moviéndose, la farola parpadea. Pendiente de generar.',label:'IMAGEN → VÍDEO'},1],['formula',{parts:[['MENOS MOVIMIENTO =',0],['MENOS INVENCIÓN',1]],size:56},0.7]],
+ [['scene',{kind:'booth',caption:'Cada plano recreado lleva el rótulo “Recreación”'},1],['checkbox',{},0.8],['checklist',{title:'PLANTILLA DE PROMPT INCLUIDA'},0.6]],
+ [['table',{file:'registro_ia.md',cols:'60px 1fr 150px 130px 130px',head:['#','PROMPT','HERRAMIENTA','FECHA','PLANO'],rows:[['01','Carretera secundaria de noche…','Imagen IA','2026-12-22','02:10'],['02','Comisaría años 90, pasillo…','Imagen IA','2026-12-22','04:35'],['03','Cabina telefónica en el arcén… (v3)','Imagen IA','2026-12-22','06:50'],['04','Cabina v3 → clip 5 s','Vídeo IA','2026-12-22','07:05']],hl:2}]],
+ [['counter',{to:14}]],
+ [['budget',{}]]
+]};

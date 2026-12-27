@@ -1,0 +1,36 @@
+1
+00:00:00,100 --> 00:00:07,155
+Este es mi prompt para las escenas de Dossier Criminal, y lo primero que tiene es lo que nunca puede aparecer.
+
+2
+00:00:07,105 --> 00:00:11,118
+Una: rostros reconocibles de personas reales.
+
+3
+00:00:11,118 --> 00:00:15,394
+Dos: sangre, cadáveres o violencia explícita.
+
+4
+00:00:15,394 --> 00:00:21,802
+Y tres: documentos, fichas policiales o portadas falsas que parezcan auténticas.
+
+5
+00:00:21,802 --> 00:00:24,013
+¿Por qué los documentos?
+
+6
+00:00:24,013 --> 00:00:28,000
+Porque un vídeo se recorta y se comparte sin contexto.
+
+7
+00:00:28,000 --> 00:00:32,447
+Una ficha generada con IA puede acabar circulando como real.
+
+8
+00:00:32,447 --> 00:00:36,355
+La plantilla de prompt está en mi checklist gratuito.
+
+9
+00:00:36,355 --> 00:00:38,460
+Comenta checklist.
+

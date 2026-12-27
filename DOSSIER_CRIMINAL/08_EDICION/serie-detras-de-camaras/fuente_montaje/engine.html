@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Cinzel;src:url(assets/cinzel-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Cinzel;src:url(assets/cinzel-latin-900-normal.woff2);font-weight:900}
+@font-face{font-family:Cinzel;src:url(assets/cinzel-latin-400-normal.woff2);font-weight:400}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;overflow:hidden}
+body{font-family:Inter,sans-serif;color:#eee}
+#page{position:absolute;inset:0;background:#0A0A0B}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;overflow:hidden;background:#0A0A0B;transform-origin:0 0}
+.sc{position:absolute;inset:0;overflow:hidden}
+.desk{background:radial-gradient(ellipse at 50% 42%,#221d1d 0%,#121011 45%,#070707 100%)}
+.vig:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.65) 100%);pointer-events:none}
+.silver{background:linear-gradient(180deg,#ffffff 0%,#c9cbd0 35%,#8d8f95 60%,#e9e9ec 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cz{font-family:Cinzel,serif}
+.mono{font-family:"DejaVu Sans Mono",monospace}
+.red{color:#C8141C}
+.paper{background:linear-gradient(180deg,#ece2cd,#dfd2b6);color:#1b1515;box-shadow:0 30px 60px rgba(0,0,0,.6);border-radius:3px}
+.stamp{position:absolute;border:7px solid #C8141C;color:#C8141C;font-family:Cinzel,serif;font-weight:900;padding:10px 26px;letter-spacing:4px;border-radius:6px;white-space:nowrap;mix-blend-mode:normal;text-shadow:0 0 1px #C8141C}
+.lab{position:absolute;font-size:15px;letter-spacing:4px;font-weight:700;text-transform:uppercase}
+.hl{background:linear-gradient(#C8141C,#C8141C) no-repeat 0 100%;background-size:var(--w,0%) 100%;padding:0 3px;color:inherit}
+.hlon{color:#fff}
+.card{position:absolute;background:#16151a;border:1px solid #3a3a40;border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;letter-spacing:2px}
+.cap{position:absolute;left:0;right:0;text-align:center}
+.recl{position:absolute;right:28px;top:24px;background:rgba(0,0,0,.55);border:1px solid #C8141C;color:#fff;font:700 15px Inter;letter-spacing:4px;padding:7px 14px}
+.ph{position:absolute;left:150px;right:150px;top:110px;bottom:110px;border:3px dashed #C8141C;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:repeating-linear-gradient(45deg,#111 0 22px,#151317 22px 44px)}
+.line{position:absolute;height:4px;background:#C8141C;transform-origin:0 50%}
+</style></head>
+<body><div id="page"><div id="stage"></div><div id="over"></div></div>
+<script>
+const C=x=>Math.max(0,Math.min(1,x)), E=x=>1-Math.pow(1-C(x),3), P=(t,a,d)=>E((t-a)/(d||0.5));
+const R=x=>Math.round(x*1000)/1000;
+const RED='#C8141C';
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function typed(s,t,a,cps){const n=Math.floor(Math.max(0,t-a)*(cps||24));return s.slice(0,n)}
+function hlText(text,phr,on){let h=esc(text);(phr||[]).forEach(p=>{h=h.split(esc(p)).join(`<span class="hl ${on>0.5?'hlon':''}" style="--w:${R(on*100)}%">${esc(p)}</span>`)});return h}
+function caret(t){return Math.floor(t*2)%2?'<span style="opacity:0">▌</span>':'<span class="red">▌</span>'}
+const SVG={
+ sil:(c='#2a2a30')=>`<svg viewBox="0 0 200 220" width="100%" height="100%"><circle cx="100" cy="70" r="42" fill="${c}"/><path d="M20 220 C20 150 60 125 100 125 C140 125 180 150 180 220Z" fill="${c}"/></svg>`,
+ mic:`<svg viewBox="0 0 60 160" width="100%" height="100%"><rect x="18" y="0" width="24" height="54" rx="12" fill="#55565d"/><path d="M10 40 v8 a20 20 0 0 0 40 0 v-8" stroke="#77787f" stroke-width="4" fill="none"/><rect x="28" y="68" width="4" height="70" fill="#55565d"/><rect x="12" y="138" width="36" height="6" rx="3" fill="#55565d"/></svg>`,
+ knife:`<svg viewBox="0 0 200 60" width="100%" height="100%"><path d="M10 30 L120 18 L195 30 L120 42Z" fill="#cfd1d6"/><rect x="0" y="22" width="40" height="16" rx="5" fill="#3a2b22"/></svg>`,
+ balance:(a)=>`<svg viewBox="0 0 300 200" width="100%" height="100%"><rect x="146" y="30" width="8" height="150" fill="#9a9ca3"/><rect x="100" y="178" width="100" height="10" rx="4" fill="#9a9ca3"/><g transform="rotate(${a} 150 40)"><rect x="40" y="36" width="220" height="8" rx="3" fill="#c9cbd0"/><path d="M50 44 L20 110 h60Z" fill="none" stroke="#c9cbd0" stroke-width="3"/><path d="M250 44 L220 110 h60Z" fill="none" stroke="#c9cbd0" stroke-width="3"/><rect x="18" y="108" width="64" height="8" rx="4" fill="${RED}"/><rect x="218" y="108" width="64" height="8" rx="4" fill="#c9cbd0"/></g></svg>`,
+ lupa:`<svg viewBox="0 0 120 120" width="100%" height="100%"><circle cx="48" cy="48" r="36" fill="rgba(255,255,255,.06)" stroke="#d9dade" stroke-width="8"/><rect x="74" y="80" width="44" height="14" rx="6" transform="rotate(45 74 80)" fill="#3a2b22"/></svg>`,
+ icon:{
+  carretera:`<svg viewBox="0 0 100 100"><path d="M40 100 L48 30 h4 L60 100Z" fill="#2b2b30"/><path d="M49.5 90 v-8 M50 72 v-7 M50 56 v-5 M50 44 v-3" stroke="#e9e9ec" stroke-width="1.5"/><circle cx="72" cy="30" r="10" fill="rgba(255,200,90,.25)"/><rect x="71" y="30" width="2" height="40" fill="#777"/></svg>`,
+  comisaria:`<svg viewBox="0 0 100 100"><rect x="18" y="40" width="64" height="50" fill="#2b2b30"/><path d="M14 42 L50 20 L86 42Z" fill="#3a3a40"/><rect x="44" y="64" width="12" height="26" fill="${RED}"/><rect x="26" y="50" width="10" height="10" fill="#c9cbd0" opacity=".5"/><rect x="64" y="50" width="10" height="10" fill="#c9cbd0" opacity=".5"/></svg>`,
+  telefono:`<svg viewBox="0 0 100 100"><path d="M25 40 q25 -20 50 0 l-6 10 h-10 l-2 -6 h-14 l-2 6 h-10Z" fill="#c9cbd0"/><rect x="28" y="52" width="44" height="30" rx="5" fill="#2b2b30"/><circle cx="50" cy="67" r="9" fill="none" stroke="${RED}" stroke-width="3"/></svg>`,
+  llaves:`<svg viewBox="0 0 100 100"><circle cx="38" cy="40" r="14" fill="none" stroke="#c9cbd0" stroke-width="5"/><path d="M48 50 L78 80 M68 70 l-6 6 M74 76 l-6 6" stroke="#c9cbd0" stroke-width="5"/></svg>`,
+  puerta:`<svg viewBox="0 0 100 100"><rect x="30" y="15" width="40" height="80" fill="#1b1b1f" stroke="#55565d" stroke-width="3"/><path d="M30 15 L52 22 L52 88 L30 95Z" fill="#2f2f35"/><rect x="52" y="20" width="18" height="74" fill="rgba(255,210,120,.18)"/></svg>`}
+};
+function night(kind,t,d){
+ const flick=(Math.floor(t*8)%23===0)?0.55:1, fog=R((t*6)%160);
+ const lights=kind==='park'?`<circle cx="1120" cy="420" r="${30+10*Math.sin(t*6)}" fill="rgba(200,20,28,${R(.25+.2*Math.sin(t*6))})"/><circle cx="1180" cy="425" r="${30+10*Math.cos(t*6)}" fill="rgba(60,90,220,${R(.22+.2*Math.cos(t*6))})"/>`:'';
+ const subj=kind==='park'?
+  `<rect x="470" y="470" width="300" height="14" rx="4" fill="#2a2a30"/><rect x="470" y="430" width="300" height="12" rx="4" fill="#2a2a30"/><rect x="490" y="484" width="10" height="60" fill="#222"/><rect x="740" y="484" width="10" height="60" fill="#222"/><path d="M600 470 q0 -46 34 -46 q34 0 34 46Z" fill="#3a1416"/><rect x="608" y="440" width="52" height="30" rx="8" fill="#55181c"/>`
+  :`<rect x="560" y="270" width="150" height="300" fill="#16171b" stroke="#55565d" stroke-width="5"/><rect x="560" y="270" width="150" height="40" fill="${RED}"/><rect x="578" y="325" width="58" height="230" fill="rgba(255,214,140,.12)"/><path d="M640 320 L690 335 L690 560 L640 570Z" fill="#202127"/><rect x="655" y="390" width="30" height="45" rx="4" fill="#2b2b30"/>`;
+ return `<svg viewBox="0 0 1280 720" width="1280" height="720" style="position:absolute;inset:0">
+  <defs><radialGradient id="lamp" cx="0.5" cy="0.2" r="0.6"><stop offset="0" stop-color="rgba(255,196,90,${R(.55*flick)})"/><stop offset="1" stop-color="rgba(255,196,90,0)"/></radialGradient>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060608"/><stop offset="1" stop-color="#141318"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <path d="M0 560 H1280 V720 H0Z" fill="#0d0d10"/>
+  ${kind==='park'?'':'<path d="M520 720 L630 560 h20 L780 720Z" fill="#17171b"/><path d="M640 700 v-30 M641 650 v-20 M642 615 v-12 M643 595 v-8" stroke="#bbb" stroke-width="3"/>'}
+  <rect x="300" y="190" width="8" height="380" fill="#3a3a40"/><rect x="300" y="186" width="70" height="8" fill="#3a3a40"/>
+  <ellipse cx="380" cy="300" rx="330" ry="330" fill="url(#lamp)"/>
+  <circle cx="366" cy="200" r="9" fill="rgba(255,220,140,${R(flick)})"/>
+  ${subj}${lights}
+  <ellipse cx="${400+fog}" cy="575" rx="520" ry="46" fill="rgba(200,200,210,.07)"/><ellipse cx="${900-fog}" cy="590" rx="520" ry="40" fill="rgba(200,200,210,.06)"/>
+ </svg>`;
+}
+const S={
+stamp(p,t,d){const a=p.at??0.5,k=C((t-a)/0.35),sc=R(2.6-1.6*E(k)),op=R(C(k*3));
+ const shake=(t>a+0.35&&t<a+0.6)?Math.sin(t*90)*3:0, st=p.strike?P(t,a+1.2,0.5):0;
+ return `<div class="sc desk vig">${p.paper!==false?`<div class="paper" style="position:absolute;left:330px;top:120px;width:620px;height:470px;transform:rotate(-2deg) translate(${R(shake)}px,0)"><div class="mono" style="padding:40px;font-size:15px;line-height:30px;color:#6a5e4c">${(p.lines||['EXPEDIENTE Nº 0001','CANAL: ████████','ESTADO: EN REVISIÓN','MOTIVO: ███████ ██ ████']).map(esc).join('<br>')}</div></div>`:''}
+ <div class="stamp" style="left:50%;top:${p.top||300}px;font-size:${p.size||64}px;transform:translate(-50%,0) rotate(-8deg) scale(${sc});opacity:${op}">${esc(p.text)}${st?`<div class="line" style="left:-10px;top:50%;width:${R(st*110)}%;height:8px"></div>`:''}</div>
+ ${p.sub?`<div class="cap cz silver" style="bottom:60px;font-size:46px;font-weight:900;letter-spacing:6px;opacity:${R(P(t,a+0.9,0.6))}">${esc(p.sub)}</div>`:''}</div>`},
+rotulo(p,t){const k=P(t,0.1,0.6),l=P(t,0.4,0.8);
+ return `<div class="sc desk vig"><div class="cap cz" style="top:250px;font-size:30px;font-weight:700;letter-spacing:10px;color:${RED};opacity:${R(k)}">${esc(p.num)}</div>
+ <div class="cap cz silver" style="top:300px;font-size:84px;font-weight:900;letter-spacing:6px;opacity:${R(k)};transform:translateY(${R(20-20*k)}px)">${esc(p.title)}</div>
+ <div style="position:absolute;left:${R(640-300*l)}px;width:${R(600*l)}px;top:420px;height:3px;background:${RED}"></div>
+ ${p.sub?`<div class="cap" style="top:450px;font-size:22px;color:#8d8f95;letter-spacing:3px;opacity:${R(P(t,0.8,.6))}">${esc(p.sub)}</div>`:''}</div>`},
+quote(p,t,d){const k=P(t,0.15,0.6),on=P(t,1.4,0.8);
+ return `<div class="sc desk vig"><div style="position:absolute;left:150px;right:150px;top:${p.top||150}px;opacity:${R(k)};transform:translateY(${R(16-16*k)}px)">
+ <div class="lab red">${esc(p.label||'')}</div>
+ <div style="margin-top:46px;font-size:${p.size||42}px;line-height:1.35;font-weight:600;color:#f1f1f3">${hlText(p.text,p.hl,on)}</div>
+ ${p.sub?`<div style="margin-top:26px;font-size:24px;line-height:1.45;color:#b9bbc0;opacity:${R(P(t,0.9,.6))}">${hlText(p.sub,p.hl2,on)}</div>`:''}
+ <div style="margin-top:34px;font-size:16px;color:#8d8f95;letter-spacing:1px;opacity:${R(P(t,1,.6))}">${esc(p.src||'')}</div></div></div>`},
+typewriter(p,t,d){const cps=p.cps||Math.max(18,p.text.length/Math.max(2,d*0.6)),s=typed(p.text,t,0.4,cps),done=s.length>=p.text.length,on=done?P(t,0.4+p.text.length/cps+0.2,0.8):0;
+ return `<div class="sc desk vig"><div class="paper" style="position:absolute;left:170px;right:170px;top:${p.title?95:120}px;bottom:${p.title?95:120}px;transform:rotate(-1deg);padding:54px 64px">
+ ${p.title?`<div class="cz" style="font-size:22px;font-weight:900;letter-spacing:4px;color:#6E0A0E;margin-bottom:24px">${esc(p.title)}</div>`:''}
+ <div class="mono" style="font-size:${p.size||27}px;line-height:1.55">${done?hlText(p.text,p.hl,on):esc(s)+caret(t)}</div>
+ ${p.src?`<div style="position:absolute;left:64px;bottom:30px;font-size:15px;color:#6a5e4c">${esc(p.src)}</div>`:''}</div>
+ ${p.badge?`<div class="stamp" style="right:120px;bottom:70px;font-size:24px;border-width:4px;transform:rotate(-6deg);opacity:${R(P(t,d*0.55,.3))}">${esc(p.badge)}</div>`:''}</div>`},
+image(p,t,d){const z=R(1+0.06*t/d);
+ return `<div class="sc" style="background:#000"><img src="${p.src}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(${z});transform-origin:${p.origin||'50% 50%'}">
+ ${p.caption?`<div style="position:absolute;left:0;right:0;bottom:0;padding:22px 40px;background:linear-gradient(transparent,rgba(0,0,0,.9));font-size:24px;font-weight:600;opacity:${R(P(t,.6,.6))}">${esc(p.caption)}</div>`:''}
+ ${p.label?`<div class="recl">${esc(p.label)}</div>`:''}</div>`},
+pages(p,t,d){let h='';const per=1.4;for(let i=0;i<6;i++){const k=i===5?0:C((((t-0.8)%(per*5+0.0001))-i*per)/0.7),x=R(-900*E(k)),r=R(-14*E(k));
+  h=`<div class="paper" style="position:absolute;left:${300+i*3}px;top:${100+i*3}px;width:680px;height:520px;transform:translate(${x}px,${R(-40*E(k))}px) rotate(${r-1}deg);padding:44px"><div class="cz" style="font-weight:900;color:#6E0A0E;font-size:20px;letter-spacing:3px">POLÍTICAS DE MONETIZACIÓN · ${6-i}</div>${Array.from({length:11},(_,j)=>`<div style="height:9px;margin-top:22px;background:#bfb29a;width:${70+((i*7+j*13)%30)}%"></div>`).join('')}</div>`+h}
+ return `<div class="sc desk vig">${h}<div class="cap" style="bottom:36px;font-size:18px;color:#8d8f95;letter-spacing:3px">${esc(p.caption||'')}</div></div>`},
+grid9(p,t,d){const names=p.names,i=Math.min(names.length-1,Math.floor(t/(d/names.length)));let h='';
+ for(let k=0;k<9;k++){const x=150+(k%3)*340,y=50+Math.floor(k/3)*205,a=P(t,0.1+k*0.08,.4);
+  h+=`<div style="position:absolute;left:${x}px;top:${y}px;width:320px;height:180px;background:#0f0f13;border:1px solid #333;opacity:${R(a)};overflow:hidden">
+  <div style="position:absolute;inset:0;background:repeating-linear-gradient(100deg,transparent 0 14px,rgba(180,190,210,.08) 14px 15px)"></div>
+  <div style="position:absolute;left:30px;bottom:0;width:90px;height:120px">${SVG.sil('#24242a')}</div><div style="position:absolute;left:46px;bottom:96px;width:60px;height:12px;background:#24242a;border-radius:4px"></div>
+  <div style="position:absolute;right:14px;top:30px;width:170px;font:900 22px Inter;color:#fff;text-align:right;line-height:1.1">EL CASO<br><span style="color:${RED}">${esc(names[i])}</span></div>
+  <div style="position:absolute;right:14px;bottom:12px;font:700 12px Inter;color:#888">VOZ IA · MÚSICA 03</div></div>`}
+ return `<div class="sc desk">${h}${t>d*0.62?`<div class="stamp" style="left:50%;top:280px;font-size:70px;transform:translate(-50%,0) rotate(-8deg) scale(${R(2-1*P(t,d*0.62,.3))});background:rgba(10,10,11,.75)">PLANTILLA</div>`:''}</div>`},
+redact(p,t,d){const k=P(t,0.8,0.6),u=P(t,d*0.45,0.8);
+ const L=[['GUION · EP 07',0],['CASO: ',1],['',0],['Una noche fría, alguien llamó a la puerta.',0],['A las 23:40, el teléfono de la víctima',2],['se conectó a la antena 4471,',2],['que no cuadra con la versión del acusado.',2]];
+ return `<div class="sc desk vig"><div class="paper mono" style="position:absolute;left:220px;right:220px;top:90px;bottom:90px;padding:50px 60px;font-size:24px;line-height:1.75;transform:rotate(-1deg)">
+ ${L.map(([s,m])=>m===1?`<div>${s}<span style="position:relative;display:inline-block">${esc(p.name||'Apellido-1998')}<span style="position:absolute;left:-6px;top:4px;height:34px;width:${R(k*112)}%;background:#111"></span></span></div>`:
+  m===2?`<div><span style="background:linear-gradient(${RED},${RED}) no-repeat 0 92%;background-size:${R(u*100)}% 4px">${esc(s)}</span></div>`:`<div style="color:#6a5e4c">${esc(s)||'&nbsp;'}</div>`).join('')}
+ </div></div>`},
+compare2(p,t,d){const a=P(t,0.3,.5),b=P(t,d*0.4,.5);
+ return `<div class="sc desk vig"><div style="position:absolute;left:120px;right:120px;top:150px;opacity:${R(a)}"><div class="mono" style="font-size:30px;color:#8d8f95">“${esc(p.a)}”</div><div class="lab" style="position:relative;margin-top:16px;color:#8d8f95">✕ ${esc(p.aTag)}</div></div>
+ <div style="position:absolute;left:120px;right:120px;top:370px;opacity:${R(b)}"><div class="mono" style="font-size:30px;color:#fff;line-height:1.4">“${esc(p.b)}”</div><div class="lab red" style="position:relative;margin-top:16px">✓ ${esc(p.bTag)}</div></div></div>`},
+folders(p,t,d){const n=p.labels.length;let h='';const st=p.stack?P(t,0.4,1):0;
+ p.labels.forEach((l,i)=>{const a=P(t,0.15+i*0.15,.4),lit=(p.light===i)?P(t,0.9,.4):(p.lightAll?P(t,0.9+i*0.5,.4):0);
+  const x=R((180+i*330)*(1-st)+(470+i*8)*st),y=R(210*(1-st)+(170+i*14)*st);
+  h+=`<div style="position:absolute;left:${x}px;top:${y}px;width:320px;height:250px;opacity:${R(a)}"><div style="position:absolute;left:0;top:0;width:130px;height:34px;border-radius:8px 8px 0 0;background:${lit?RED:'#8a6c4c'}"></div>
+  <div style="position:absolute;left:0;top:26px;width:320px;height:224px;border-radius:0 10px 10px 10px;background:${lit?`linear-gradient(#a0161d,#6E0A0E)`:'linear-gradient(#a98563,#7c5f43)'};box-shadow:0 20px 40px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center">
+  <div class="cz" style="font-weight:900;font-size:26px;letter-spacing:3px;color:${lit?'#fff':'#2a1d12'}">${String(i+1).padStart(2,'0')} · ${esc(l)}</div></div></div>`});
+ return `<div class="sc desk vig">${h}${p.motto?`<div class="cap cz silver" style="top:560px;font-size:38px;font-weight:900;letter-spacing:5px;opacity:${R(P(t,1.6,.8))}">LOS HECHOS. LAS PRUEBAS. LA VERDAD.</div>`:''}</div>`},
+sketches(p,t,d){let h='';p.items.forEach((s,i)=>{const a=P(t,0.2+i*0.3,.4),x=P(t,1.2+i*(d*0.22),.35);
+ h+=`<div style="position:absolute;left:${110+i*360}px;top:170px;width:330px;height:300px;opacity:${R(a)}"><div style="position:absolute;inset:0;background:#1a191d;border:1px solid #333;filter:blur(1.5px)"><div style="position:absolute;left:40px;top:60px;width:250px;height:150px;border:3px dashed #555;border-radius:40% 30% 45% 35%"></div><div style="position:absolute;left:110px;top:90px;width:110px;height:110px">${SVG.sil('#333')}</div></div>
+ <svg viewBox="0 0 330 300" style="position:absolute;inset:0"><path d="M30 30 L${R(30+270*x)} ${R(30+240*x)}" stroke="${RED}" stroke-width="10" stroke-linecap="round"/><path d="M300 30 L${R(300-270*x)} ${R(30+240*x)}" stroke="${RED}" stroke-width="10" stroke-linecap="round" opacity="${x>0.98?1:0}"/></svg>
+ <div class="lab" style="left:0;right:0;top:320px;text-align:center;color:#c9cbd0">${esc(s)}</div></div>`});
+ return `<div class="sc desk vig">${h}</div>`},
+split(p,t,d){const s=typed(p.left,t,0.3,26),r=P(t,Math.min(d*0.5,0.3+p.left.length/26+0.6),.6);
+ return `<div class="sc desk vig"><div class="paper mono" style="position:absolute;left:90px;top:170px;width:520px;height:380px;padding:46px;font-size:30px;line-height:1.5">${esc(s)}${s.length<p.left.length?caret(t):''}<div style="position:absolute;bottom:26px;left:46px;font:700 14px Inter;letter-spacing:3px;color:#6a5e4c">INFORME</div></div>
+ <div style="position:absolute;left:680px;top:170px;width:510px;height:380px;border:3px dashed #55565d;opacity:${R(r)};display:flex;align-items:center;justify-content:center"><div class="stamp" style="position:relative;font-size:34px;transform:rotate(-6deg)">${esc(p.right)}</div></div></div>`},
+formula(p,t,d){const k=P(t,0.2,.6),bl=t>1.2&&Math.floor(t*2.2)%2===0;
+ return `<div class="sc desk vig"><div class="cap cz" style="top:${p.top||290}px;padding:0 80px;font-size:${p.size||56}px;font-weight:900;letter-spacing:3px;line-height:1.25;opacity:${R(k)}">${p.parts.map(([s,b])=>b?`<span style="color:${bl?RED:'#fff'}">${esc(s)}</span>`:`<span class="silver">${esc(s)}</span>`).join(' ')}</div>
+ ${p.sub?`<div class="cap" style="top:${(p.top||290)+170}px;font-size:22px;color:#8d8f95;letter-spacing:2px;opacity:${R(P(t,0.8,.6))}">${esc(p.sub)}</div>`:''}</div>`},
+cards(p,t,d){const n=p.items.length,w=p.w||330;let h='';const gap=(d-1.5)/n;
+ p.items.forEach((s,i)=>{const a=P(t,0.2+i*(p.mode==='strike'?gap:0.35),.4),x=p.mode==='strike'?P(t,0.2+i*gap+Math.min(1.2,gap*0.6),.4):0,x0=(1280-(n*w+(n-1)*30))/2;
+  h+=`<div class="card" style="left:${x0+i*(w+30)}px;top:250px;width:${w}px;height:200px;font-size:${p.fs||26}px;opacity:${R(a)};transform:translateY(${R(20-20*a)}px);${x>0.5?'color:#8d8f95':''}">${esc(s)}<svg viewBox="0 0 ${w} 200" style="position:absolute;inset:0"><path d="M20 180 L${R(20+(w-40)*x)} ${R(180-160*x)}" stroke="${RED}" stroke-width="9" stroke-linecap="round"/></svg></div>`});
+ return `<div class="sc desk vig">${p.title?`<div class="cap cz silver" style="top:120px;font-size:40px;font-weight:900;letter-spacing:4px">${esc(p.title)}</div>`:''}${h}</div>`},
+checklist(p,t,d){const k=P(t,0.1,.6);
+ return `<div class="sc desk vig"><img src="assets/checklist-1.png" style="position:absolute;left:170px;top:60px;height:600px;box-shadow:0 30px 60px #000;transform:rotate(-3deg) translateY(${R(30-30*k)}px);opacity:${R(k)}">
+ <div style="position:absolute;left:660px;top:230px;width:520px;opacity:${R(P(t,.6,.6))}"><div class="lab red" style="position:relative">Gratis</div><div class="cz silver" style="font-size:44px;font-weight:900;line-height:1.15;margin-top:14px">${esc(p.title||'CHECKLIST · 13 COMPROBACIONES')}</div><div style="margin-top:26px;display:inline-block;background:${RED};color:#fff;font:800 20px Inter;letter-spacing:3px;padding:12px 20px">ENLACE EN LA DESCRIPCIÓN</div></div></div>`},
+silhouette(p,t,d){const f=Math.floor(t*24),gl=(f%17<2)||(f%29===0);
+ const sl=gl?`<div style="position:absolute;left:0;right:0;top:${(f*37)%600}px;height:${20+(f%5)*12}px;background:rgba(200,20,28,.35);transform:translateX(${(f%3-1)*30}px)"></div>`:'';
+ return `<div class="sc desk vig"><div style="position:absolute;left:430px;top:150px;width:300px;height:420px;transform:translateX(${gl?((f%2)?12:-12):0}px);filter:blur(${gl?2:0}px)">${SVG.sil('#202026')}</div>
+ <div style="position:absolute;left:760px;top:300px;width:70px;height:250px">${SVG.mic}</div>${sl}
+ <div class="lab" style="left:0;right:0;bottom:70px;text-align:center;color:#8d8f95">${esc(p.label||'SIN ROSTRO · SIN VOZ REAL')}</div></div>`},
+bigfact(p,t,d){const k=P(t,.2,.6),s=P(t,1.2,.6);
+ return `<div class="sc desk vig"><div class="cap cz" style="top:150px;font-size:110px;font-weight:900;color:${RED};opacity:${R(k)}">${esc(p.kicker)}</div>
+ <div class="cap" style="top:320px;padding:0 140px;font-size:40px;font-weight:700;line-height:1.3;opacity:${R(k)}">${esc(p.text)}</div>
+ <div class="cap" style="top:490px;padding:0 140px;font-size:26px;color:#c9cbd0;opacity:${R(s)}">${esc(p.sub||'')}</div>
+ ${p.src?`<div class="cap" style="bottom:40px;font-size:15px;color:#8d8f95">${esc(p.src)}</div>`:''}</div>`},
+checkbox(p,t,d){const k=P(t,.2,.5),c=P(t,1.2,.3),pulse=R(1+0.04*Math.sin(t*5));
+ return `<div class="sc desk vig"><div style="position:absolute;left:250px;top:140px;width:780px;height:440px;background:#17171b;border:1px solid #3a3a40;border-radius:14px;padding:44px 54px;opacity:${R(k)}">
+ <div class="lab red" style="position:relative">Al subir el vídeo</div><div style="font-size:32px;font-weight:800;margin-top:22px">¿Contenido alterado o sintético?</div>
+ <div style="font-size:19px;color:#9a9ca3;margin-top:12px;line-height:1.5">Escenas realistas creadas o modificadas con IA</div>
+ <div style="margin-top:42px;display:flex;gap:50px;font-size:28px;font-weight:700">
+  <div style="display:flex;align-items:center;gap:16px;transform:scale(${c>0.5?pulse:1})"><span style="width:38px;height:38px;border-radius:50%;border:4px solid ${RED};display:inline-flex;align-items:center;justify-content:center"><span style="width:${R(20*c)}px;height:${R(20*c)}px;border-radius:50%;background:${RED}"></span></span>Sí</div>
+  <div style="display:flex;align-items:center;gap:16px;color:#777"><span style="width:38px;height:38px;border-radius:50%;border:4px solid #555"></span>No</div></div>
+ <div style="position:absolute;right:30px;bottom:20px;font-size:13px;color:#666;letter-spacing:2px">ILUSTRACIÓN · NO ES LA INTERFAZ REAL</div></div></div>`},
+scene(p,t,d){const z=R(1+0.05*t/d);
+ return `<div class="sc" style="background:#000"><div style="position:absolute;inset:0;transform:scale(${z})">${night(p.kind||'booth',t,d)}</div>${p.ring&&t>p.ring?`<div style="position:absolute;left:${p.rx}px;top:${p.ry}px;width:140px;height:280px;border:5px solid ${RED};border-radius:50%;opacity:${R(P(t,p.ring,.3))}"></div>`:''}<div class="recl">${esc(p.label||'RECREACIÓN')}</div>${p.caption?`<div class="cap" style="bottom:30px;font-size:18px;color:#c9cbd0;letter-spacing:2px">${esc(p.caption)}</div>`:''}</div>`},
+motto(p,t,d){const k=P(t,.2,.8);
+ return `<div class="sc desk vig"><img src="assets/logo_circular_dossier_criminal.png" style="position:absolute;left:465px;top:60px;width:350px;opacity:${R(k)};border-radius:50%"><div class="cap cz silver" style="top:450px;font-size:40px;font-weight:900;letter-spacing:6px;opacity:${R(P(t,.8,.8))}">LOS HECHOS. LAS PRUEBAS. LA VERDAD.</div></div>`},
+tape(p,t,d){const k=P(t,0.8,.4),out=C((t-(d-1.2))/1);
+ return `<div class="sc desk vig"><div class="paper" style="position:absolute;left:170px;right:170px;top:170px;height:360px;padding:34px 50px;transform:rotate(-1deg)"><div class="cz" style="font-weight:900;font-size:18px;letter-spacing:6px;border-bottom:3px double #333;padding-bottom:10px">EL DIARIO DE CUALQUIER SITIO</div>
+ <div style="font:900 64px Georgia,serif;line-height:1.1;margin-top:30px">EL <span style="position:relative;display:inline-block">${esc(p.word||'ASESINO')}<span style="position:absolute;left:-14px;right:-14px;top:6px;height:66px;background:${RED};transform:scaleX(${R(k)}) rotate(-2deg);transform-origin:0 50%"></span></span> DEL PARQUE</div>
+ <div style="margin-top:26px;height:10px;background:#bfb29a;width:80%"></div><div style="margin-top:16px;height:10px;background:#bfb29a;width:65%"></div></div>
+ <div style="position:absolute;inset:0;background:#000;opacity:${R(out)}"></div></div>`},
+headline(p,t,d){const s=typed(p.word,t,0.6,8),st=P(t,2.2,.4);
+ return `<div class="sc desk vig"><div class="paper" style="position:absolute;left:150px;right:150px;top:130px;height:460px;padding:34px 50px;transform:rotate(-1deg)"><div class="cz" style="font-weight:900;font-size:18px;letter-spacing:6px;border-bottom:3px double #333;padding-bottom:10px">EL DIARIO DE CUALQUIER SITIO</div>
+ <div style="font:900 120px Georgia,serif;margin-top:46px;position:relative;display:inline-block">${esc(s)}<span style="position:absolute;left:-10px;top:50%;height:12px;width:${R(st*106)}%;background:${RED}"></span></div>
+ <div style="margin-top:20px;height:10px;background:#bfb29a;width:85%"></div><div style="margin-top:16px;height:10px;background:#bfb29a;width:70%"></div></div>
+ <div class="cap" style="bottom:28px;font-size:16px;color:#8d8f95;letter-spacing:3px;opacity:${R(st)}">SIN SENTENCIA FIRME, ESTA PALABRA NO SE USA</div></div>`},
+timeline(p,t,d){const n=p.steps.length,x0=120,w=1040,cur=P(t,1,1.2);let h='';
+ p.steps.forEach((s,i)=>{const x=x0+i*w/(n-1),a=P(t,0.15+i*0.15,.4),on=i===p.stop;
+  h+=`<div style="position:absolute;left:${x-12}px;top:348px;width:24px;height:24px;border-radius:50%;background:${on&&cur>0.9?RED:'#55565d'};opacity:${R(a)}"></div><div class="lab" style="left:${x-120}px;width:240px;text-align:center;top:${i%2?400:290}px;color:${on&&cur>0.9?'#fff':'#9a9ca3'};font-size:17px;opacity:${R(a)}">${esc(s)}</div>`});
+ const cx=x0+cur*(p.stop*w/(n-1));
+ return `<div class="sc desk vig"><div style="position:absolute;left:${x0}px;width:${w}px;top:358px;height:4px;background:#3a3a40"></div>${h}
+ <div style="position:absolute;left:${R(cx-2)}px;top:230px;width:4px;height:260px;background:${RED};opacity:${R(P(t,.9,.3))}"></div>
+ <div class="cap" style="top:540px;font-size:24px;color:#c9cbd0;opacity:${R(P(t,2.4,.6))}">${esc(p.note||'')}</div></div>`},
+stairs(p,t,d){const n=p.steps.length;let h='';
+ p.steps.forEach((s,i)=>{const on=t>=p.at[i]*d,a=P(t,0.1+i*0.1,.4);
+  h+=`<div style="position:absolute;left:${170+i*240}px;top:${470-i*90}px;width:230px;height:${80+i*90}px;background:${on?'linear-gradient(#e9e9ec,#8d8f95)':'#1d1d22'};border:1px solid #444;opacity:${R(a)}"></div>
+  <div style="position:absolute;left:${170+i*240}px;width:230px;top:${408-i*90}px;text-align:center;line-height:1.1;font:800 ${on?20:18}px Inter;color:${on?(i===n-1?RED:'#fff'):'#555'}">${esc(s)}</div>
+  ${p.notes&&p.notes[i]?`<div style="position:absolute;left:${170+i*240}px;width:230px;top:${480-i*90+30}px;text-align:center;font:600 14px Inter;color:#333;opacity:${on?1:0}">${esc(p.notes[i])}</div>`:''}`});
+ return `<div class="sc desk vig"><div class="cap cz silver" style="top:70px;font-size:36px;font-weight:900;letter-spacing:4px">${esc(p.title||'')}</div>${h}</div>`},
+fakethumb(p,t,d){const g=P(t,d*0.5,.6);
+ return `<div class="sc desk vig"><div style="position:absolute;left:260px;top:110px;width:760px;height:428px;background:linear-gradient(120deg,#2a0a0c,#0b0b0d);border:2px solid #333;overflow:hidden;filter:grayscale(${R(g)})">
+ <div style="position:absolute;left:60px;bottom:0;width:260px;height:340px">${SVG.sil('#0a0a0b')}</div><div style="position:absolute;left:300px;top:200px;width:200px;height:60px;transform:rotate(-20deg)">${SVG.knife}</div>
+ <div style="position:absolute;right:40px;top:60px;text-align:right"><div style="font:700 22px Inter;color:#ddd">presunto</div><div style="font:900 84px Inter;color:#fff;line-height:.9">ASESINO</div></div></div>
+ <div class="stamp" style="left:50%;top:560px;font-size:40px;transform:translate(-50%,0) rotate(-4deg);opacity:${R(g)}">SIGUE ACUSANDO</div>
+ <div class="cap" style="top:60px;font-size:14px;color:#666;letter-spacing:3px">MINIATURA DE EJEMPLO CREADA POR NOSOTROS · NINGUNA PERSONA REAL</div></div>`},
+crumple(p,t,d){const k=P(t,d*0.35,1),l=P(t,d*0.45,.8);
+ return `<div class="sc desk vig"><div class="paper" style="position:absolute;left:380px;top:${R(180+20*l)}px;width:520px;height:380px;padding:40px;opacity:${R(l)}"><div style="display:flex;justify-content:space-between"><div class="cz" style="font-weight:900;font-size:16px;letter-spacing:3px">FISCALÍA FEDERAL · 1996</div><div style="width:70px;height:70px;border-radius:50%;border:4px solid #6E0A0E;color:#6E0A0E;font:900 11px Inter;display:flex;align-items:center;justify-content:center">SELLO</div></div>
+ <div class="mono" style="margin-top:30px;font-size:22px;line-height:1.6">Ya no se le considera<br><b>sospechoso</b>.</div><div style="margin-top:20px;font:600 14px Inter;color:#6a5e4c">88 días después del atentado</div></div>
+ <div class="paper" style="position:absolute;left:250px;top:110px;width:780px;height:500px;padding:30px 44px;transform:scale(${R(1-0.75*k)}) rotate(${R(-30*k)}deg);opacity:${R(1-k)};filter:contrast(${R(1+k)})"><div class="cz" style="font-weight:900;font-size:18px;letter-spacing:6px;border-bottom:3px double #333;padding-bottom:10px">PERIÓDICO RECREADO · SIN CABECERA REAL</div><div style="font:900 60px Georgia,serif;margin-top:30px;line-height:1.05">EL FBI INVESTIGA AL GUARDIA DEL PARQUE</div><div style="margin-top:24px;height:10px;background:#bfb29a;width:85%"></div><div style="margin-top:16px;height:10px;background:#bfb29a;width:70%"></div></div>
+ <div class="cap" style="bottom:28px;font-size:15px;color:#8d8f95;letter-spacing:2px">${esc(p.src||'')}</div></div>`},
+search(p,t,d){const q=typed(p.query,t,0.4,14),r=P(t,0.6+p.query.length/14,.5),z=P(t,d*0.6,.8);
+ return `<div class="sc desk vig"><div style="transform:scale(${R(1+0.2*z)});transform-origin:820px 300px;position:absolute;inset:0">
+ <div style="position:absolute;left:240px;top:110px;width:800px;height:64px;border-radius:32px;background:#1d1d22;border:1px solid #444;padding:0 30px;display:flex;align-items:center;font-size:26px">🔍&nbsp;&nbsp;${esc(q)}${q.length<p.query.length?caret(t):''}</div>
+ <div style="position:absolute;left:240px;top:220px;width:800px;opacity:${R(r)};display:flex;gap:26px"><div style="width:360px;height:202px;background:linear-gradient(120deg,#2a0a0c,#0b0b0d);position:relative;border:1px solid #333"><div style="position:absolute;left:20px;bottom:0;width:120px;height:160px">${SVG.sil('#000')}</div><div style="position:absolute;right:16px;top:60px;font:900 48px Inter">ASESINO</div></div>
+ <div><div style="font:800 26px Inter;line-height:1.25">${esc(p.title)}</div><div style="margin-top:14px;font-size:20px;color:#9a9ca3">1,2 M de visualizaciones · <span style="color:${z>0.1?RED:'#9a9ca3'};font-weight:800">${esc(p.date)}</span></div></div></div></div>
+ <div class="cap" style="bottom:24px;font-size:14px;color:#666;letter-spacing:3px">NOMBRE Y RESULTADO FICTICIOS</div></div>`},
+scan(p,t,d){const words=p.words;let h=p.text;const n=words.length;
+ words.forEach(([w,r],i)=>{const a=(0.6+i*(d-1.5)/n),on=t>a,sw=t>a+0.9;h=h.replace(w,`<span style="padding:0 4px;background:${on&&!sw?RED:'transparent'};color:${sw?'#9a9ca3':on?'#fff':'inherit'};${sw?'font-weight:800':''}">${sw?r:w}</span>`)});
+ return `<div class="sc desk vig"><div class="paper mono" style="position:absolute;left:180px;right:180px;top:110px;bottom:110px;padding:50px 60px;font-size:27px;line-height:1.75"><div class="cz" style="font:900 18px Cinzel;letter-spacing:4px;color:#6E0A0E;margin-bottom:18px">REVISIÓN DE PALABRAS DE RIESGO</div>${h}</div></div>`},
+map(p,t,d){const k=P(t,.8,1.2);
+ return `<div class="sc desk vig"><svg viewBox="0 0 1280 720" style="position:absolute;inset:0"><g stroke="#25252b" stroke-width="2">${Array.from({length:14},(_,i)=>`<path d="M${i*100} 0 L${i*100+80} 720"/><path d="M0 ${i*60} L1280 ${i*60+40}"/>`).join('')}</g>
+ <path d="M200 520 Q420 300 700 380 T1060 220" stroke="#3a3a40" stroke-width="18" fill="none"/>
+ <rect x="230" y="470" width="50" height="40" fill="#c9cbd0"/><path d="M222 472 L255 445 L288 472Z" fill="#c9cbd0"/><text x="190" y="545" fill="#c9cbd0" font-size="20" font-family="Inter" font-weight="700">CASA</text>
+ <path d="M255 470 L${R(255+(960-255)*k)} ${R(470+(250-470)*k)}" stroke="${RED}" stroke-width="4" stroke-dasharray="14 10"/>
+ <circle cx="960" cy="250" r="${R(16*P(t,2,.4))}" fill="${RED}"/><circle cx="960" cy="250" r="${R(16+30*((t*1.2)%1))}" fill="none" stroke="${RED}" stroke-width="3" opacity="${R(P(t,2,.4)*(1-(t*1.2)%1))}"/>
+ <text x="990" y="240" fill="#fff" font-size="22" font-family="Inter" font-weight="800" opacity="${R(P(t,2,.4))}">ANTENA</text>
+ <text x="560" y="330" fill="${RED}" font-size="54" font-family="Cinzel" font-weight="900" opacity="${R(P(t,2.2,.5))}">12 km</text></svg>
+ <div class="cap" style="bottom:40px;font-size:15px;color:#777;letter-spacing:3px">MAPA ESTILIZADO · EJEMPLO</div></div>`},
+columns(p,t,d){const a=P(t,.3,.5),b=P(t,1.2,.5),bal=R(-14*(1-P(t,d*0.5,1.2)));
+ return `<div class="sc desk vig"><div style="position:absolute;left:110px;top:150px;width:440px;opacity:${R(a)}"><div class="cz" style="font-size:42px;font-weight:900;color:${RED}">CONDENADO</div><div style="font-size:28px;margin-top:16px;color:#ddd">→ el vídeo se actualiza con la sentencia</div></div>
+ <div style="position:absolute;right:110px;top:150px;width:440px;text-align:right;opacity:${R(b)}"><div class="cz silver" style="font-size:42px;font-weight:900">ABSUELTO</div><div style="font-size:28px;margin-top:16px;color:#ddd">→ tu vídeo no ha hecho daño</div></div>
+ <div style="position:absolute;left:490px;top:360px;width:300px;height:200px">${SVG.balance(bal)}</div></div>`},
+stackheads(p,t,d){let h='';for(let i=0;i<10;i++){const a=P(t,0.15+i*0.18,.3);h+=`<div class="paper" style="position:absolute;left:${300+((i*53)%80)}px;top:${80+i*48}px;width:640px;height:70px;padding:14px 24px;font:900 30px Georgia,serif;opacity:${R(a)};transform:translateY(${R(-40+40*a)}px) rotate(${(i%3-1)*1.2}deg)">${esc(p.text||'HALLAN UNA MOCHILA EN EL PARQUE')}</div>`}
+ const lx=R(250+700*P(t,2.4,d-3));
+ return `<div class="sc desk vig">${h}<div style="position:absolute;left:${lx}px;top:200px;width:240px;height:240px;opacity:${R(P(t,2.2,.4))}">${SVG.lupa}</div></div>`},
+clippings(p,t,d){let h='',ar='';for(let i=0;i<10;i++){const a=P(t,0.1+i*0.12,.35),x=90+(i%5)*210,y=90+Math.floor(i/5)*170;
+ h+=`<div class="paper" style="position:absolute;left:${x}px;top:${R(y-120+120*a)}px;width:180px;height:120px;padding:14px;opacity:${R(a)};transform:rotate(${(i*37%11)-5}deg)"><div style="font:900 15px Georgia,serif">NOTICIA ${i+1}</div><div style="margin-top:10px;height:6px;background:#bfb29a"></div><div style="margin-top:8px;height:6px;background:#bfb29a;width:80%"></div><div style="margin-top:8px;height:6px;background:#bfb29a;width:60%"></div></div>`;
+ const k=P(t,1.8+i*0.08,.6);ar+=`<path d="M${x+90} ${y+120} L${R(x+90+(640-x-90)*k)} ${R(y+120+(560-y-120)*k)}" stroke="${RED}" stroke-width="3"/>`}
+ return `<div class="sc desk vig"><svg viewBox="0 0 1280 720" style="position:absolute;inset:0">${ar}</svg>${h}
+ <div class="paper" style="position:absolute;left:540px;top:540px;width:200px;height:120px;padding:16px;border:3px solid ${RED};opacity:${R(P(t,2.2,.4))}"><div style="font:900 15px Georgia,serif">NOTA DE AGENCIA</div><div style="margin-top:10px;height:6px;background:#bfb29a"></div></div>
+ <div class="cz" style="position:absolute;left:800px;top:560px;font-size:70px;font-weight:900;color:${RED};opacity:${R(P(t,2.8,.4))}">10 = 1</div></div>`},
+abcd(p,t,d){const L=[['A','Documentos oficiales'],['B','Prensa de referencia'],['C','Otros medios'],['D','Foros y redes']];let h='';
+ L.forEach(([l,s],i)=>{const a=P(t,0.15+i*0.12,.4),op=(p.open||[]).includes(i)?P(t,p.openAt[(p.open||[]).indexOf(i)]*d,.5):0;
+  h+=`<div style="position:absolute;left:${110+i*270}px;top:${R(230-40*op)}px;width:250px;height:300px;opacity:${R(a)}"><div style="position:absolute;left:0;top:0;width:100px;height:30px;border-radius:8px 8px 0 0;background:${i===0?RED:'#8a6c4c'}"></div><div style="position:absolute;left:0;top:24px;width:250px;height:276px;border-radius:0 10px 10px 10px;background:linear-gradient(#a98563,#7c5f43);box-shadow:0 20px 40px rgba(0,0,0,.6)">
+  <div class="cz" style="position:absolute;left:0;right:0;top:40px;text-align:center;font-size:96px;font-weight:900;color:#2a1d12">${l}</div><div style="position:absolute;left:0;right:0;top:190px;text-align:center;font:800 18px Inter;color:#2a1d12">${esc(s)}</div></div>
+  ${op?`<div class="paper" style="position:absolute;left:20px;top:${R(-70*op)}px;width:210px;height:120px;padding:12px;font:700 12px Inter;opacity:${R(op)}">${i===0?'SENTENCIA<br><span style="background:#111;color:#111">NOMBRE APELLIDO</span><br>HECHOS PROBADOS':i===3?'"me han dicho que..."':'artículo · fuente'}</div>`:''}
+  ${p.stamp&&p.stamp.i===i?`<div class="stamp" style="left:10px;top:140px;font-size:26px;border-width:4px;transform:rotate(-12deg);opacity:${R(P(t,p.stamp.at*d,.3))}">${esc(p.stamp.text)}</div>`:''}</div>`});
+ return `<div class="sc desk vig"><div class="cap cz silver" style="top:70px;font-size:36px;font-weight:900;letter-spacing:4px">CUATRO NIVELES DE FUENTE</div>${h}</div>`},
+tree(p,t,d){const k=P(t,.8,1.2),e=P(t,d*0.45,1);let h='';
+ for(let i=0;i<10;i++){const y=90+i*58;h+=`<path d="M300 360 C 520 360, 600 ${y}, ${R(300+(880-300)*k)} ${R(360+(y-360)*k)}" stroke="#55565d" stroke-width="3" fill="none"/>
+  <rect x="890" y="${y-20}" width="250" height="40" rx="6" fill="#1d1d22" stroke="#444" opacity="${R(P(t,1.6+i*0.05,.3))}"/><text x="905" y="${y+7}" fill="#c9cbd0" font-size="17" font-family="Inter" font-weight="700" opacity="${R(P(t,1.6+i*0.05,.3))}">MEDIO ${i+1} · </text><text x="1020" y="${y+7}" fill="${RED}" font-size="17" font-family="Inter" font-weight="800" opacity="${R(e)}">41 años ✕</text>`}
+ return `<div class="sc desk vig"><svg viewBox="0 0 1280 720" style="position:absolute;inset:0">${h}<circle cx="260" cy="360" r="70" fill="${RED}"/><text x="260" y="356" text-anchor="middle" fill="#fff" font-size="20" font-family="Inter" font-weight="900">NOTA DE</text><text x="260" y="382" text-anchor="middle" fill="#fff" font-size="20" font-family="Inter" font-weight="900">AGENCIA</text></svg>
+ <div class="cap" style="bottom:22px;font-size:22px;color:#c9cbd0;opacity:${R(P(t,d*0.6,.6))}">Parecen diez fuentes. Es una sola · <span class="red">información circular</span></div></div>`},
+textcompare(p,t,d){const s=P(t,1.2,.8),e=P(t,d*0.45,.8);
+ const art=(n)=>`<div class="paper" style="width:500px;height:430px;padding:30px;font-size:21px;line-height:1.6"><div class="cz" style="font-weight:900;font-size:16px;letter-spacing:3px;margin-bottom:12px">MEDIO ${n}</div>El detenido, <span style="background:rgba(200,20,28,${R(.9*e)});color:${e>0.5?'#fff':'inherit'}">de 41 años</span>, fue trasladado a dependencias policiales. <span style="background:rgba(160,162,170,${R(.55*s)})">Según fuentes cercanas a la investigación, el sospechoso habría mantenido una discusión previa con la víctima.</span></div>`;
+ return `<div class="sc desk vig"><div style="position:absolute;left:100px;top:110px;display:flex;gap:80px;opacity:${R(P(t,.2,.5))}">${art('A')}${art('B')}</div><div class="cap" style="bottom:40px;font-size:16px;color:#777;letter-spacing:3px">TEXTOS DE EJEMPLO</div></div>`},
+sentence(p,t,d){const h1=P(t,d*0.55,.6);
+ return `<div class="sc desk vig"><div class="paper" style="position:absolute;left:300px;top:${R(60-80*P(t,1,d))}px;width:680px;height:900px;padding:50px 60px;font-size:19px;line-height:1.7">
+ <div class="cz" style="text-align:center;font-weight:900;font-size:22px;letter-spacing:3px">SENTENCIA Nº ███/20██</div><div style="text-align:center;font-size:15px;color:#6a5e4c;margin-bottom:24px">AUDIENCIA PROVINCIAL · SECCIÓN ██</div>
+ <b>ANTECEDENTES DE HECHO</b><div style="margin:8px 0 20px">El Ministerio Fiscal formuló acusación contra <span style="background:#111;color:#111">NOMBRE APELLIDO</span>, como autor de…</div>
+ <b style="background:rgba(200,20,28,${R(h1)});color:${h1>0.5?'#fff':'inherit'};padding:2px 8px">HECHOS PROBADOS</b><div style="margin-top:8px">ÚNICO.- Se declara probado que el día ██ de ████, el acusado <span style="background:#111;color:#111">N. A.</span>…</div>
+ <div style="margin-top:20px"><b>FUNDAMENTOS DE DERECHO</b></div><div style="height:9px;background:#bfb29a;margin-top:14px"></div><div style="height:9px;background:#bfb29a;margin-top:14px;width:80%"></div></div>
+ <div style="position:absolute;left:40px;top:60px;width:230px;font-size:17px;color:#c9cbd0;line-height:1.5"><div class="lab red" style="position:relative">CENDOJ</div><div style="margin-top:12px">Sentencias públicas, con los datos personales anonimizados</div></div>
+ <div class="cap" style="bottom:18px;font-size:13px;color:#666;letter-spacing:3px">DOCUMENTO DE EJEMPLO · NO ES UN CASO REAL</div></div>`},
+markers(p,t,d){let h='';p.lines.forEach(([s,tag],i)=>{const a=P(t,0.3+i*(d-1)/p.lines.length,.4),c=tag==='HECHO';
+ h+=`<div style="display:flex;align-items:center;gap:24px;margin-top:30px;opacity:${R(0.35+0.65*a)}"><div style="width:190px;text-align:center;font:900 18px Inter;letter-spacing:3px;padding:10px;border-radius:6px;background:${a>0.5?(c?'#c9cbd0':RED):'#222'};color:${c?'#111':'#fff'}">${tag}</div><div class="mono" style="font-size:25px;color:#eee">${esc(s)}</div></div>`});
+ return `<div class="sc desk vig"><div style="position:absolute;left:120px;top:150px;right:100px">${h}</div></div>`},
+oldclip(p,t,d){const y=P(t,.5,d*0.35),s=P(t,d*0.4,.3);
+ return `<div class="sc desk vig"><div class="paper" style="position:absolute;left:330px;top:120px;width:620px;height:460px;padding:40px;transform:rotate(-2deg);filter:sepia(${R(y)}) brightness(${R(1-0.25*y)})"><div style="display:flex;justify-content:space-between;font:800 18px Inter"><span>NOTICIA</span><span style="color:#6E0A0E">12 · 03 · 2019</span></div><div style="font:900 44px Georgia,serif;margin-top:26px;line-height:1.1">Detenido un vecino por el crimen del polígono</div><div style="margin-top:24px;height:9px;background:#bfb29a"></div><div style="margin-top:14px;height:9px;background:#bfb29a;width:75%"></div></div>
+ <div class="stamp" style="left:560px;top:420px;font-size:46px;transform:rotate(-10deg) scale(${R(2-P(t,d*0.4,.3))});opacity:${R(s)}">ACTUALIZAR</div>
+ <div style="position:absolute;left:60px;top:80px;width:240px;opacity:${R(P(t,d*0.6,.5))}"><div class="lab red" style="position:relative">Después</div>${['2020 · Recurso','2021 · Absolución','2023 · Nueva prueba'].map(x=>`<div style="margin-top:18px;font:700 20px Inter;color:#ddd">● ${x}</div>`).join('')}</div>
+ <div class="cap" style="bottom:22px;font-size:20px;color:#c9cbd0;opacity:${R(P(t,d*0.75,.5))}">Si un artículo desaparece, a veces sigue en archivos web como el Wayback Machine</div></div>`},
+unverified(p,t,d){const s=P(t,.9,.3),f=C((t-(d*0.6))/(d*0.3));
+ return `<div class="sc desk vig"><div class="mono" style="position:absolute;left:150px;right:150px;top:250px;font-size:34px;line-height:1.5;color:rgba(240,240,240,${R(1-f*0.85)})">“${esc(p.text)}”</div>
+ <div class="stamp" style="left:50%;top:330px;font-size:56px;transform:translate(-50%,0) rotate(-7deg) scale(${R(2.2-1.2*s)});opacity:${R(s)}">NO VERIFICADO</div>
+ <div class="cap" style="bottom:70px;font-size:28px;font-weight:700;opacity:${R(f)}">${esc(p.after||'')}</div></div>`},
+table(p,t,d){const hl=P(t,d*0.4,.5);
+ return `<div class="sc desk vig"><div class="lab" style="left:120px;top:80px;color:#8d8f95">${esc(p.file||'')}</div><div class="mono" style="position:absolute;left:120px;right:120px;top:120px;font-size:20px">
+ <div style="display:grid;grid-template-columns:${p.cols};gap:0;border-bottom:2px solid ${RED};padding:12px 0;color:#c9cbd0;font-weight:700">${p.head.map(h=>`<div>${esc(h)}</div>`).join('')}</div>
+ ${p.rows.map((r,i)=>`<div style="display:grid;grid-template-columns:${p.cols};padding:14px 0;border-bottom:1px solid #2a2a30;opacity:${R(P(t,0.3+i*0.2,.4))};background:${i===p.hl?`rgba(200,20,28,${R(.45*hl)})`:'transparent'}">${r.map(c=>`<div>${esc(c)}</div>`).join('')}</div>`).join('')}</div>
+ ${p.link?`<div class="paper mono" style="position:absolute;left:120px;bottom:60px;width:760px;padding:16px 24px;font-size:20px;opacity:${R(P(t,d*0.55,.5))}">${esc(p.link)} <span style="background:${RED};color:#fff;padding:0 6px">[F3]</span></div>`:''}</div>`},
+encyclopedia(p,t,d){const n=P(t,1.2,.6),a=P(t,d*0.45,1);
+ return `<div class="sc desk vig"><div style="position:absolute;left:110px;top:90px;width:640px;height:540px;background:#f3f3f3;color:#222;padding:40px;font:19px/1.7 Georgia,serif">
+ <div style="font-size:34px;border-bottom:1px solid #aaa;padding-bottom:8px">Artículo de enciclopedia</div>
+ <p>El caso se abrió en 1998 tras la denuncia de un vecino.<sup style="color:${n>0.5?RED:'#36c'};font-weight:${n>0.5?900:400}">[1]</sup> La investigación se prolongó durante dos años<sup style="color:${n>0.5?RED:'#36c'};font-weight:${n>0.5?900:400}">[2]</sup> y el juicio terminó con una sentencia firme.<sup style="color:${n>0.5?RED:'#36c'};font-weight:${n>0.5?900:400}">[3]</sup></p><p style="color:#999">Según algunos foros, el acusado tenía antecedentes. <span style="color:${RED};font-weight:800;opacity:${R(n)}">[sin fuente]</span></p></div>
+ <svg viewBox="0 0 1280 720" style="position:absolute;inset:0">${[0,1,2].map(i=>`<path d="M720 ${300+i*20} L${R(720+(900-720)*a)} ${R(300+i*20+(170+i*170-300-i*20)*a)}" stroke="${RED}" stroke-width="3"/>`).join('')}</svg>
+ ${['[1] DENUNCIA','[2] AUTO JUDICIAL','[3] SENTENCIA'].map((s,i)=>`<div class="paper" style="position:absolute;left:910px;top:${120+i*170}px;width:260px;height:110px;padding:18px;font:800 18px Inter;opacity:${R(P(t,d*0.45+0.8+i*0.3,.4))}">${s}<div style="height:6px;background:#bfb29a;margin-top:14px"></div></div>`).join('')}
+ <div class="cap" style="bottom:20px;font-size:13px;color:#666;letter-spacing:3px">ARTÍCULO GENÉRICO DE EJEMPLO</div></div>`},
+emptyframe(p,t,d){const k=P(t,.3,.6);
+ return `<div class="sc desk vig"><div style="position:absolute;left:290px;top:140px;width:700px;height:400px;border:3px dashed #55565d;opacity:${R(k)};display:flex;align-items:center;justify-content:center"><div class="lab" style="position:relative;color:#c9cbd0;font-size:22px">${esc(p.label)}</div></div>
+ ${p.list?`<div class="cap" style="top:570px;font-size:22px;color:#8d8f95;opacity:${R(P(t,1,.6))}">${esc(p.list)}</div>`:''}</div>`},
+cursor(p,t,d){const out=C((t-(d-1))/0.6);
+ return `<div class="sc desk vig"><div style="position:absolute;left:290px;top:300px;width:700px;height:110px;background:#141418;border:1px solid #444;border-radius:10px;padding:30px;font-size:40px" class="mono">${caret(t)}</div><div style="position:absolute;inset:0;background:#000;opacity:${R(out)}"></div></div>`},
+prompt(p,t,d){let h='',acc=0.4;const cps=p.cps||40;
+ p.lines.forEach((ln,i)=>{const s=typed(ln.t,t,acc,cps),done=s.length===ln.t.length,st=(p.strike===i)?P(t,acc+ln.t.length/cps+0.8,.4):0,ok=(p.ok===i)?P(t,acc+ln.t.length/cps+0.8,.4):0;
+  if(t>acc) h+=`<div style="margin-top:12px;color:${ln.c||'#e9e9ec'};position:relative">${ln.k?`<span style="color:#6f7079">${esc(ln.k)} </span>`:''}${esc(s)}${!done?caret(t):''}${st?`<span style="position:absolute;left:0;top:50%;height:4px;width:${R(st*100)}%;background:${RED}"></span>`:''}${ok?` <span style="color:#6fd38a;font-weight:900">✓</span>`:''}${st>0.9?` <span style="color:${RED};font-weight:900">✕</span>`:''}</div>`;
+  acc+=ln.t.length/cps+0.25});
+ return `<div class="sc desk vig"><div style="position:absolute;left:130px;right:130px;top:${p.top||100}px;bottom:${p.top||100}px;background:#101014;border:1px solid #3a3a40;border-radius:12px;overflow:hidden">
+ <div style="height:44px;background:#18181d;display:flex;align-items:center;gap:10px;padding:0 18px"><span style="width:12px;height:12px;border-radius:50%;background:${RED}"></span><span style="width:12px;height:12px;border-radius:50%;background:#55565d"></span><span style="width:12px;height:12px;border-radius:50%;background:#55565d"></span><span style="margin-left:16px;font:700 15px Inter;color:#9a9ca3;letter-spacing:2px">${esc(p.title||'PROMPT')}</span></div>
+ <div class="mono" style="padding:20px 34px;font-size:${p.fs||25}px;line-height:1.45">${h}</div></div></div>`},
+phones(p,t,d){let h='';for(let i=0;i<6;i++){const a=P(t,0.4+i*0.35,.35);h+=`<div style="position:absolute;left:${130+i*175}px;top:${170+(i%2)*40}px;width:150px;height:300px;border-radius:22px;border:5px solid #3a3a40;background:#0c0c0f;opacity:${R(a)};overflow:hidden"><div class="paper" style="position:absolute;left:12px;right:12px;top:60px;height:150px;filter:blur(3px);padding:10px"><div style="width:50px;height:60px;background:#888"></div><div style="height:6px;background:#999;margin-top:10px"></div></div></div>`}
+ const s=P(t,d*0.6,.3);
+ return `<div class="sc desk vig">${h}<div class="stamp" style="left:50%;top:290px;font-size:90px;transform:translate(-50%,0) rotate(-10deg) scale(${R(2.4-1.4*s)});opacity:${R(s)};background:rgba(10,10,11,.75)">FALSO</div></div>`},
+tiles(p,t,d){const ks=['carretera','comisaria','telefono','llaves','puerta'],labs=['Carretera de noche','Comisaría años 90','Manos y teléfono','Unas llaves','Puerta entreabierta'];const per=d/5;const i=Math.min(4,Math.floor(t/per)),lt=t-i*per;
+ return `<div class="sc desk vig"><div style="position:absolute;left:380px;top:100px;width:520px;height:460px;border-radius:24px;background:radial-gradient(circle at 50% 40%,#3a3a44,#141418);transform:scale(${R(1+0.06*lt/per)});opacity:${R(P(lt,0,.25))}">${SVG.icon[ks[i]].replace('<svg ','<svg width="500" height="440" ')}</div>
+ <div class="cap cz silver" style="bottom:70px;font-size:34px;font-weight:900;letter-spacing:4px">${labs[i]}</div><div style="position:absolute;left:0;right:0;top:40px;display:flex;justify-content:center;gap:10px">${ks.map((_,j)=>`<span style="width:40px;height:4px;background:${j<=i?RED:'#333'}"></span>`).join('')}</div></div>`},
+placeholder(p,t,d){const k=P(t,.2,.5);
+ return `<div class="sc desk"><div class="ph" style="opacity:${R(k)}"><div class="lab red" style="position:relative;font-size:18px">Plano pendiente</div><div class="cz silver" style="font-size:44px;font-weight:900;margin-top:18px;padding:0 40px">${esc(p.title)}</div><div style="margin-top:22px;font-size:20px;color:#9a9ca3;padding:0 60px;line-height:1.5">${esc(p.desc||'')}</div></div>${p.label?`<div class="recl" style="opacity:${R(k)}">${esc(p.label)}</div>`:''}</div>`},
+counter(p,t,d){const n=Math.floor(1+(p.to-1)*P(t,.4,d*0.7));let coins='';for(let i=0;i<Math.min(28,n);i++)coins+=`<div style="position:absolute;left:${820+(i%4)*70}px;bottom:${100+Math.floor(i/4)*26}px;width:60px;height:22px;border-radius:50%;background:linear-gradient(#e9e9ec,#8d8f95);border:2px solid #555"></div>`;
+ return `<div class="sc desk vig"><div style="position:absolute;left:140px;top:210px"><div class="lab red" style="position:relative">Intentos</div><div class="cz silver" style="font-size:200px;font-weight:900;line-height:1">${n}</div><div style="font-size:22px;color:#8d8f95">× cada plano del documental</div></div>${coins}<div class="lab" style="left:820px;bottom:60px;color:#8d8f95">Créditos</div></div>`},
+budget(p,t,d){const s=P(t,d*0.45,.3),out=C((t-(d-1))/0.7);
+ const rows=['Imágenes IA','Clips de vídeo IA','Voz','Música y licencias','Horas de trabajo'];
+ return `<div class="sc desk vig"><div class="paper mono" style="position:absolute;left:330px;top:90px;width:620px;height:540px;padding:44px 50px;font-size:22px"><div class="cz" style="font-weight:900;font-size:22px;letter-spacing:4px;color:#6E0A0E">PRESUPUESTO · DOCUMENTAL 18 MIN</div>
+ ${rows.map((r,i)=>`<div style="display:flex;justify-content:space-between;margin-top:26px;opacity:${R(P(t,0.3+i*0.25,.3))}"><span>${r}</span><span style="filter:blur(5px)">██,██</span></div>`).join('')}
+ <div style="display:flex;justify-content:space-between;margin-top:44px;border-top:3px solid #333;padding-top:18px;font-weight:900;font-size:28px"><span>TOTAL</span><span>████</span></div></div>
+ <div class="stamp" style="left:690px;top:470px;font-size:44px;transform:rotate(-10deg) scale(${R(2.2-1.2*s)});opacity:${R(s)};background:#e6dbc4">EP05</div><div style="position:absolute;inset:0;background:#000;opacity:${R(out)}"></div></div>`},
+black(p,t,d){return `<div class="sc" style="background:#000"></div>`}
+};
+let SPEC=[],MODE='h',HOOK='',CAPS=[];
+function frame(t){
+ const sc=SPEC.find(s=>t>=s.start&&t<s.end)||SPEC[SPEC.length-1];
+ const lt=t-sc.start,d=sc.end-sc.start,fade=R(C(lt/0.25));
+ let html=S[sc.type](sc.p||{},lt,d);
+ document.getElementById('stage').innerHTML=`<div style="position:absolute;inset:0;opacity:${sc.cut?1:fade}">${html}</div>`;
+ if(MODE==='v'){const hk=P(t,0,.4),small=P(t,2.6,.5);
+  const cap=CAPS.find(c=>t>=c[0]&&t<c[1]);
+  document.getElementById('over').innerHTML=`<div style="position:absolute;left:60px;right:60px;top:${R(170+180*(1-small))}px;text-align:center;font-family:Cinzel;font-weight:900;font-size:${R(64+40*(1-small))}px;line-height:1.05;letter-spacing:2px;opacity:${R(hk)}"><span class="silver">${esc(HOOK)}</span></div>
+  <div style="position:absolute;left:70px;right:70px;top:1320px;text-align:center;font:800 58px/1.2 Inter;color:#fff;text-shadow:0 4px 12px #000">${cap?esc(cap[2]):''}</div>
+  <div style="position:absolute;left:0;right:0;bottom:120px;text-align:center;font:700 26px Inter;letter-spacing:6px;color:#8d8f95">DOSSIER CRIMINAL</div>`}
+ return sc.type+'|'+document.getElementById('page').innerHTML.length+'|'+document.getElementById('page').innerHTML;
+}
+function setup(spec,mode,hook,caps){SPEC=spec;MODE=mode;HOOK=hook||'';CAPS=caps||[];
+ if(mode==='v'){const st=document.getElementById('stage');st.style.transform='scale(0.84375)';st.style.top='600px';document.body.style.width='1080px';document.body.style.height='1920px'}
+ else{document.body.style.width='1280px';document.body.style.height='720px'}}
+</script></body></html>

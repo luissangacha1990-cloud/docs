@@ -1,0 +1,296 @@
+1
+00:00:00,100 --> 00:00:05,510
+YouTube no desmonetiza un canal de true crime por usar inteligencia artificial.
+
+2
+00:00:05,460 --> 00:00:09,013
+Lo desmonetiza por tres cosas concretas.
+
+3
+00:00:09,013 --> 00:00:13,907
+Y la tercera ni siquiera te quita los anuncios: te quita el vídeo.
+
+4
+00:00:13,907 --> 00:00:16,355
+Esto es Dossier Criminal.
+
+5
+00:00:16,355 --> 00:00:25,013
+Lo produzco con inteligencia artificial, y antes de publicar el primer episodio me leí enteras las normas de monetización de YouTube.
+
+6
+00:00:25,013 --> 00:00:26,815
+No por gusto.
+
+7
+00:00:26,815 --> 00:00:35,184
+Porque si te equivocas, no pierdes un vídeo: según la propia YouTube, pueden retirarte la monetización del canal entero.
+
+8
+00:00:35,184 --> 00:00:38,697
+Empiezo por el error más fácil de cometer.
+
+9
+00:00:38,697 --> 00:00:41,934
+Error número uno: la plantilla.
+
+10
+00:00:41,934 --> 00:00:48,342
+En julio de 2025, YouTube cambió el nombre de su norma de "contenido repetitivo".
+
+11
+00:00:48,342 --> 00:00:51,486
+Ahora se llama "contenido inauténtico".
+
+12
+00:00:51,486 --> 00:01:01,592
+Y la definición es esta: contenido producido en masa o repetitivo, que parece hecho con una plantilla, con poca o ninguna variación entre vídeos.
+
+13
+00:01:01,592 --> 00:01:05,934
+Ahora léelo pensando en un canal de crímenes hecho con IA.
+
+14
+00:01:05,934 --> 00:01:08,250
+Misma voz sintética.
+
+15
+00:01:08,250 --> 00:01:10,184
+Misma música.
+
+16
+00:01:10,184 --> 00:01:14,289
+El mismo hombre con sombrero bajo la lluvia en cada vídeo.
+
+17
+00:01:14,289 --> 00:01:18,078
+El mismo arranque: "en una tranquila noche de...
+
+18
+00:01:18,078 --> 00:01:20,986
+Cambias el nombre del caso y listo.
+
+19
+00:01:20,986 --> 00:01:23,210
+Eso es una plantilla.
+
+20
+00:01:23,210 --> 00:01:27,276
+Y aquí viene lo curioso: la IA no es el problema.
+
+21
+00:01:27,276 --> 00:01:30,460
+YouTube ha dejado claro que se puede usar.
+
+22
+00:01:30,460 --> 00:01:39,210
+Lo que no se puede monetizar es el contenido hecho con plantillas genéricas, sin el análisis o el punto de vista original de quien lo hace.
+
+23
+00:01:39,210 --> 00:01:43,289
+Por eso, antes de cada guion, hago una prueba.
+
+24
+00:01:43,289 --> 00:01:47,447
+La llamo la prueba del nombre: tapo el nombre del caso.
+
+25
+00:01:47,447 --> 00:01:51,973
+Si el guion sirve para cualquier otro crimen, no lo publico.
+
+26
+00:01:51,973 --> 00:01:56,736
+Una noche fría, alguien llamó a la puerta" vale para mil casos.
+
+27
+00:01:56,736 --> 00:02:05,881
+A las once y cuarenta de la noche, el teléfono de la víctima se conectó a una antena que no cuadra con la versión del acusado" solo vale para uno.
+
+28
+00:02:05,881 --> 00:02:12,947
+Eso es lo que buscas: una hora que no cuadra, una prueba que se impugnó, una decisión del tribunal.
+
+29
+00:02:12,947 --> 00:02:15,421
+La plantilla tiene arreglo.
+
+30
+00:02:15,421 --> 00:02:21,763
+El segundo error es peor, porque mucha gente cree que es justo lo que funciona: el morbo.
+
+31
+00:02:21,763 --> 00:02:28,355
+En julio de 2026, YouTube aclaró esta norma y la dividió en tres categorías.
+
+32
+00:02:28,355 --> 00:02:40,684
+Una de ellas debería preocupar a cualquier canal de crímenes: el contenido insatisfactorio o perturbador, pensado para angustiar o manipular emocionalmente al espectador y así conseguir vistas.
+
+33
+00:02:40,684 --> 00:02:43,473
+Piensa en lo que se ve en el género.
+
+34
+00:02:43,473 --> 00:02:46,750
+Recreaciones con sangre hechas con IA.
+
+35
+00:02:46,750 --> 00:02:49,539
+Gritos añadidos en el montaje.
+
+36
+00:02:49,539 --> 00:02:53,434
+Miniaturas con la cara de la víctima y un cuchillo.
+
+37
+00:02:53,434 --> 00:02:59,605
+Todo eso existe para que no puedas apartar la mirada, y es justo lo que describe la norma.
+
+38
+00:02:59,605 --> 00:03:11,197
+Y hay un segundo golpe: según las directrices para anunciantes, el contenido centrado en sangre, violencia o heridas, sin otro contexto, no es apto para anuncios.
+
+39
+00:03:11,197 --> 00:03:17,486
+Aquí siempre me dicen: "pero el true crime va de crímenes, no puedes contarlo sin violencia".
+
+40
+00:03:17,486 --> 00:03:21,065
+Y es verdad que no puedes esconder lo que pasó.
+
+41
+00:03:21,065 --> 00:03:26,052
+La diferencia está entre informar de un hecho y recrearlo para impresionar.
+
+42
+00:03:26,052 --> 00:03:29,723
+La autopsia determinó tres heridas" es un dato.
+
+43
+00:03:29,723 --> 00:03:33,684
+Un plano generado de esas heridas es un espectáculo.
+
+44
+00:03:33,684 --> 00:03:39,776
+Por eso me puse una regla: si un plano no aporta información sobre el caso, sobra.
+
+45
+00:03:39,776 --> 00:03:48,197
+En Dossier Criminal la regla es sencilla: ni cadáveres, ni sangre, ni detalles gráficos que no aporten nada al caso.
+
+46
+00:03:48,197 --> 00:03:54,052
+La tensión sale de la información: qué se sabía, qué no, y quién mentía.
+
+47
+00:03:54,052 --> 00:04:01,302
+Tengo un checklist gratuito con las trece comprobaciones que hago antes de publicar; te lo dejo en la descripción.
+
+48
+00:04:01,302 --> 00:04:04,947
+Y ahora, la tercera: la más grave.
+
+49
+00:04:04,947 --> 00:04:09,315
+Error número tres: recrear con IA a las víctimas.
+
+50
+00:04:09,315 --> 00:04:12,289
+Aquí ya no hablamos de monetización.
+
+51
+00:04:12,289 --> 00:04:24,197
+Desde enero de 2024, las normas de acoso de YouTube prohíben el contenido que simula de forma realista a menores fallecidos o a víctimas de hechos violentos describiendo su muerte.
+
+52
+00:04:24,197 --> 00:04:31,394
+Y eso no se castiga quitando anuncios: se retira el vídeo, y las reincidencias acaban en strikes.
+
+53
+00:04:31,540 --> 00:04:34,358
+Esa norma no salió de la nada.
+
+54
+00:04:34,308 --> 00:04:45,400
+En 2023 se extendió, sobre todo en TikTok, una tendencia: niños asesinados, recreados con IA, contando en primera persona cómo murieron.
+
+55
+00:04:45,400 --> 00:04:50,255
+Algunos de esos vídeos superaron los dos millones de visualizaciones.
+
+56
+00:04:50,255 --> 00:04:56,900
+Piensa en la familia viendo una cara y una voz inventadas que dicen cosas que nunca dijo esa persona.
+
+57
+00:04:56,900 --> 00:04:59,584
+Eso es inventar un testimonio.
+
+58
+00:04:59,584 --> 00:05:06,032
+Y en Dossier Criminal hay una regla que no se toca: nunca inventamos testimonios ni pruebas.
+
+59
+00:05:06,032 --> 00:05:10,097
+Este error tiene una segunda parte, más técnica.
+
+60
+00:05:10,097 --> 00:05:19,611
+Si usas escenas con IA que parecen reales, YouTube te pide declararlo al subir el vídeo: hay una casilla de contenido alterado o sintético.
+
+61
+00:05:19,611 --> 00:05:23,887
+Mucha gente no la marca por miedo a perder la monetización.
+
+62
+00:05:23,887 --> 00:05:31,400
+Pero según la ayuda de YouTube, declararlo no limita ni la audiencia ni la posibilidad de ganar dinero con el vídeo.
+
+63
+00:05:31,400 --> 00:05:39,216
+Lo que sí puede pasar es lo contrario: que YouTube ponga la etiqueta por su cuenta si cree que el contenido puede confundir.
+
+64
+00:05:39,216 --> 00:05:42,690
+Así que no marcarla no te protege de nada.
+
+65
+00:05:42,690 --> 00:05:49,821
+Por eso todas nuestras recreaciones llevan un rótulo que dice "Recreación" y no imitan el rostro de nadie real.
+
+66
+00:05:49,821 --> 00:05:56,005
+El rótulo no le quita nada a la escena: le dice al espectador que puede fiarse del resto.
+
+67
+00:05:56,005 --> 00:05:59,611
+Plantilla, morbo y víctimas recreadas.
+
+68
+00:05:59,611 --> 00:06:04,992
+Fíjate en lo que tienen en común: ninguno de los tres consiste en usar IA.
+
+69
+00:06:04,992 --> 00:06:10,295
+Los tres son formas de no aportar nada propio, o de aportar algo falso.
+
+70
+00:06:10,295 --> 00:06:13,926
+La IA solo los hace más baratos de producir.
+
+71
+00:06:13,926 --> 00:06:18,005
+Y eso me lleva a lo que más me costó cambiar cuando empecé.
+
+72
+00:06:18,005 --> 00:06:22,321
+No fueron las imágenes ni la voz: fue una sola palabra.
+
+73
+00:06:22,321 --> 00:06:31,518
+Una palabra que casi todos los canales del género usan en sus títulos y que en Dossier Criminal está prohibida mientras no haya sentencia firme.
+
+74
+00:06:31,518 --> 00:06:33,545
+¿Sabes cuál es?
+

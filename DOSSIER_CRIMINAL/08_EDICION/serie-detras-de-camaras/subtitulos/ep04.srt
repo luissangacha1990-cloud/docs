@@ -1,0 +1,232 @@
+1
+00:00:00,100 --> 00:00:05,036
+Este es el prompt exacto que uso para las escenas de Dossier Criminal.
+
+2
+00:00:04,986 --> 00:00:08,631
+Y lo primero que tiene no es lo que debe aparecer.
+
+3
+00:00:08,631 --> 00:00:11,263
+Es lo que nunca puede aparecer.
+
+4
+00:00:11,263 --> 00:00:14,368
+Tres cosas que nunca le pido a la IA.
+
+5
+00:00:14,368 --> 00:00:18,381
+Una: rostros reconocibles de personas reales.
+
+6
+00:00:18,381 --> 00:00:23,460
+Ni víctimas, ni acusados, ni policías, ni testigos.
+
+7
+00:00:23,460 --> 00:00:27,736
+Dos: sangre, cadáveres o violencia explícita.
+
+8
+00:00:27,736 --> 00:00:36,039
+Y tres, la menos obvia: documentos, fotos policiales o portadas de periódico falsas que parezcan auténticas.
+
+9
+00:00:36,039 --> 00:00:38,250
+¿Por qué los documentos?
+
+10
+00:00:38,250 --> 00:00:43,328
+Porque un vídeo se recorta, se descarga y se comparte sin contexto.
+
+11
+00:00:43,328 --> 00:00:48,750
+Una "ficha policial" generada con IA puede acabar circulando como si fuera real.
+
+12
+00:00:48,750 --> 00:00:51,802
+Y ese daño ya no lo controlas tú.
+
+13
+00:00:51,802 --> 00:00:59,618
+Basta con que alguien haga una captura sin el rótulo de "Recreación" para que esa imagen empiece a circular como una prueba.
+
+14
+00:00:59,618 --> 00:01:08,657
+Por eso, en este canal, ningún documento se genera con IA: los documentos que salen en pantalla son reales y llevan su fuente.
+
+15
+00:01:08,657 --> 00:01:11,710
+Entonces, ¿qué sí puedo mostrar?
+
+16
+00:01:11,710 --> 00:01:20,276
+Lugares genéricos, o inspirados en el lugar real: una carretera secundaria de noche o una comisaría de los años noventa.
+
+17
+00:01:20,276 --> 00:01:27,552
+Siluetas de espaldas, manos y objetos: un teléfono, unas llaves, una puerta entreabierta.
+
+18
+00:01:27,552 --> 00:01:30,263
+Y la ambientación de la época.
+
+19
+00:01:30,263 --> 00:01:33,263
+Con eso se puede contar casi todo.
+
+20
+00:01:33,263 --> 00:01:36,210
+La tensión no necesita una cara.
+
+21
+00:01:36,210 --> 00:01:38,500
+Ahora, el prompt.
+
+22
+00:01:38,500 --> 00:01:52,078
+Tiene siempre la misma estructura, en este orden: tipo de plano; sujeto genérico; lugar o época; una acción breve; la luz; la paleta del canal; el estilo; el movimiento de cámara.
+
+23
+00:01:52,078 --> 00:01:58,171
+Y al final, dos cosas obligatorias: "sin texto" y "sin rostros reconocibles".
+
+24
+00:01:58,171 --> 00:02:06,657
+Vamos con un ejemplo: tengo que mostrar una cabina telefónica en una carretera, de noche, en 1998.
+
+25
+00:02:06,657 --> 00:02:13,355
+La versión uno de mi prompt fue: "cabina telefónica de noche en una carretera, estilo crimen".
+
+26
+00:02:13,355 --> 00:02:20,736
+Fíjate en lo que le falta: no dice qué plano, ni qué luz, ni qué época, ni qué no puede aparecer.
+
+27
+00:02:20,736 --> 00:02:27,552
+Todo eso lo decide la IA con su idea de "crimen", y esa idea suele traer justo lo que no quieres.
+
+28
+00:02:27,552 --> 00:02:38,407
+Versión dos, con la estructura: "Plano general de una cabina telefónica en el arcén de una carretera secundaria, España rural, 1998.
+
+29
+00:02:38,407 --> 00:02:41,486
+La puerta de la cabina está entreabierta.
+
+30
+00:02:41,486 --> 00:02:45,447
+Luz de una única farola amarilla, niebla baja.
+
+31
+00:02:45,447 --> 00:02:49,763
+Paleta: negro carbón, rojo carmesí y plata.
+
+32
+00:02:49,763 --> 00:02:54,276
+Estilo cinematográfico documental, grano de película.
+
+33
+00:02:54,276 --> 00:02:57,131
+Cámara: acercamiento lento.
+
+34
+00:02:57,131 --> 00:03:00,052
+La v2 es mucho más precisa.
+
+35
+00:03:00,052 --> 00:03:04,644
+Pero fíjate en lo que todavía no dice: no habla de personas.
+
+36
+00:03:04,644 --> 00:03:10,868
+Y si no lo dices, la IA puede añadir una figura junto a la cabina, con la cara visible.
+
+37
+00:03:10,868 --> 00:03:18,750
+Por eso existe la v3: añado al final "sin personas visibles, sin texto, sin rostros reconocibles".
+
+38
+00:03:18,750 --> 00:03:22,460
+Lo que no escribes, la IA lo decide por ti.
+
+39
+00:03:22,460 --> 00:03:25,802
+¿Y si la escena necesita a una persona?
+
+40
+00:03:25,802 --> 00:03:31,789
+Entonces escribo "silueta de espaldas", "figura a contraluz" o "manos en primer plano".
+
+41
+00:03:31,789 --> 00:03:38,763
+Nunca escribo "un hombre de unos cuarenta años con bigote", porque eso empieza a parecerse a alguien real.
+
+42
+00:03:38,763 --> 00:03:44,868
+Y si se parece a alguien real, aunque sea por casualidad, ese plano no se publica.
+
+43
+00:03:44,868 --> 00:03:56,907
+Para convertirlo en vídeo, uso la imagen v3 como primer fotograma y le pido muy poco movimiento: un acercamiento lento, la niebla moviéndose, el parpadeo de la farola.
+
+44
+00:03:56,907 --> 00:04:04,276
+Cuanto más movimiento pides, más se inventa la IA, y más probable es que aparezca algo que no quieres.
+
+45
+00:04:04,276 --> 00:04:12,736
+Herramientas como Kling permiten usar una imagen como primer fotograma; el nombre exacto de la opción cambia según la herramienta.
+
+46
+00:04:12,736 --> 00:04:20,763
+Y la última pieza no está en el prompt, sino en el montaje: cada plano recreado lleva un rótulo que dice "Recreación".
+
+47
+00:04:20,763 --> 00:04:28,631
+Además, al subir el vídeo, marco la casilla de contenido alterado o sintético cuando hay escenas realistas.
+
+48
+00:04:28,631 --> 00:04:33,460
+Ya te conté en otro vídeo por qué eso no perjudica la monetización.
+
+49
+00:04:33,460 --> 00:04:39,328
+Esta plantilla de prompt también está resumida en el checklist gratuito de la descripción.
+
+50
+00:04:39,484 --> 00:04:41,762
+Todo queda registrado.
+
+51
+00:04:41,712 --> 00:04:48,844
+Por cada imagen o clip apunto el prompt, la herramienta, la fecha y en qué plano del episodio se usa.
+
+52
+00:04:48,844 --> 00:04:54,449
+Si un día alguien pregunta si una escena es real, tengo la respuesta y la prueba.
+
+53
+00:04:54,449 --> 00:05:04,068
+Y hay otra razón: si una escena genera dudas después de publicar, el registro me dice qué prompt la produjo y puedo corregirla en vez de adivinar.
+
+54
+00:05:04,068 --> 00:05:09,897
+Lo que no te he contado es cuántas veces tuve que generar esta escena hasta que salió bien.
+
+55
+00:05:09,897 --> 00:05:13,028
+Cada intento con IA cuesta créditos.
+
+56
+00:05:13,028 --> 00:05:21,436
+Y cuando multiplicas eso por todos los planos de un documental de 18 minutos, el número que sale no es el que imaginaba.
+
+57
+00:05:21,436 --> 00:05:28,515
+¿Cuánto cuesta de verdad producir un documental así, contando cada herramienta, cada crédito y cada hora?
+
+58
+00:05:28,515 --> 00:05:30,765
+Lo he apuntado todo.
+

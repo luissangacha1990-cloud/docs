@@ -1,0 +1,36 @@
+1
+00:00:00,100 --> 00:00:07,010
+Tengo que mostrar una cabina telefónica en una carretera, de noche, en 1998.
+
+2
+00:00:06,960 --> 00:00:11,184
+Versión uno: "cabina de noche, estilo crimen".
+
+3
+00:00:11,184 --> 00:00:14,802
+La IA rellena los huecos con su idea de "crimen".
+
+4
+00:00:14,802 --> 00:00:22,184
+Versión dos: tipo de plano, lugar, época, luz, paleta, estilo y movimiento.
+
+5
+00:00:22,184 --> 00:00:24,289
+Mucho más precisa.
+
+6
+00:00:24,289 --> 00:00:29,723
+Pero no dice nada de personas, y la IA puede añadir una con la cara visible.
+
+7
+00:00:29,723 --> 00:00:36,526
+Versión tres: añado "sin personas visibles, sin texto, sin rostros reconocibles".
+
+8
+00:00:36,526 --> 00:00:40,236
+Lo que no escribes, la IA lo decide por ti.
+
+9
+00:00:40,236 --> 00:00:43,828
+El prompt completo, en el vídeo del canal.
+

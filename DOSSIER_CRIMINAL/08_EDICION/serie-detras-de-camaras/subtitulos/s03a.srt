@@ -1,0 +1,44 @@
+1
+00:00:00,100 --> 00:00:04,523
+El dato más peligroso de un caso no es el bulo de un foro.
+
+2
+00:00:04,473 --> 00:00:08,065
+Es el que aparece en diez periódicos a la vez.
+
+3
+00:00:08,065 --> 00:00:15,355
+Muchas veces una agencia publica una nota y, en una hora, diez medios la repiten con otro titular.
+
+4
+00:00:15,355 --> 00:00:18,526
+Parecen diez fuentes, pero es una.
+
+5
+00:00:18,526 --> 00:00:23,368
+Si la nota tenía un error, ahora el error está en diez sitios.
+
+6
+00:00:23,368 --> 00:00:25,171
+¿Cómo lo detecto?
+
+7
+00:00:25,171 --> 00:00:28,763
+Las mismas frases, palabra por palabra.
+
+8
+00:00:28,763 --> 00:00:31,710
+El mismo error copiado en todos.
+
+9
+00:00:31,710 --> 00:00:36,013
+Y "fuentes cercanas a la investigación", sin decir quién.
+
+10
+00:00:36,013 --> 00:00:39,828
+Mi método completo está en el checklist gratuito.
+
+11
+00:00:39,828 --> 00:00:41,934
+Comenta checklist.
+

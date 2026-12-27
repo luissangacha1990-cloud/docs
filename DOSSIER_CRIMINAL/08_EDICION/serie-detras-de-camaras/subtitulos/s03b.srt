@@ -1,0 +1,24 @@
+1
+00:00:00,100 --> 00:00:02,655
+¿La Wikipedia es una fuente?
+
+2
+00:00:02,605 --> 00:00:04,644
+Para mí, no.
+
+3
+00:00:04,644 --> 00:00:10,184
+La uso como un mapa: miro qué fuentes cita el artículo y acudo a ellas.
+
+4
+00:00:10,184 --> 00:00:17,039
+Si un dato no tiene detrás una fuente que yo pueda leer, para mí es solo una pista, no un dato.
+
+5
+00:00:17,039 --> 00:00:22,039
+Cuando un vídeo dice "según Wikipedia", nadie fue a buscar la fuente.
+
+6
+00:00:22,039 --> 00:00:29,302
+Así que la próxima vez que alguien te diga "lo pone en la Wikipedia"... pregúntale si la Wikipedia es una fuente.
+

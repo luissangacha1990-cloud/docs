@@ -1,0 +1,272 @@
+1
+00:00:00,100 --> 00:00:05,668
+En mis vídeos nunca vas a oír la palabra "asesino" si no hay una sentencia firme.
+
+2
+00:00:05,618 --> 00:00:08,907
+Y no es por ser políticamente correcto.
+
+3
+00:00:08,907 --> 00:00:16,223
+Es porque esa palabra, dicha antes de tiempo, ya ha destrozado la vida de personas que eran inocentes.
+
+4
+00:00:16,223 --> 00:00:19,184
+Te voy a contar uno de esos casos.
+
+5
+00:00:19,184 --> 00:00:25,065
+Pero antes tienes que entender de dónde sale esta regla, porque no me la he inventado.
+
+6
+00:00:25,065 --> 00:00:39,184
+La Declaración Universal de Derechos Humanos lo dice en su artículo 11: toda persona acusada de un delito tiene derecho a que se presuma su inocencia mientras no se pruebe su culpabilidad, conforme a la ley y en un juicio público.
+
+7
+00:00:39,184 --> 00:00:41,381
+Mientras no se pruebe.
+
+8
+00:00:41,381 --> 00:00:44,631
+Esas tres palabras son todo el problema.
+
+9
+00:00:44,631 --> 00:00:52,328
+Porque un canal de true crime suele contar un caso cuando aún está abierto: hay una detención, un nombre, una foto.
+
+10
+00:00:52,328 --> 00:00:57,815
+La policía detiene a alguien, y muchos titulares ya hablan de "el asesino de...
+
+11
+00:00:57,815 --> 00:01:00,684
+Pero una detención no prueba nada.
+
+12
+00:01:00,684 --> 00:01:03,210
+Ni siquiera una acusación.
+
+13
+00:01:03,210 --> 00:01:07,026
+Por eso en el canal usamos una escalera de palabras.
+
+14
+00:01:07,026 --> 00:01:10,802
+Mientras se investiga a alguien, es "investigado".
+
+15
+00:01:10,802 --> 00:01:19,368
+En España, la ley dejó de decir "imputado" en 2015, precisamente porque la palabra se había convertido en un estigma.
+
+16
+00:01:19,368 --> 00:01:26,000
+Si se abre juicio contra esa persona, es "acusado"; la ley española lo llama "encausado".
+
+17
+00:01:26,000 --> 00:01:31,289
+Si hay condena pero cabe recurso, digo "condenado en primera instancia".
+
+18
+00:01:31,289 --> 00:01:36,894
+Y solo con sentencia firme, que ya no se puede recurrir, digo "condenado".
+
+19
+00:01:36,894 --> 00:01:41,618
+Incluso entonces prefiero "condenado por asesinato" a "el asesino".
+
+20
+00:01:41,618 --> 00:01:45,144
+La primera describe lo que decidió un tribunal.
+
+21
+00:01:45,144 --> 00:01:51,565
+La segunda convierte a una persona en una etiqueta para siempre, aunque haya cumplido su condena.
+
+22
+00:01:51,565 --> 00:01:57,039
+Aquí mucha gente piensa: "pues digo 'presunto asesino' y ya está".
+
+23
+00:01:57,039 --> 00:02:00,736
+Para mí, "presunto" no es un escudo mágico.
+
+24
+00:02:00,736 --> 00:02:10,131
+Si tu título dice "presunto asesino" y tu miniatura muestra su cara junto a un cuchillo, lo que entiende el espectador sigue siendo una acusación.
+
+25
+00:02:10,131 --> 00:02:14,723
+Una palabra no arregla un mensaje que acusa por todas partes.
+
+26
+00:02:14,723 --> 00:02:17,197
+Ahora sí, el caso.
+
+27
+00:02:17,197 --> 00:02:22,013
+Atlanta, Juegos Olímpicos de 1996.
+
+28
+00:02:22,013 --> 00:02:32,171
+Un guardia de seguridad, Richard Jewell, encuentra una mochila sospechosa en el Centennial Olympic Park, avisa a la policía y ayuda a alejar a la gente.
+
+29
+00:02:32,171 --> 00:02:37,578
+Poco después, la bomba explota: dos muertos y más de cien heridos.
+
+30
+00:02:37,578 --> 00:02:41,513
+Sin su aviso, podrían haber sido muchos más.
+
+31
+00:02:41,513 --> 00:02:43,578
+Primero es un héroe.
+
+32
+00:02:43,578 --> 00:02:48,421
+Unos días después, la prensa publica que el FBI lo investiga.
+
+33
+00:02:48,421 --> 00:02:52,947
+Y pasa de héroe a sospechoso en las portadas de todo el país.
+
+34
+00:02:52,947 --> 00:02:55,710
+Nunca lo acusaron formalmente.
+
+35
+00:02:55,710 --> 00:03:03,276
+Ochenta y ocho días después del atentado, la fiscalía federal le comunicó por carta que ya no era sospechoso.
+
+36
+00:03:03,276 --> 00:03:09,592
+En 2005, otro hombre, Eric Rudolph, se declaró culpable del atentado.
+
+37
+00:03:09,592 --> 00:03:15,644
+Pero durante semanas, millones de personas ya habían decidido quién era Richard Jewell.
+
+38
+00:03:15,644 --> 00:03:19,000
+Y esa versión no se borró con una carta.
+
+39
+00:03:19,000 --> 00:03:23,184
+Eso pasó con la prensa de 1996.
+
+40
+00:03:23,184 --> 00:03:30,039
+Ahora piensa en un canal de YouTube en 2026: tu vídeo no desaparece cuando cambia el caso.
+
+41
+00:03:30,039 --> 00:03:37,223
+Sigue ahí, posicionado en Google con el nombre de esa persona, años después de que la hayan absuelto.
+
+42
+00:03:37,223 --> 00:03:41,526
+Tu título es lo primero que va a ver su familia cuando la busque.
+
+43
+00:03:41,526 --> 00:03:47,486
+Pensado así, un título deja de ser un gancho y pasa a ser una responsabilidad.
+
+44
+00:03:47,486 --> 00:03:50,894
+Y hay otro riesgo, esta vez para ti.
+
+45
+00:03:50,894 --> 00:03:59,407
+En muchos países, atribuir un delito a alguien sabiendo que es falso, o sin importarte si lo es, puede ser un delito.
+
+46
+00:03:59,407 --> 00:04:11,131
+En España se llama calumnia: el artículo 205 del Código Penal la define como imputar un delito a alguien sabiendo que es falso, o con temerario desprecio hacia la verdad.
+
+47
+00:04:11,131 --> 00:04:15,605
+En otros países existe algo parecido, con otro nombre.
+
+48
+00:04:15,605 --> 00:04:18,355
+No te digo esto para asustarte.
+
+49
+00:04:18,355 --> 00:04:24,526
+Te lo digo porque cambiar una palabra cuesta cero, y no cambiarla puede salirte muy caro.
+
+50
+00:04:24,526 --> 00:04:30,947
+En la práctica, en Dossier Criminal, cada guion pasa por una revisión antes de grabar.
+
+51
+00:04:30,947 --> 00:04:38,750
+Busco palabras como "asesino", "culpable", "mintió" o "encubrió" y compruebo si hay sentencia firme que las respalde.
+
+52
+00:04:38,750 --> 00:04:41,513
+Si no la hay, se cambian.
+
+53
+00:04:41,513 --> 00:04:46,894
+Esta revisión forma parte del checklist gratuito que te dejo en la descripción.
+
+54
+00:04:47,044 --> 00:04:51,717
+La pregunta que siempre llega: "¿eso no le quita fuerza al relato?
+
+55
+00:04:51,667 --> 00:04:54,299
+Yo creo que pasa lo contrario.
+
+56
+00:04:54,299 --> 00:05:05,378
+Cuando dices "el acusado declaró que estuvo en casa toda la noche, pero su teléfono se conectó a una antena a doce kilómetros", la tensión no la pones tú con un adjetivo.
+
+57
+00:05:05,378 --> 00:05:07,404
+La pone la prueba.
+
+58
+00:05:07,404 --> 00:05:14,865
+Compara "el asesino mintió a la policía" con "el acusado dijo que estuvo en casa; su teléfono dice otra cosa".
+
+59
+00:05:14,865 --> 00:05:18,825
+La segunda no acusa a nadie, y engancha más.
+
+60
+00:05:18,825 --> 00:05:22,088
+¿Y si después se demuestra que era culpable?
+
+61
+00:05:22,088 --> 00:05:28,509
+Entonces el vídeo lo cuenta con la sentencia en la mano, y no pierdes nada por haber esperado.
+
+62
+00:05:28,509 --> 00:05:32,588
+Si lo absuelven, tu vídeo no ha destrozado a nadie.
+
+63
+00:05:32,588 --> 00:05:37,496
+Esperar a la sentencia no te cuesta nada en ninguno de los dos casos.
+
+64
+00:05:37,496 --> 00:05:41,588
+Llamarlo asesino antes de tiempo solo tiene riesgos.
+
+65
+00:05:41,588 --> 00:05:44,838
+Lo de Richard Jewell me enseñó algo más.
+
+66
+00:05:44,838 --> 00:05:47,917
+El problema no fue solo una palabra.
+
+67
+00:05:47,917 --> 00:05:52,496
+Fue que mucha gente repitió un dato sin comprobar de dónde venía.
+
+68
+00:05:52,496 --> 00:06:01,694
+Y eso me obliga a hacerme otra pregunta cada vez que escribo un guion: ¿cómo sé que un dato es cierto, si lo publican diez periódicos a la vez?
+
